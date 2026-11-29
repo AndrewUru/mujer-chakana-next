@@ -67,9 +67,11 @@ p {
   text-wrap: pretty;
 }
 
+/* clip, no hidden: hidden convierte a html/body en contenedores de scroll
+   y anula position: sticky en toda la app. */
 html,
 body {
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 /* Con un diálogo modal abierto (hojas, confirmaciones), el fondo no se desplaza. */
