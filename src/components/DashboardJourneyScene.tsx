@@ -6,7 +6,58 @@ import * as THREE from "three";
 
 interface Props { scene: number; color: string; paused: boolean; progress: MotionValue<number>; }
 
-// One persistent GPU scene. Chapters morph the field without recreating WebGL.
+const VERTEX = `void main() { gl_Position = vec4(position.xy, 0.0, 1.0); }`;
+
+// Humo con vetas de agua: ruido fractal deformado sobre sí mismo (domain warping).
+// Las volutas son el humo; las crestas finas del mismo campo son brillos líquidos.
+// Cada capítulo gira la dirección de la corriente; el scroll la hace subir.
+const FRAGMENT = `
+uniform vec2 uRes;
+uniform float uTime;
+uniform float uChapter;
+uniform float uProgress;
+uniform float uFocus;
+uniform float uStrength;
+uniform vec2 uPointer;
+uniform vec3 uColor;
+
+float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+float noise(vec2 p) {
+  vec2 i = floor(p), f = fract(p);
+  f = f * f * (3.0 - 2.0 * f);
+  return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), f.x), mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), f.x), f.y);
+}
+float fbm(vec2 p) {
+  float v = 0.0, a = 0.5;
+  for (int i = 0; i < 4; i++) { v += a * noise(p); p = p * 2.03 + vec2(17.3, 9.1); a *= 0.5; }
+  return v;
+}
+
+void main() {
+  vec2 uv = gl_FragCoord.xy / uRes;
+  vec2 p = gl_FragCoord.xy / uRes.y * 1.7 + uPointer * 0.06;
+  p.y -= uProgress * 0.8;
+  float t = uTime * 0.05;
+  float heading = uChapter * 0.9;
+  vec2 flow = vec2(cos(heading), sin(heading) * 0.6 + 0.4) * t;
+
+  vec2 q = vec2(fbm(p + flow), fbm(p + vec2(5.2, 1.3) - flow * 0.8));
+  vec2 r = vec2(fbm(p + 3.2 * q + vec2(1.7, 9.2) + t * 0.6), fbm(p + 3.2 * q + vec2(8.3, 2.8) - t * 0.5));
+  float n = fbm(p + 3.2 * r);
+
+  float smoke = smoothstep(0.34, 0.88, n);
+  smoke *= smoke;
+  float veins = pow(1.0 - abs(sin((n + q.x) * 9.42)), 10.0) * smoothstep(0.3, 0.75, n);
+
+  // Deja más limpia la columna de lectura (izquierda) y aclara el borde inferior.
+  float side = mix(1.0, smoothstep(0.12, 0.78, uv.x), uFocus);
+  float floorFade = smoothstep(0.0, 0.18, uv.y);
+  float alpha = clamp((smoke * 0.46 + veins * 0.24) * side * floorFade * uStrength, 0.0, 1.0);
+  vec3 color = mix(uColor, vec3(1.0), smoke * 0.18 + veins * 0.45);
+  gl_FragColor = vec4(color * alpha, alpha);
+}`;
+
+// Una sola escena GPU persistente. Los capítulos cambian la corriente sin recrear WebGL.
 export default function DashboardJourneyScene({ scene: chapter, color, paused, progress }: Props) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const settings = useRef({ chapter, color, paused });
@@ -30,85 +81,28 @@ export default function DashboardJourneyScene({ scene: chapter, color, paused, p
     canvas.dataset.renderer = "threejs";
     canvas.hidden = false;
     renderer.setClearColor(0x000000, 0);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, window.innerWidth < 720 ? 1 : 1.25));
     const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(48, 1, .1, 50);
-    camera.position.z = 8;
-    const group = new THREE.Group();
-    scene.add(group);
+    const camera = new THREE.Camera();
     const mobile = window.innerWidth < 720;
-    const count = mobile ? 400 : 900;
-    const positions = new Float32Array(count * 3);
-    const seeds = new Float32Array(count);
-    for (let i = 0; i < count; i++) {
-      const angle = i * 2.399963;
-      const radius = Math.sqrt((i + .5) / count) * 5;
-      positions[i * 3] = Math.cos(angle) * radius;
-      positions[i * 3 + 1] = Math.sin(angle) * radius;
-      positions[i * 3 + 2] = Math.sin(i * 12.9898) * 2;
-      seeds[i] = ((i * 73) % 997) / 997;
-    }
-    const geometry = new THREE.BufferGeometry();
-    geometry.setAttribute("position", new THREE.BufferAttribute(positions, 3));
-    geometry.setAttribute("aSeed", new THREE.BufferAttribute(seeds, 1));
     const uniforms = {
-      uTime: { value: 0 }, uChapter: { value: chapter }, uProgress: { value: 0 },
-      uColor: { value: new THREE.Color(color) }, uPixelRatio: { value: renderer.getPixelRatio() },
+      uRes: { value: new THREE.Vector2(1, 1) },
+      uTime: { value: 40 }, // Desfase fijo: el primer fotograma (o el único, en pausa) ya tiene humo formado.
+      uChapter: { value: chapter },
+      uProgress: { value: 0 },
+      uFocus: { value: mobile ? 0.25 : 1 },
+      uStrength: { value: mobile ? 0.75 : 1 },
+      uPointer: { value: new THREE.Vector2() },
+      uColor: { value: new THREE.Color(color) },
     };
+    const geometry = new THREE.PlaneGeometry(2, 2);
     const material = new THREE.ShaderMaterial({
-      uniforms, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
-      vertexShader: `
-        attribute float aSeed;
-        uniform float uTime;
-        uniform float uChapter;
-        uniform float uProgress;
-        uniform float uPixelRatio;
-        varying float vAlpha;
-        void main() {
-          vec3 p = position;
-          float t = uTime * .08;
-          float angle = atan(p.y, p.x) + t * (.15 + aSeed * .1) + uChapter * .32;
-          float r = length(p.xy);
-          float wave = sin(r * 2. + t * 3. + uChapter) * .22;
-          p.x = cos(angle) * (r + wave);
-          p.y = sin(angle) * (r + wave) * (.7 + .17 * sin(uChapter));
-          p.z += sin(angle * 3. + t + uChapter) * .7;
-          p.y += sin(t + aSeed * 6.28) * .12 - uProgress * .45;
-          vec4 mv = modelViewMatrix * vec4(p, 1.);
-          gl_Position = projectionMatrix * mv;
-          gl_PointSize = clamp((1.1 + aSeed * 2.) * uPixelRatio * 5. / -mv.z, 1., 5.);
-          vAlpha = (.22 + .48 * aSeed) * (.65 + .35 * sin(uTime * .5 + aSeed * 12.));
-        }
-      `,
-      fragmentShader: `
-        uniform vec3 uColor;
-        varying float vAlpha;
-        void main() {
-          float d = length(gl_PointCoord - .5);
-          float glow = smoothstep(.5, .05, d);
-          gl_FragColor = vec4(uColor, glow * vAlpha);
-        }
-      `,
+      uniforms, vertexShader: VERTEX, fragmentShader: FRAGMENT,
+      transparent: true, premultipliedAlpha: true, depthTest: false, depthWrite: false,
     });
-    group.add(new THREE.Points(geometry, material));
-    const orbitGroup = new THREE.Group();
-    group.add(orbitGroup);
-    const orbits: { geometry: THREE.BufferGeometry; material: THREE.LineBasicMaterial; line: THREE.LineLoop }[] = [];
-    for (let ring = 0; ring < 4; ring++) {
-      const points: THREE.Vector3[] = [];
-      for (let i = 0; i < 180; i++) {
-        const a = i / 180 * Math.PI * 2;
-        const radius = 1.4 + ring * .35 + Math.sin(a * (ring % 2 ? 8 : 4)) * .06;
-        points.push(new THREE.Vector3(Math.cos(a) * radius, Math.sin(a) * radius, 0));
-      }
-      const ringGeometry = new THREE.BufferGeometry().setFromPoints(points);
-      const ringMaterial = new THREE.LineBasicMaterial({ color, transparent: true, opacity: .12 - ring * .017, blending: THREE.AdditiveBlending, depthWrite: false });
-      const line = new THREE.LineLoop(ringGeometry, ringMaterial);
-      line.rotation.x = ring * .35;
-      line.rotation.y = ring * .24;
-      orbitGroup.add(line);
-      orbits.push({ geometry: ringGeometry, material: ringMaterial, line });
-    }
+    const quad = new THREE.Mesh(geometry, material);
+    quad.frustumCulled = false;
+    scene.add(quad);
+
     const pointer = new THREE.Vector2();
     const targetColor = new THREE.Color(color);
     let frame = 0;
@@ -120,7 +114,7 @@ export default function DashboardJourneyScene({ scene: chapter, color, paused, p
       frame = 0;
       if (lost || document.hidden || scrolling) return;
       const current = settings.current;
-      // Ambient decoration needs only 30 fps, leaving time for scrolling and UI.
+      // La decoración ambiental solo necesita 30 fps; deja margen al scroll y a la interfaz.
       if (!current.paused && lastTime && now - lastTime < 1000 / 30) {
         frame = requestAnimationFrame(render);
         return;
@@ -131,20 +125,15 @@ export default function DashboardJourneyScene({ scene: chapter, color, paused, p
       if (!current.paused) uniforms.uTime.value += dt;
       uniforms.uChapter.value = THREE.MathUtils.lerp(uniforms.uChapter.value, current.chapter, blend);
       uniforms.uProgress.value = current.paused ? 0 : progress.get();
+      uniforms.uFocus.value = mobile ? .25 : current.chapter === 0 ? 1 : .8;
       targetColor.set(current.color);
       uniforms.uColor.value.lerp(targetColor, blend);
-      const t = uniforms.uTime.value;
-      group.position.x = THREE.MathUtils.lerp(group.position.x, mobile ? .5 : current.chapter === 0 ? 2.3 : 1.6, blend);
-      group.rotation.y = THREE.MathUtils.lerp(group.rotation.y, current.paused ? 0 : pointer.x * .09, blend);
-      group.rotation.x = THREE.MathUtils.lerp(group.rotation.x, current.paused ? 0 : pointer.y * .06, blend);
-      orbitGroup.rotation.z = t * .025 + uniforms.uChapter.value * .4;
-      orbitGroup.rotation.y = Math.sin(t * .08) * .25;
-      for (const orbit of orbits) orbit.material.color.copy(uniforms.uColor.value);
+      uniforms.uPointer.value.lerp(current.paused ? pointer.set(0, 0) : pointer, blend);
       renderer.render(scene, camera);
       if (!current.paused) frame = requestAnimationFrame(render);
     };
     const schedule = () => { if (!frame && !lost && !document.hidden && !scrolling) { lastTime = 0; frame = requestAnimationFrame(render); } };
-    // Keep the last frame visible throughout a scroll gesture, including inertia.
+    // Mantiene visible el último fotograma durante todo el gesto de scroll, inercia incluida.
     const scroll = () => {
       scrolling = true;
       cancelAnimationFrame(frame);
@@ -153,15 +142,18 @@ export default function DashboardJourneyScene({ scene: chapter, color, paused, p
       scrollTimer = setTimeout(() => { scrolling = false; schedule(); }, 160);
     };
     redraw.current = schedule;
+    // Media resolución con tope: el humo es suave y el shader cubre toda la pantalla.
     const resize = () => {
-      camera.aspect = window.innerWidth / window.innerHeight;
-      camera.updateProjectionMatrix();
-      renderer.setSize(window.innerWidth, window.innerHeight, false);
+      const width = window.innerWidth;
+      const height = window.innerHeight;
+      renderer.setPixelRatio(Math.min(.5, 960 / Math.max(width, height)));
+      renderer.setSize(width, height, false);
+      renderer.getDrawingBufferSize(uniforms.uRes.value);
       schedule();
     };
     const move = (event: PointerEvent) => {
       if (settings.current.paused || event.pointerType !== "mouse") return;
-      pointer.set(event.clientX / window.innerWidth * 2 - 1, event.clientY / window.innerHeight * 2 - 1);
+      pointer.set(event.clientX / window.innerWidth * 2 - 1, 1 - event.clientY / window.innerHeight * 2);
     };
     const visibility = () => { cancelAnimationFrame(frame); frame = 0; if (!document.hidden) schedule(); };
     const contextLost = (event: Event) => { event.preventDefault(); lost = true; cancelAnimationFrame(frame); canvas.hidden = true; canvas.dataset.renderer = "fallback"; };
@@ -180,13 +172,12 @@ export default function DashboardJourneyScene({ scene: chapter, color, paused, p
       window.removeEventListener("pointermove", move);
       document.removeEventListener("visibilitychange", visibility);
       canvas.removeEventListener("webglcontextlost", contextLost);
-      geometry.dispose(); material.dispose();
-      for (const orbit of orbits) { orbit.geometry.dispose(); orbit.material.dispose(); }
-      // Keep the canvas context reusable during React Strict Mode's effect replay.
-      // All owned GPU buffers/materials and renderer resources are disposed above.
+      geometry.dispose();
+      material.dispose();
+      // Mantiene reutilizable el contexto del canvas en la repetición de efectos de StrictMode.
       renderer.dispose();
     };
-    // The renderer persists; reactive settings are read from the ref above.
+    // El renderer persiste; los ajustes reactivos se leen del ref de arriba.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [progress]);
   return <canvas ref={canvasRef} aria-hidden="true" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", pointerEvents: "none" }} />;

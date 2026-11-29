@@ -8,7 +8,8 @@
 .sigil { position: absolute; right: -12vw; top: 20vh; width: 55vw; aspect-ratio: 1; border: 1px solid color-mix(in srgb,var(--scene-accent) 24%,transparent); border-radius: 50%; transform: rotate(-25deg); opacity: .6; }
 .sigil::before, .sigil::after { content: ''; position: absolute; inset: 16%; border: 1px solid color-mix(in srgb,var(--scene-accent) 25%,transparent); transform: rotate(45deg); }
 .sigil::after { inset: 32%; border-radius: 50%; }
-.stage:has(canvas[data-renderer="threejs"]) .sigil { opacity: .16; }
+/* Con el humo de three.js activo, el sigilo sobra; queda solo como respaldo sin WebGL. */
+.stage:has(canvas[data-renderer="threejs"]) .sigil { display: none; }
 .motes { display: none; }
 .progress { position: fixed; top: 0; left: 0; right: 0; height: 2px; z-index: 70; transform-origin: left; background: var(--scene-accent); box-shadow: 0 0 12px var(--scene-accent); }
 .chrome { position: fixed; z-index: 40; top: 1.5rem; left: clamp(1rem,4vw,4rem); right: clamp(1rem,4vw,4rem); display: flex; justify-content: space-between; align-items: center; gap: 1rem; pointer-events: none; }
