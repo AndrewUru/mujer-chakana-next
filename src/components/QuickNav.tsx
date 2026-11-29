@@ -20,7 +20,7 @@ const uniqueId = () =>
 const buildIntro = (userName?: string, currentDay?: number) => {
   const greeting = userName ? `Hola, ${userName}.` : "Hola.";
   const day = currentDay ? ` Hoy es tu día ${currentDay}.` : "";
-  return `${greeting}${day} ¿Cómo te sientes?`;
+  return `${greeting} Soy Samari, tu asistente virtual.${day} ¿Cómo te sientes?`;
 };
 
 const createIntroMessage = (userName?: string, currentDay?: number): UIMessage => ({

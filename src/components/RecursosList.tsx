@@ -6,6 +6,7 @@ import Image from "next/image";
 import { useSearchParams } from "next/navigation";
 import { ArrowUpRight, BookOpen, Check, Headphones, Lock, Play, Search, SlidersHorizontal, Sparkles, Heart, X } from "lucide-react";
 import { useResourceFavorites } from "./useResourceFavorites";
+import { LIFE_PATHS, REALMS, resourceMatchesRealm } from "@/lib/experience";
 import styles from "./RecursosList.module.css";
 
 type Tier = "gratuito" | "mensual" | "anual";
@@ -19,11 +20,15 @@ type Recurso = {
   fase?: string;
   arquetipo?: string;
   elemento?: string;
+  reinos?: string[];
+  caminos?: string[];
+  temas?: string[];
+  archivo_disponible?: boolean;
   tipo_suscripcion: Tier | Tier[];
 };
 type Format = "audio" | "pdf" | "video" | "otro";
 type Access = "todos" | "disponibles" | "exclusivos";
-type Filters = { q: string; formato: Format | "todos"; acceso: Access; favoritos: string };
+type Filters = { q: string; formato: Format | "todos"; acceso: Access; favoritos: string; reino: string; camino: string; tema: string };
 const formats = {
   audio: { label: "Audios", singular: "Audio", action: "Explorar audio", icon: Headphones },
   pdf: { label: "Guías PDF", singular: "Guía PDF", action: "Abrir guía", icon: BookOpen },
@@ -52,6 +57,9 @@ function ResourceLibrary({ recursos, isSubscriber }: { recursos: Recurso[]; isSu
   const requestedAccess = searchParams.get("acceso");
   const access = requestedAccess === "disponibles" || requestedAccess === "exclusivos" ? requestedAccess : "todos";
   const normalizedQuery = normalize(query);
+  const realm = searchParams.get("reino") || "todos";
+  const path = searchParams.get("camino") || "todos";
+  const topic = searchParams.get("tema") || "todos";
 
   function updateFilters(changes: Partial<Filters>) {
     const url = new URL(window.location.href);
@@ -74,28 +82,31 @@ function ResourceLibrary({ recursos, isSubscriber }: { recursos: Recurso[]; isSu
       plan: free ? "Gratuito" : tiers.includes("mensual") && tiers.includes("anual") ? "Mensual · Anual" : tiers.includes("mensual") ? "Plan mensual" : tiers.includes("anual") ? "Plan anual" : "Acceso por confirmar",
     };
   }), [recursos, isSubscriber]);
-  const availableCount = library.filter(resource => resource.available).length;
+  const availableCount = library.filter(resource => resource.available && resource.archivo_disponible !== false).length;
   const visible = library.filter(resource =>
+    (realm === "todos" || resourceMatchesRealm(resource, realm)) &&
+    (path === "todos" || resource.caminos?.includes(path)) &&
+    (topic === "todos" || resource.temas?.includes(topic)) &&
     (!onlyFavorites || (favorites.ready && favorites.ids.includes(String(resource.id)))) &&
     (format === "todos" || resource.format === format) &&
     (access === "todos" || (access === "disponibles" ? resource.available : !resource.available && resource.knownAccess)) &&
     normalize([resource.titulo, resource.descripcion, resource.fase, resource.arquetipo, resource.elemento].filter(Boolean).join(" ")).includes(normalizedQuery)
   );
-  const hasFilters = onlyFavorites || query !== "" || format !== "todos" || access !== "todos";
+  const hasFilters = realm !== "todos" || path !== "todos" || topic !== "todos" || onlyFavorites || query !== "" || format !== "todos" || access !== "todos";
   const reset = () => {
-    updateFilters({ q: "", formato: "todos", acceso: "todos", favoritos: "" });
+    updateFilters({ q: "", formato: "todos", acceso: "todos", favoritos: "", reino: "todos", camino: "todos", tema: "todos" });
     searchRef.current?.focus();
   };
 
   return (
     <div className={styles.library}>
       <div className={styles.intro}>
-        <span className={styles.eyebrow}><Sparkles size={14} aria-hidden="true" /> Pequeñas pausas, nuevas perspectivas</span>
+        <span className={styles.eyebrow}><Sparkles size={14} aria-hidden="true" /> Prácticas para sincronizarte</span>
         <span className={styles.inventory}>{availableCount} de {library.length} disponibles para ti</span>
       </div>
       <div className={styles.favoriteTools}>
         <button type="button" aria-pressed={onlyFavorites} disabled={!favorites.ready} onClick={() => updateFilters({ favoritos: onlyFavorites ? "" : "si" })}><Heart size={16} aria-hidden="true" /> Mis favoritos ({library.filter(resource => favorites.ids.includes(String(resource.id))).length})</button>
-        <p>{favorites.userId ? "Guardados en este navegador para tu cuenta." : <Link href="/auth/login">Inicia sesión para guardar tus favoritos</Link>}</p>
+        <p>{favorites.userId ? (favorites.synced ? "Sincronizados con tu cuenta." : "Guardados en este navegador para tu cuenta.") : <Link href="/auth/login">Inicia sesión para guardar tus favoritos</Link>}</p>
       </div>
       {favorites.error && <p role="alert">{favorites.error}</p>}
       {library.length > 0 && <>
@@ -113,6 +124,24 @@ function ResourceLibrary({ recursos, isSubscriber }: { recursos: Recurso[]; isSu
               <option value="todos">Todo el contenido</option>
               <option value="disponibles">Disponible para mí</option>
               <option value="exclusivos">Por desbloquear</option>
+            </select>
+          </label>
+        </div>
+        <div className={styles.filters} role="group" aria-label="Filtrar por reino">
+          <button type="button" aria-pressed={realm === "todos"} onClick={() => updateFilters({ reino: "todos" })}>Todos los reinos</button>
+          {REALMS.map(item => <button key={item} type="button" aria-pressed={realm === item} onClick={() => updateFilters({ reino: item })}>{item}</button>)}
+        </div>
+        <div className={styles.toolbar}>
+          <label className={styles.access}>Mi Camino
+            <select value={path} onChange={event => updateFilters({ camino: event.target.value })}>
+              <option value="todos">Todos los caminos</option>
+              {LIFE_PATHS.map(item => <option key={item.id} value={item.id}>{item.name}</option>)}
+            </select>
+          </label>
+          <label className={styles.access}>Tema
+            <select value={topic} onChange={event => updateFilters({ tema: event.target.value })}>
+              <option value="todos">Todos los temas</option>
+              {Array.from(new Set([...library.flatMap(item => item.temas ?? []), ...(topic === "todos" ? [] : [topic])])).sort().map(item => <option key={item}>{item}</option>)}
             </select>
           </label>
         </div>
@@ -144,7 +173,7 @@ function ResourceLibrary({ recursos, isSubscriber }: { recursos: Recurso[]; isSu
               <span className={styles.artNumber}>{resource.available ? <Check size={15} /> : <Lock size={14} />}</span>
             </div>
             <div className={styles.body}>
-              <div className={styles.metadata}><span>{resource.plan}</span><span>{resource.available ? "Disponible" : resource.knownAccess ? "Exclusivo" : "Próximamente"}</span></div>
+              <div className={styles.metadata}><span>{resource.plan}</span><span>{resource.archivo_disponible === false ? "Archivo en preparación" : resource.available ? "Disponible" : resource.knownAccess ? "Exclusivo" : "Próximamente"}</span></div>
               <h3>{resource.titulo}</h3>
               {favorites.userId && <button className={styles.favoriteButton} type="button" aria-pressed={favorites.ids.includes(String(resource.id))} aria-label={`${favorites.ids.includes(String(resource.id)) ? "Quitar de" : "Añadir a"} favoritos: ${resource.titulo}`} onClick={() => favorites.toggle(String(resource.id))}><Heart size={16} aria-hidden="true" fill={favorites.ids.includes(String(resource.id)) ? "currentColor" : "none"} />{favorites.ids.includes(String(resource.id)) ? "Guardado" : "Guardar"}</button>}
               <p>{resource.descripcion || "Un espacio para acompañar tu práctica y volver a ti."}</p>

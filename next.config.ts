@@ -8,6 +8,7 @@ const supabaseImageHost = process.env.NEXT_PUBLIC_SUPABASE_URL
   : null;
 
 const nextConfig: NextConfig = {
+  distDir: process.env.NEXT_BUILD_DIR || ".next",
   reactStrictMode: true,
 
   // Resolve metadata before sending headers, including notFound() status codes.

@@ -12,6 +12,10 @@ export interface PublicResource {
   fase?: string;
   arquetipo?: string;
   elemento?: string;
+  reinos?: string[];
+  caminos?: string[];
+  temas?: string[];
+  archivo_disponible?: boolean;
 }
 
 function publicClient() {
@@ -28,8 +32,8 @@ export const isResourceId = (id: string) => /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4
 function publicFields(row: PublicResource): PublicResource {
   // Optional descriptive columns vary across installations. Query the existing row,
   // then explicitly whitelist the fields allowed across the server/client boundary.
-  const { id, tipo, titulo, descripcion, tipo_suscripcion, imagen_url, fase, arquetipo, elemento } = row;
-  return { id, tipo, titulo, descripcion, tipo_suscripcion, imagen_url, fase, arquetipo, elemento };
+  const { id, tipo, titulo, descripcion, tipo_suscripcion, imagen_url, fase, arquetipo, elemento, reinos, caminos, temas, archivo_disponible } = row;
+  return { id, tipo, titulo, descripcion, tipo_suscripcion, imagen_url, fase, arquetipo, elemento, reinos, caminos, temas, archivo_disponible };
 }
 
 export const getPublicResource = cache(async (id: string): Promise<PublicResource | null> => {

@@ -36,6 +36,7 @@
 .panel form label~div button:hover { background: #ffffff12; }
 .panel form>button[type=submit] { min-height: 50px; background: #efb8cd; color: #361021; border-radius: .7rem; box-shadow: 0 8px 25px #0002; }
 .panel form>button[type=submit]:hover { background: #f7cee0; }
+.panel form [data-auth-divider] { color: #dcc4ce; }
 .panel form>div:last-child { color: #d9b4c4; }
 .panel form>div:last-child button { background: transparent; color: #f5cadc; border-color: #eab6ca45; }
 .panel form p { color: #ffb3c4; }

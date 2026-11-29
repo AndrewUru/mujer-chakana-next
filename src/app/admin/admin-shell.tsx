@@ -9,6 +9,7 @@ import { supabase } from "@/lib/supabaseClient";
 import "./admin.css";
 
 const sections = [
+  { href: "/admin/patrimonio", label: "Patrimonio Maikú", icon: BookOpen },
   { href: "/admin", label: "Comunidad", icon: Users },
   { href: "/admin/arquetipos", label: "Arquetipos", icon: Flower2 },
   { href: "/admin/recursos", label: "Recursos", icon: BookOpen },

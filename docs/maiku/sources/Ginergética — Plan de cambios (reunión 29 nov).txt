@@ -1,0 +1,115 @@
+PAGE 1
+Ginergética — Plan de cambios (reunión 29 
+nov)
+Nov 29, 2026  ·  @Andrés
+Resumen
+Revisión de ginergetica.com con Samari (29 nov, ~29 min). La app gusta mucho —sobre
+todo el registro con chat e IA—, pero hay que hacer más claro el recorrido: dónde
+configurar el ciclo, a qué reino/arquetipo estás y qué recurso toca cada semana.
+Estimación: un día de trabajo o menos para los cambios acordados; la funcionalidad de
+"solo ciclo lunar" es más grande.
+La referencia de textos es la hoja 04-TEXTOS_Revision_editorial_Mujer_Chakana
+(columna amarilla = texto final, columna G = notas para Andrés).
+Samari compartió la carpeta de Drive MAIKU 2027 con atobio459@gmail.com: 5
+documentos + 2 tablas con arquitectura, ontología, manual maestro, mapa de
+navegación y sistema de ciclicidad. Andrés los usará como contexto para Claude Code
+/ Codex.
+Amigas probadoras: una no encontraba dónde cambiar su ciclo; otra (en menopausia)
+no sabía cómo usar la app sin ciclo menstrual.
+Cambios por pantalla
+Todo lo acordado en la reunión, agrupado por dónde se toca. Los textos exactos salen de la
+hoja de revisión editorial.
+Hoy / dashboard ("Vuelve a ti")
+Botón "Círculo activo" (arriba a la derecha): nadie entiende qué es. Sustituirlo por
+"Configurar mi ciclo" con icono de engranaje o perfil, que lleve a la página de
+perfil/setup.
+"Estás aquí" → "Abre tu constelación": ahora lleva a la fase lunar externa. Debe llevar a
+tu arquetipo del día de tu ciclo.
+Dar más protagonismo a "Añadir otra huella" / registro: tiene mucho más dentro
+(chat, registro de estados, mensaje de la IA) de lo que sugiere el botón.
+Bloque "Habita tu momento": renombrar a "Tu reino"; hacer más grande "Ciclo 1" y la
+etiqueta "Agua · Día 3" (hoy solo se intuye por las gotitas).
+Escucha tu audio guía: el audio actual (el básico) pasa a ser solo el de la semana Agua.
+Preparar estructura para un audio por semana/reino.
+Ginergética — Plan de cambios (reunión 29 nov)
+Page 1 of 4
+PAGE 2
+Ciclo
+Perfil / setup
+Recursos / biblioteca
+Mi espacio / ritual
+Manual (/manual)
+Animaciones
+Explora la guía práctica / PDF: debe abrir el PDF del reino de la semana (p. ej. Reino
+Agua) + enlace al arquetipo de hoy.
+Umbral 03 / observatorio lunar ("Escuchar también es avanzar"): añadir enlace al
+arquetipo, igual que en el observatorio.
+"Muchas formas de ser tú" / Galería de arquetipos: en lugar de la galería completa
+(ya está en Ciclo), mostrar una mini galería con los arquetipos de esa semana.
+Revisar el copy ya cambiado de "Exprésate / Entra / Señal / Energía".
+En la rueda de semanas (Descenso · Impulso · Expansión · Integración = Agua, Tierra,
+Fuego, Aire), cada semana con un botón al recurso de su reino en la biblioteca (PDF
+Reino Agua, etc.).
+Mantener la edición de fecha de inicio de ciclo (por si se adelanta o se retrasa); tras
+Guardar y continuar, volver a Hoy.
+Plan gratuito / Círculo activo: a las admins les sale "Círculo activo" y a las usuarias sin
+suscripción "Plan gratuito". Decidir entre quitarlo de la cabecera o convertirlo en
+enlace: con suscripción → gestionar plan; sin suscripción → upgrade. Como mínimo,
+que esté en el perfil.
+Enlazar cada PDF de reino desde Ciclo y desde Hoy. Los PDFs actuales son bocetos;
+Samari hará los 4 definitivos.
+Revisar el texto al final del visor ("Si tu navegador no muestra el documento…").
+La página del ritual ("Un gesto pequeño. Un tiempo tuyo.") se llama Mi espacio; ajustar
+títulos y enlaces de vuelta.
+Samari revisará el copy ("Marca tu inicio", "Haz una pausa para escucharte", "Cada día
+una nueva mirada") y la funcionalidad; aplicar sus cambios cuando los envíe.
+Optimizar las animaciones de scroll (ondas/nubes) para mejorar rendimiento y
+experiencia. El botón de pausa puede quedarse para las animaciones.
+Ginergética — Plan de cambios (reunión 29 nov)
+Page 2 of 4
+PAGE 3
+Nuevas funcionalidades
+Tres ideas nuevas; la primera es el cambio grande ("no es imposible, es lógico").
+1. Modo "solo ciclo lunar" para quien no tiene ciclo menstrual (menopausia, etc.). En el
+setup ya aparece la elección Ciclo lunar · Ciclo menstrual · Ambos ciclos (maqueta de
+Samari en Canva, "Honra tu naturaleza cíclica"). Con solo lunar, los días del ciclo lunar
+se mapean a reinos y arquetipos (día 1 → Agua, la Visionaria…).
+2. Etapa de la vida (opcional): selector con 7 etapas (la niña, la joven, la madre… la
+abuela). Nombres en los documentos del Drive.
+3. Menú inferior según el mapa de navegación (doc 04-A): Hoy (Tu umbral, Mi Luna, Mi
+Ciclo, Mi Camino, Práctica de hoy, Mi Diario) · Maikú (Cuatro Reinos, recursos y
+rituales, biblioteca, formación) · Red Rubí · Mi espacio (perfil, Moonboard, registros,
+favoritos, programas). Nombres de navegación propuestos en la hoja: Hoy · Mi Centro,
+Mi Ciclo, Mi Moonboard, Mi Diario.
+Extra en Mi Diario: botón para descargar el mandala imprimible para rellenar a mano.
+Por decidir: qué se queda en abierto y qué solo con suscripción (arquetipos, guías
+semanales). Samari apunta a hacer casi todo privado salvo una parte visible.
+Contenido pendiente de Samari
+Lo que Andrés necesita recibir para cerrar los cambios:
+Orden de implementación
+Primero lo rápido y visible, luego los enlaces entre pantallas y al final lo estructural.
+1. Contexto: descargar los docs de MAIKU 2027 al repo (p. ej. /docs/maiku ) para
+Claude Code / Codex.
+2. Copys: aplicar los textos validados de la hoja (navegación, Tu umbral, etc.).
+3. Cambios rápidos de UI: "Configurar mi ciclo", "Tu reino" más grande, plan
+gratuito/upgrade, protagonismo del registro.
+Columna "Texto final de Dirección" completa y validada en la hoja de revisión.
+Los 4 PDFs definitivos de los reinos (Agua, Tierra, Fuego, Aire).
+Audios guía por semana/reino (hoy solo existe el básico).
+Mandala imprimible para Mi Diario.
+Nombres de las 7 etapas de la vida (en el Drive).
+Revisión del copy y la funcionalidad de /manual.
+Decisión sobre qué contenido es gratuito y qué es de suscripción.
+Ginergética — Plan de cambios (reunión 29 nov)
+Page 3 of 4
+PAGE 4
+4. Enlaces: "Estás aquí" → arquetipo; semanas de Ciclo → PDF del reino; guía práctica →
+reino de la semana; umbral/observatorio → arquetipo; mini galería de arquetipos de la
+semana.
+5. Audio por semana (estructura lista, aunque falten los audios).
+6. Optimizar animaciones.
+7. Modo solo lunar + etapa de vida (cambio grande, en una fase aparte).
+8. Menú según el mapa 04-A y gating por suscripción, cuando Samari lo cierre.
+Próximo paso: nueva reunión esta semana con Samari para revisar los cambios en la app.
+Ginergética — Plan de cambios (reunión 29 nov)
+Page 4 of 4

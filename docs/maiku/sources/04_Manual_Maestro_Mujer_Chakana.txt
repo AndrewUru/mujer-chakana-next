@@ -1,0 +1,150 @@
+Manual maestro de desarrollo
+Mujer Chakana · Ginergética
+Documento 04 · Versión 1.0 · 29 de noviembre de 2026
+Especificaciones funcionales consolidadas para valoración técnica y presupuesto. No constituyen una implementación ni una auditoría del código.
+Mandato de desarrollo
+Optimizar la aplicación existente, preservar su identidad sensorial y el patrimonio original, facilitar la autonomía editorial y conectar los recursos con programas, reservas y encuentros. No reconstruir sin justificación técnica.
+Documentos de referencia
+Documento Maestro 00 (actualización pendiente), Fundacional 01, Ontología 02, INV-01 Inventario Maestro, INV-02 Auditoría del Patrimonio Digital. Este manual consolida las propuestas 04-A a 04-E de la conversación.
+Alcance
+Las decisiones de navegación y priorización son propuestas para aprobación. Se mantienen los accesos adquiridos, las cuentas y los datos existentes. Los nombres, ilustraciones y correspondencias deben validarse con Dirección.
+04-A · Navegación
+Experiencia cotidiana clara, móvil primero y sin duplicar módulos.
+Espacio
+Contenido y acción
+Hoy
+Tu Umbral, Mi Luna, Mi Ciclo, Mi Camino, presencia y práctica del día, registro y próximo encuentro.
+Maikú
+Cuatro Reinos, prácticas, biblioteca, formación, acompañamientos y Activación Rubí.
+Red Rubí
+Activación, ceremonias de Luna Nueva, Iniciación al Círculo y círculos/nodos; acceso autónomo.
+Mi espacio
+Perfil, Moonboard, diario, favoritos, formaciones, sesiones, suscripción.
+Inicio y configuración
+Bienvenida breve; configuración corporal opcional; selección voluntaria de Mi Camino e intención; acceso directo a Hoy. Todos los pasos se pueden omitir y completar posteriormente.
+Debajo: una presencia arquetípica, una práctica principal, acceso directo al diario y, cuando proceda, un encuentro. Evitar desplazamientos largos y recomendaciones repetidas.
+Conservar y reorganizar
+Conservar Moonboard, registro, arquetipos, recursos, búsqueda, favoritos, perfil, postal lunar y chat Samari. Reubicar rutas existentes sin romper enlaces; mantener compatibilidad y accesibilidad.
+04-A · Pantallas de detalle
+Plantillas reutilizables y catálogo de recursos.
+Cuatro Reinos
+Reino
+Contenido de la plantilla
+Agua / Tierra / Fuego / Aire
+Introducción y correspondencias validadas, centros y órganos desde la enseñanza simbólica, presencias, rituales, biblioteca filtrada, programa relacionado.
+Biblioteca
+Mantener los ocho recursos visibles en la cuenta auditada y sus permisos indicados. Incorporar filtros por reino, formato, temática, etapa vital y acceso; búsqueda y favoritos. Si no hay resultados, mostrar estado vacío claro.
+Recursos identificados
+Acceso indicado
+Ritual de Agua Ancestral; Diario Lunar Menstrual; Guía de Activación Rubí; Reino Tierra; Práctica Maikú Diaria
+Gratuito
+Ritual de Tierra; Ritual de Fuego; Reino Agua
+Plan anual
+Mi Camino
+Ficha privada, editable y eliminable. Mostrar enseñanza, cualidades, prácticas y acceso voluntario al Camino de la Belleza y a sus ritos de paso. No inferir etapa por fecha de nacimiento ni exigir maternidad biológica.
+Criterio de aceptación
+La usuaria accede a su práctica y registro desde Hoy, encuentra la biblioteca y regresa a la navegación principal. Las cuentas, rutas y registros anteriores siguen disponibles.
+04-B · Administrador
+Una ficha maestra por recurso, múltiples asociaciones.
+Entidad
+Campos / función
+Recurso
+ID estable, título, descripción, tipo, temática, fuente, texto preparativo, estado, versión.
+Archivos
+Audio, PDF, vídeo, imagen, metadatos y permisos; varios por recurso.
+Taxonomías
+Reinos, arquetipos diferenciados, caminos vitales, niveles y temas.
+Relaciones
+Muchos a muchos: recursos, programas, reinos, caminos, experiencias.
+Programas / eventos
+Descripción, convocatorias, precio, modalidad, plazas y acción.
+Accesos / usuarias / Guías
+Derechos acumulables; perfil y certificación profesional.
+Flujo editorial
+Borrador → revisión → previsualización → publicación → archivo. Permitir recuperar versiones, exportar CSV/Excel y modificar asociaciones sin cambiar código. Evitar borrar recursos referenciados.
+Roles y permisos
+Dirección aprueba doctrina; gestión coordina; edición publica según autorización; diseño gestiona archivos; comercial administra convocatorias; técnico mantiene infraestructura; Guías acceden únicamente a herramientas autorizadas. Cuentas individuales y mínimo privilegio.
+04-C · Personalización
+Cuatro dimensiones independientes y un recorrido iniciático diferenciado.
+Dimensión
+Regla funcional
+Mi Luna
+Fase astronómica según fecha y zona horaria; correspondencias simbólicas validadas.
+Mi Ciclo
+Registro voluntario; admite ciclos irregulares y ausencia de menstruación. No imponer 28 días.
+Mi Camino
+Selección libre de etapa vital, persistente y eliminable.
+Mi Intención
+Preferencias voluntarias, modificables; exploración y programas.
+Siete caminos originales
+Niña; Elección; Joven Mujer; Madre; Recolectora y Ritualista; Abuela o Maestra; Sabia. IDs estables; textos e ilustraciones administrables.
+Reglas de recomendación
+Presentar fase lunar y estado corporal por separado; presencia del recorrido activo; una práctica principal; registro; enseñanza vital cuando corresponda; invitación voluntaria. Si falta contenido autorizado, usar una práctica general disponible. No inventar enseñanzas.
+28 Lunas y arquetipos
+Exportar las 28 presencias con identificador, orden, nombre, reino, ilustración, enseñanza, audio, práctica, reflexión, acceso y recursos. No confundir con las Trece Madres. Mantener separado el recorrido de 28 días del ciclo menstrual y del calendario astronómico.
+Asistente Samari
+Identificarse como asistente virtual, usar fuentes aprobadas (00, 02 y biblioteca autorizada), no suplantar a la autora, inventar canalizaciones o emitir diagnósticos. Revisar fuentes, seguridad y costes.
+04-D · Programas y reservas
+Descubrir, profundizar y acceder sin un recorrido comercial obligatorio.
+Programa / espacio
+Puerta de entrada
+Despertar de la Madre Interior
+Cuatro Portales y prácticas elementales
+Camino del Femenino
+Biblioteca y enseñanzas
+Certificación Guías Maikú
+Formación e interés profesional explícito
+Reprogramación Ginergética
+Metodología y directorio
+Camino de la Belleza
+Mi Camino y ritos de paso
+Red Rubí
+Activación opcional, Iniciación al Círculo, Luna Nueva
+Retiros y suscripción
+Agenda y catálogo
+Ficha de programa
+Nombre, imagen/vídeo, descripción, destinatarias, requisitos, modalidad, duración, recursos, precio y moneda, pagos, fechas, plazas, responsable, acción y estado. Estados: información, abierto, lista de espera, en curso, cerrado.
+Empezar por enlaces válidos a pagos y reservas existentes. Integrar después confirmación autorizada del pago, altas idempotentes y derechos acumulables. No cobrar ni otorgar acceso por una mera redirección.
+Directorio
+Ficha de Guía: nombre, fotografía, país, idioma, modalidad, certificaciones vigentes, servicios autorizados y reserva. La maestra tiene acceso de reserva propio. Comisiones y licencias pendientes.
+04-D · Integración y privacidad
+Aprovechar infraestructura; evitar costes y exposición innecesarios.
+Sistema
+Evaluación requerida
+Ginergética.com
+Experiencia principal y catálogo.
+WordPress / LearnDash / WooCommerce
+Evaluar páginas, formación, compras y permisos existentes.
+Calendly / Zoom
+Reservas y encuentros.
+Supabase
+Se observaron enlaces de almacenamiento; verificar arquitectura real.
+WhatsApp / Telegram
+Comunicación voluntaria; confirmar canales antes de integrar.
+Accesos
+Gratuito, suscripción, formación adquirida, sesión, certificación y comunidad: derechos acumulables, verificados en servidor. Preservar derechos históricos; distinguir metadatos públicos de archivos restringidos. Activación Rubí no es requisito de pertenencia a Red Rubí.
+Privacidad
+Separar ciclo menstrual, diario, emociones y edad ginergética de CRM y estadísticas comerciales. Controles de consentimiento, acceso, rectificación, exportación y eliminación; no incluir datos íntimos en registros técnicos o analítica. Revisar obligaciones de protección de datos antes de publicar.
+Indicadores
+Consultas agregadas, clics voluntarios, solicitudes, reservas, compras confirmadas y conversión. No usar información íntima para segmentación comercial ni trasladar datos de usuarias reales al entorno de pruebas.
+Pendientes de decisión
+Precios, condiciones de acceso, catálogo definitivo, licencias, comisiones, integraciones y reglas doctrinales de personalización. Dirección debe aprobarlos antes de implementación.
+04-E · Validación y entrega
+Desarrollar por fases, probar antes de publicar y disponer de restauración.
+Fase
+Entregable
+1 · Consolidación
+Auditoría de código, repositorio, infraestructura, tablas, permisos, IA, costes; exportación y copia restaurable.
+2 · Optimización
+Administrador, navegación, biblioteca y catálogo con enlaces funcionales.
+3 · Ampliación
+Mi Camino, Cuatro Reinos, personalización y Red Rubí.
+4 · Expansión
+Directorio, integración académica, pagos avanzados y estadísticas.
+Pruebas obligatorias
+Navegación móvil y escritorio; accesibilidad y rendimiento; registros conservados; fase lunar independiente; modalidad sin menstruación; edición y borrado de Mi Camino; recursos sin duplicación; reproducción de medios; permisos por cuenta; compras y reservas sin duplicación; aislamiento de datos privados; recuperación de copia y rollback.
+Piloto y aprobación
+Propuesta de 7–12 participantes: nuevas y actuales, distintos momentos vitales, estudiantes, Guías y Red Rubí. Usar datos ficticios cuando sea posible. Comprobar comprensión, acceso a práctica, registro, recursos e inscripción. Registrar evidencia, defectos y aprobación de Dirección.
+Solicitud al programador
+Entregar diagnóstico técnico, alcance por fase, dependencias, alternativas, horas y tarifa, costes de terceros y mantenimiento, riesgos y calendario. No realizar cambios en producción sin aprobación y plan de reversión. Utilizar el archivo 04-PLAN para presupuesto y seguimiento.
+Fuente de trabajo: especificaciones 04-A a 04-E redactadas en conversación y observaciones del panel https://www.ginergetica.com/dashboard. No se ha inspeccionado el repositorio ni comprobado individualmente todos los archivos o permisos.

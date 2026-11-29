@@ -1,23 +1,14 @@
-export const calcularDiaCiclo = (startDate: string): number => {
-  const hoy = new Date();
-  const inicio = new Date(startDate);
-  const diferenciaDias = Math.floor(
-    (hoy.getTime() - inicio.getTime()) / (1000 * 60 * 60 * 24)
-  );
+import { localDate, journeyAt } from "./experience";
 
-  if (diferenciaDias < 0) return 1; // Previene errores si la fecha está mal
-  if (diferenciaDias === 0) return 1;
-
-  return (diferenciaDias % 28) + 1;
-};
+export const calcularDiaCiclo = (startDate: string): number => journeyAt(startDate, localDate())?.day ?? 1;
 
 export const DIAS_CICLO = 28;
 const DIA_MS = 86_400_000;
 
-export type FaseCiclo = "Menstrual" | "Folicular" | "Ovulatoria" | "Lútea";
+export type FaseCiclo = "Agua" | "Tierra" | "Fuego" | "Aire";
 
 export const faseDelDia = (dia: number): FaseCiclo =>
-  dia <= 7 ? "Menstrual" : dia <= 14 ? "Folicular" : dia <= 21 ? "Ovulatoria" : "Lútea";
+  dia <= 7 ? "Agua" : dia <= 14 ? "Tierra" : dia <= 21 ? "Fuego" : "Aire";
 
 /**
  * Día, vuelta y fase del ciclo en una fecha (AAAA-MM-DD), según la fecha de

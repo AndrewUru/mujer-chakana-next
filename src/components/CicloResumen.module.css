@@ -46,3 +46,5 @@
 .immersive .dailyTip p { color: var(--scene-accent,#e6c07a); }
 .immersive .dailyTip span { color: #fff8f3b8; }
 .immersive .access { background: #160b10cc; border: 1px solid #ffffff22; color: #fff8f3; }
+
+.elementTop > span { font-size: 1.1rem; font-weight: 650; } .elementTop > small { font-size: .85rem; }

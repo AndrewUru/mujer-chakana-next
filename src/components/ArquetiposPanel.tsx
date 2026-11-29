@@ -34,7 +34,7 @@ export default function ArquetiposPanel({
       <div className="mx-auto flex max-w-2xl flex-col items-center gap-4">
         <h2 className="flex items-center justify-center gap-2 text-2xl font-semibold text-rose-900 sm:text-3xl">
           <GalleryThumbnails className="h-6 w-6 text-rose-500" />
-          Galería de arquetipos
+          Galería de presencias diarias
         </h2>
         <p className="text-base text-rose-700">
           Accede a los arquetipos visuales y sus enseñanzas para profundizar cada

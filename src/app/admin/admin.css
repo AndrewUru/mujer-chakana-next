@@ -95,3 +95,9 @@
 .admin-workspace main:not(.admin-page) button.admin-quiet-button { background: transparent; color: #a33847; padding: 4px 0; font-size: 13px; font-weight: 800; text-decoration: underline; text-underline-offset: 3px; }
 .admin-workspace nav[aria-label="Breadcrumb"] :is(a, span) { color: var(--admin-muted); }
 .admin-workspace nav[aria-label="Breadcrumb"] li > span:only-child { color: var(--admin-ink); }
+
+.admin-legacy-form form { display: grid; gap: 1rem; }
+.admin-legacy-form label { display: grid; gap: .4rem; }
+.admin-legacy-form input:not([type=checkbox]), .admin-legacy-form select, .admin-legacy-form textarea { width: 100%; min-height: 44px; padding: .65rem; border: 1px solid #c8b9c3; border-radius: .5rem; background: white; color: #30202e; }
+.admin-legacy-form fieldset { display: flex; flex-wrap: wrap; gap: .8rem; border: 1px solid #ddd; padding: 1rem; }
+.admin-legacy-form fieldset label { display: flex; align-items: center; gap: .4rem; }

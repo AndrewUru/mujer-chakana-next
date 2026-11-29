@@ -1,0 +1,153 @@
+04-F | Sistema de ciclicidad lunar y menstrual
+Documento complementario al Manual Maestro Mujer Chakana · Versión 1.0 · 29 de noviembre de 2026 · Propuesta para validación editorial y técnica
+1. Propósito y alcance
+Integrar el ciclo lunar y el ciclo menstrual en Mujer Chakana como una capa transversal de personalización y acceso al patrimonio ginergético. No modifica el menú principal, los programas, las inscripciones ni el recorrido de las 28 Lunas.
+Control documental: el código 04-F evita colisionar con el 04-D (programas, inscripciones, reservas y monetización) y el 04-E (pruebas). Se añade al conjunto existente; no sustituye esos archivos.
+2. Fundamento ginergético
+La Ginergía es una expresión específica del Éter vinculada al femenino. La Ginergética estudia este campo; Maikú es la energía que, dentro de esta enseñanza, permite conectar con la conciencia de Gaia a través de sus Cuatro Reinos. La Presencia y el Corazón de Rubí actúan como centro integrador de la experiencia.
+El ciclo exterior y el interior son independientes. Sus correspondencias con los reinos son simbólicas y pedagógicas, no una afirmación de sincronización fisiológica ni una herramienta diagnóstica.
+3. Cuatro temporalidades, un centro
+Recorrido
+Temporalidad
+Función
+Mi Luna
+Astronómica
+Observar el ciclo exterior
+Mi Ciclo
+Biológica personal
+Registrar la experiencia corporal
+28 Lunas
+Iniciática
+Continuar el recorrido formativo
+Camino de la Belleza
+Vital
+Acompañar las siete edades
+4. Matriz de correspondencias
+La siguiente matriz recupera la correspondencia trabajada previamente. Las asociaciones editoriales se validarán con la autora antes de publicarlas.
+Reino
+Luna
+Momento menstrual
+Estación simbólica
+Agua
+Nueva
+Menstruación
+Invierno
+Tierra
+Creciente
+Folicular posmenstrual
+Primavera
+Fuego
+Llena
+Ovulación
+Verano
+Aire
+Menguante
+Lútea
+Otoño
+5. Lectura combinada: las dos lunas
+La luna exterior y la interior pueden encontrarse en cualquiera de los cuatro reinos. La aplicación puede combinar sus etiquetas para ofrecer recursos sin crear dieciséis programas nuevos.
+Interior / exterior
+Agua
+Tierra
+Fuego
+Aire
+Agua
+Agua / Agua
+Agua / Tierra
+Agua / Fuego
+Agua / Aire
+Tierra
+Tierra / Agua
+Tierra / Tierra
+Tierra / Fuego
+Tierra / Aire
+Fuego
+Fuego / Agua
+Fuego / Tierra
+Fuego / Fuego
+Fuego / Aire
+Aire
+Aire / Agua
+Aire / Tierra
+Aire / Fuego
+Aire / Aire
+Ejemplo: menstruación con luna llena → Agua interior y Fuego exterior. Se prioriza la escucha del cuerpo y se ofrece, opcionalmente, una práctica de Fuego. Ninguna combinación se considera superior o más equilibrada.
+Nota fisiológica: la menstruación ocurre durante la fase folicular; la separación en cuatro momentos es experiencial. La ovulación no se confirma por un cálculo de calendario. El ciclo lunar dura aproximadamente 29,5 días y los ciclos menstruales tienen duraciones variables.
+6. Experiencia de usuaria
+Se conserva la navegación acordada: Hoy, Maikú, Red Rubí y Mi espacio. No se crea una quinta pestaña. «Las dos lunas» es un concepto pedagógico, no un nuevo menú obligatorio.
+Ubicación
+Contenido / comportamiento
+Hoy · Mi Luna
+Fase exterior actual, reino asociado y acceso al recurso.
+Hoy · Mi Ciclo
+Registro voluntario, fase estimada o declarada y acceso a recursos.
+Hoy · 28 Lunas
+Progreso independiente; nunca se reinicia por un cambio de fase.
+Hoy · Mi Camino vital
+Acceso al Camino de la Belleza sin cambios en su lógica.
+Mi espacio
+Preferencias, historial propio, edición y eliminación de registros.
+Maikú
+Accesos al patrimonio, los reinos y los programas ya existentes.
+7. Modalidades de acompañamiento
+Permitir activar o desactivar Mi Ciclo. Ofrecer seguimiento menstrual voluntario, ciclos irregulares, embarazo/posparto, perimenopausia, menopausia y acompañamiento exclusivamente lunar o simbólico. No exigir información reproductiva para utilizar la aplicación.
+Si no hay datos suficientes, mostrar «Fase no determinada». Permitir que la usuaria registre su experiencia sin inferir ovulación ni asignar una fase por defecto. No utilizar las recomendaciones como anticoncepción, diagnóstico o tratamiento.
+8. Texto propuesto para la interfaz
+Mi Luna: Descubre el momento del ciclo lunar y explora el reino de Gaia asociado.Mi Ciclo: Escucha tu cuerpo y registra tu propio ritmo, sin forzarlo a coincidir con la Luna.Las dos lunas: No necesitan coincidir para estar en armonía. Cada encuentro es una oportunidad de presencia y autoconocimiento.
+9. Patrimonio y reglas de recomendación
+Un recurso original, múltiples vías de acceso. Se reutilizan los identificadores y las fichas existentes; no se duplican los archivos audiovisuales ni se alteran sus permisos.
+Recurso
+Reino
+Etiqueta lunar
+Etiqueta menstrual
+Agua Ancestral
+Agua
+Nueva
+Menstruación
+Ritual de Tierra
+Tierra
+Creciente
+Folicular
+Ritual de Fuego
+Fuego
+Llena
+Ovulatoria
+Práctica de Aire*
+Aire
+Menguante
+Lútea
+* Disponibilidad y publicación pendientes de comprobar en el inventario. No presupone que exista una grabación.
+10. Configuración desde el administrador
+Añadir al catálogo etiquetas múltiples: reino, fase lunar, fase menstrual, edad vital, etapa de 28 Lunas, modalidad, tipo de recurso, estado editorial y permisos de acceso. Distinguir etiquetas simbólicas de datos personales. Mantener edición y publicación centralizadas.
+11. Motor de recomendaciones
+Primero filtrar recursos publicados y autorizados para la usuaria. Después priorizar los que coincidan con la fase interior declarada o estimada, y ofrecer la fase exterior como opción complementaria. Si no existe fase interior, utilizar solo la exterior o mostrar recursos generales. Eliminar duplicados por identificador y mostrar el motivo de cada sugerencia.
+Si no hay coincidencias, ofrecer acceso al reino o biblioteca general. Las recomendaciones no deben cambiar el progreso, las inscripciones, los precios ni los permisos existentes. Evitar mensajes que atribuyan síntomas o estados emocionales a una fase de manera determinista.
+12. Requisitos técnicos y aceptación
+Requisito
+Criterio verificable
+Luna exterior
+Fuente astronómica verificable; fechas de transición y zona horaria de la usuaria. Definir el agrupamiento de las ocho fases en cuatro categorías.
+Ciclo interior
+Registro voluntario y editable; fase con origen declarado/estimado/desconocido; no asumir ciclos de 28 días.
+Privacidad
+Consentimiento explícito cuando corresponda, minimización, acceso restringido, exportación y borrado; no compartir datos menstruales con comunidad o marketing.
+Independencia
+Cambiar de fase lunar o menstrual no altera las 28 Lunas ni el Camino de la Belleza.
+Catálogo
+Reutilizar identificadores, respetar permisos y mostrar solo contenido publicado.
+Pruebas
+Verificar 16 combinaciones, ausencia de datos, ciclos irregulares, desactivación, cambios de zona horaria y recursos sin coincidencia.
+13. Integración con los documentos existentes
+Documento
+Intervención posterior
+00 Maestro / 02 Ontología / 03 Cosmología
+Añadir principio y matriz; referenciar 04-F.
+04 Manual / 04-A Navegación
+Añadir referencia en Mi Luna y Mi Ciclo.
+04-B Administrador / 04-C Personalización
+Referenciar etiquetas y reglas del 04-F.
+04-D / 04-E
+Conservar monetización; ampliar pruebas en 04-E.
+05 / Inventario / Tabla de contenidos
+Aclarar independencia; añadir etiquetas y referencia al 04-F.
+Pendiente de validación: nomenclatura editorial final, agrupación astronómica, revisión de privacidad y contraste con las copias definitivas de Drive. Este documento no modifica archivos existentes.

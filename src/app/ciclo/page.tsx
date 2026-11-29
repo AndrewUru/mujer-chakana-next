@@ -9,6 +9,8 @@ import { DURATION, enter } from "@/lib/motion";
 import { AlertTriangle, ArrowDown, ArrowUpRight, AudioLines, FileText, Sparkles } from "lucide-react";
 import ArchetypeImmersion, { WEEK_META, type ArquetipoDia } from "./ArchetypeImmersion";
 import { supabase } from "@/lib/supabaseClient";
+import { experienceAt, REALMS, realmHref } from "@/lib/experience";
+import { loadExperience } from "@/lib/experience-store";
 import styles from "./ciclo.module.css";
 
 export default function CicloPage() {
@@ -16,6 +18,7 @@ export default function CicloPage() {
   const reduceMotion = useReducedMotion();
   const [ciclo, setCiclo] = useState<ArquetipoDia[]>([]);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState(false);
   // Día del ciclo de la usuaria (1–28) y arquetipo abierto en la vista inmersiva.
   const [today, setToday] = useState<number | null>(null);
   const [openDay, setOpenDay] = useState<number | null>(null);
@@ -29,17 +32,20 @@ export default function CicloPage() {
       const { data: perfil, error: perfilError } = await supabase
         .from("perfiles").select("suscripcion_activa, fecha_inicio")
         .eq("user_id", session.user.id).maybeSingle();
-      if (perfilError || !perfil?.suscripcion_activa) return router.replace("/suscripcion");
+      if (perfilError) throw perfilError;
+      if (!perfil?.suscripcion_activa) return router.replace("/suscripcion");
 
       const { data, error } = await supabase.from("mujer_chakana")
         .select("id, dia_ciclo, semana, arquetipo, descripcion, imagen_url, elemento, audio_url, ritual_pdf, tip_extra")
         .order("dia_ciclo", { ascending: true });
-      if (error) console.error("Error al cargar el ciclo:", error.message);
-      const inicio = perfil.fecha_inicio ? new Date(`${String(perfil.fecha_inicio).slice(0, 10)}T00:00:00`) : null;
-      const dias = inicio && Number.isFinite(inicio.getTime()) ? Math.floor((Date.now() - inicio.getTime()) / 86400000) : null;
-      if (active) { setCiclo(data ?? []); setToday(dias === null ? null : ((dias % 28) + 28) % 28 + 1); setLoading(false); }
+      if (error) throw error;
+      const { preferences } = await loadExperience(supabase, session.user.id, perfil.fecha_inicio);
+      const current = experienceAt(preferences);
+      const requested = Number(new URLSearchParams(window.location.search).get("dia"));
+      if (active) { setCiclo(data ?? []); setToday(current.activeDay); if (Number.isInteger(requested) && requested >= 1 && requested <= 28) setOpenDay(requested); setLoading(false); }
+
     }
-    void loadAtlas();
+    void loadAtlas().catch(() => { if (active) { setLoadError(true); setLoading(false); } });
     return () => { active = false; };
   }, [router]);
 
@@ -63,7 +69,7 @@ export default function CicloPage() {
   if (!ciclo.length) return (
     <main className={styles.empty}>
       <AlertTriangle aria-hidden="true" /><h1>El atlas está en pausa</h1>
-      <p>No encontramos arquetipos disponibles en este momento.</p>
+      <p>{loadError ? "No pudimos cargar tu atlas. Intenta recargar la página." : "No encontramos arquetipos disponibles en este momento."}</p>
       <Link href="/dashboard">Volver al observatorio</Link>
     </main>
   );
@@ -78,7 +84,7 @@ export default function CicloPage() {
         <div className={styles.heroGrid}>
           <motion.div className={styles.heroCopy} initial={reduceMotion ? false : { opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={enter(DURATION.reveal)}>
             <p>Atlas cíclico</p><h1>Veintiocho voces.<em>Una sola vuelta.</em></h1>
-            <div className={styles.heroIntro}><span>01</span><p>No vienes a elegir un arquetipo. Vienes a reconocer cuál de ellos ya está hablando en ti.</p></div>
+            <div className={styles.heroIntro}><span>01</span><p>Explora las 28 presencias originales y sus enseñanzas. Este recorrido simbólico es independiente de la duración de tu ciclo menstrual.</p></div>
             {todayItem && <button type="button" className={styles.todayCue} onClick={() => setOpenDay(todayItem.dia_ciclo)}><span>Hoy · Día {String(todayItem.dia_ciclo).padStart(2, "0")}</span><strong>{todayItem.arquetipo}</strong><ArrowUpRight aria-hidden="true" /></button>}
           </motion.div>
           <motion.div className={styles.orbit} initial={reduceMotion ? false : { opacity: 0, scale: .82 }} animate={{ opacity: 1, scale: 1 }} transition={{ ...enter(DURATION.reveal), delay: .15 }} aria-hidden="true">
@@ -105,6 +111,7 @@ export default function CicloPage() {
                 <div><p>Umbral {week} · {elements.join(" / ")}</p><h2>{meta.name}</h2></div>
                 <div className={styles.chapterIntent}><strong>{meta.action}</strong><span>{meta.copy}</span></div>
               </div>
+              <Link className={styles.todayCue} href={realmHref(REALMS[weekNumber - 1], "pdf")}>Guía del Reino {REALMS[weekNumber - 1]} <ArrowUpRight size={18}/></Link>
               <div className={styles.cardGrid}>
                 {items.map((day, index) => (
                   <article key={day.id} className={`${styles.card} ${index === 0 && sectionIndex % 2 === 0 ? styles.cardFeatured : ""}`} data-today={day.dia_ciclo === today}>

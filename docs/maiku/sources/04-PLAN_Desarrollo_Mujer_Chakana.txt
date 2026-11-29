@@ -1,0 +1,78 @@
+SHEET Plan de desarrollo
+A1: 04-PLAN · Desarrollo tecnológico de Mujer Chakana
+A2: Horas y tarifas: introducir presupuesto del programador. Importes sin IVA. Prioridades propuestas.
+A3: ID | B3: Fase | C3: Prioridad | D3: Tarea | E3: Dependencias | F3: Criterio de entrega | G3: Responsable propuesto | H3: Estado | I3: Horas | J3: €/hora | K3: Coste € | L3: Observaciones
+A4: T01 | B4: 1.0 | C4: P0 | D4: Auditar repositorio, dependencias e infraestructura | E4: — | F4: Informe y costes recurrentes | G4: Programador | H4: Pendiente
+A5: T02 | B5: 1.0 | C5: P0 | D5: Inventariar tablas, autenticación, permisos y suscripciones | E5: T01 | F5: Mapa de datos y accesos | G5: Programador | H5: Pendiente
+A6: T03 | B6: 1.0 | C6: P0 | D6: Exportar recursos, archivos y 28 arquetipos | E6: T02 | F6: Exportación completa con IDs | G6: Programador | H6: Pendiente
+A7: T04 | B7: 1.0 | C7: P0 | D7: Copia de seguridad y prueba de restauración | E7: T02 | F7: Restauración demostrada | G7: Programador | H7: Pendiente
+A8: T05 | B8: 1.0 | C8: P0 | D8: Configurar entorno de pruebas | E8: T04 | F8: Entorno aislado, datos ficticios | G8: Programador | H8: Pendiente
+A9: T06 | B9: 1.0 | C9: P0 | D9: Auditar asistente Samari, fuentes y costes | E9: T01 | F9: Informe IA y riesgos | G9: Programador | H9: Pendiente
+A10: T07 | B10: 1.0 | C10: P0 | D10: Validar alcance y arquitectura con Dirección | E10: T01–T06 | F10: Aprobación documentada | G10: Programador | H10: Pendiente
+A11: T08 | B11: 2.0 | C11: P1 | D11: Ampliar ficha maestra de recursos | E11: T07 | F11: Edición sin tocar código | G11: Programador | H11: Pendiente
+A12: T09 | B12: 2.0 | C12: P1 | D12: Relaciones múltiples y taxonomías | E12: T08 | F12: Sin duplicar recursos | G12: Programador | H12: Pendiente
+A13: T10 | B13: 2.0 | C13: P1 | D13: Permisos editoriales, versiones y publicación | E13: T08 | F13: Roles y previsualización | G13: Programador | H13: Pendiente
+A14: T11 | B14: 2.0 | C14: P1 | D14: Biblioteca, búsqueda y filtros | E14: T09 | F14: Ocho recursos conservados | G14: Programador | H14: Pendiente
+A15: T12 | B15: 2.0 | C15: P1 | D15: Navegación Hoy / Maikú / Red Rubí / Mi espacio | E15: T07 | F15: Rutas y registros conservados | G15: Programador | H15: Pendiente
+A16: T13 | B16: 2.0 | C16: P1 | D16: Simplificar Hoy y acceso directo al diario | E16: T12 | F16: Práctica y registro accesibles | G16: Programador | H16: Pendiente
+A17: T14 | B17: 2.0 | C17: P1 | D17: Catálogo administrable de programas | E17: T08 | F17: Estados y convocatorias editables | G17: Programador | H17: Pendiente
+A18: T15 | B18: 2.0 | C18: P1 | D18: Enlaces de inscripción y reserva existentes | E18: T14 | F18: Destinos válidos | G18: Programador | H18: Pendiente
+A19: T16 | B19: 2.0 | C19: P1 | D19: Auditar y preservar derechos adquiridos | E19: T02 | F19: Pruebas por tipo de cuenta | G19: Programador | H19: Pendiente
+A20: T17 | B20: 2.0 | C20: P1 | D20: Validar fase 2 en móvil y escritorio | E20: T08–T16 | F20: Aprobación Dirección | G20: Programador | H20: Pendiente
+A21: T18 | B21: 3.0 | C21: P2 | D21: Mi Camino: siete opciones, persistencia y borrado | E21: T09,T12 | F21: Selección voluntaria | G21: Programador | H21: Pendiente
+A22: T19 | B22: 3.0 | C22: P2 | D22: Plantilla común de Cuatro Reinos | E22: T09,T12 | F22: Cuatro vistas dinámicas | G22: Programador | H22: Pendiente
+A23: T20 | B23: 3.0 | C23: P2 | D23: Separar calendario lunar, ciclo y recorrido 28 días | E23: T03,T07 | F23: Cálculos independientes | G23: Programador | H23: Pendiente
+A24: T21 | B24: 3.0 | C24: P2 | D24: Modalidad sin menstruación y ciclo irregular | E24: T20 | F24: Sin imposición de duración | G24: Programador | H24: Pendiente
+A25: T22 | B25: 3.0 | C25: P2 | D25: Motor de recomendaciones y prácticas | E25: T09,T18–T21 | F25: Solo recursos autorizados | G25: Programador | H25: Pendiente
+A26: T23 | B26: 3.0 | C26: P2 | D26: Integrar Camino de la Belleza y ritos de paso | E26: T14,T18 | F26: Enlaces contextuales | G26: Programador | H26: Pendiente
+A27: T24 | B27: 3.0 | C27: P2 | D27: Red Rubí, Activación y agenda de ceremonias | E27: T09,T12 | F27: Acceso autónomo | G27: Programador | H27: Pendiente
+A28: T25 | B28: 3.0 | C28: P2 | D28: Revisar asistente y fuentes doctrinales | E28: T06,T09 | F28: Asistente identificado | G28: Programador | H28: Pendiente
+A29: T26 | B29: 3.0 | C29: P2 | D29: Controles de privacidad y separación comercial | E29: T02,T22 | F29: Sin transferencia de datos íntimos | G29: Programador | H29: Pendiente
+A30: T27 | B30: 3.0 | C30: P2 | D30: Piloto y aprobación de fase 3 | E30: T18–T26 | F30: Informe de incidencias | G30: Programador | H30: Pendiente
+A31: T28 | B31: 4.0 | C31: P3 | D31: Directorio internacional de Guías | E31: T14,T27 | F31: Certificaciones y reservas | G31: Programador | H31: Pendiente
+A32: T29 | B32: 4.0 | C32: P3 | D32: Integración de compras y altas idempotentes | E32: T15,T16 | F32: Pago confirmado en servidor | G32: Programador | H32: Pendiente
+A33: T30 | B33: 4.0 | C33: P3 | D33: Integrar accesos académicos y sesiones | E33: T29 | F33: Mi espacio actualizado | G33: Programador | H33: Pendiente
+A34: T31 | B34: 4.0 | C34: P3 | D34: Sincronizar favoritos entre dispositivos | E34: T02,T27 | F34: Favoritos persistentes | G34: Programador | H34: Pendiente
+A35: T32 | B35: 4.0 | C35: P3 | D35: Estadísticas agregadas de conversiones | E35: T26,T29 | F35: Sin datos íntimos | G35: Programador | H35: Pendiente
+A36: T33 | B36: 4.0 | C36: P3 | D36: Pruebas de regresión, seguridad y rollback | E36: T28–T32 | F36: Evidencia y restauración | G36: Programador | H36: Pendiente
+A37: T34 | B37: 4.0 | C37: P3 | D37: Publicación aprobada y documentación de entrega | E37: T33 | F37: Entrega y mantenimiento | G37: Programador | H37: Pendiente
+SHEET Resumen
+A1: 04-PLAN · Resumen de presupuesto y avance
+A3: Fase | B3: Tareas | C3: Completadas | D3: Presupuestadas | E3: Horas informadas | F3: Coste informado €
+A4: 1.0 | B4: 7 | C4: 0 | D4: 0 | E4: 0 | F4: 0
+A5: 2.0 | B5: 10 | C5: 0 | D5: 0 | E5: 0 | F5: 0
+A6: 3.0 | B6: 10 | C6: 0 | D6: 0 | E6: 0 | F6: 0
+A7: 4.0 | B7: 7 | C7: 0 | D7: 0 | E7: 0 | F7: 0
+A8: TOTAL | B8: 34 | C8: 0 | D8: 0 | E8: 0 | F8: 0
+A10: IVA (%)
+A11: Coste recurrente mensual (€)
+A12: Coste con IVA (€)
+A14: Los importes son parciales hasta presupuestar todas las tareas. IVA y mantenimiento: pendientes.
+A15: Avance | B15: 0
+A16: Cobertura presupuesto | B16: 0
+SHEET Validación
+A1: ID | B1: Área | C1: Prueba | D1: Resultado | E1: Evidencia | F1: Responsable
+A2: QA01 | B2: Navegación | C2: Cuatro secciones accesibles | D2: Pendiente
+A3: QA02 | B3: Navegación | C3: Registro directo desde Hoy | D3: Pendiente
+A4: QA03 | B4: Navegación | C4: Rutas existentes conservadas | D4: Pendiente
+A5: QA04 | B5: Navegación | C5: Móvil y escritorio | D5: Pendiente
+A6: QA05 | B6: Personalización | C6: Fase lunar independiente | D6: Pendiente
+A7: QA06 | B7: Personalización | C7: Modalidad sin seguimiento menstrual | D7: Pendiente
+A8: QA07 | B8: Personalización | C8: Mi Camino voluntario, editable y eliminable | D8: Pendiente
+A9: QA08 | B9: Personalización | C9: Recomendaciones autorizadas | D9: Pendiente
+A10: QA09 | B10: Patrimonio | C10: Publicar sin código | D10: Pendiente
+A11: QA10 | B11: Patrimonio | C11: Relaciones sin duplicación | D11: Pendiente
+A12: QA11 | B12: Patrimonio | C12: Audios y PDF funcionan | D12: Pendiente
+A13: QA12 | B13: Patrimonio | C13: 28 arquetipos conservados | D13: Pendiente
+A14: QA13 | B14: Comercial | C14: Reservas e inscripciones válidas | D14: Pendiente
+A15: QA14 | B15: Comercial | C15: Derechos históricos conservados | D15: Pendiente
+A16: QA15 | B16: Comercial | C16: Convocatorias editables | D16: Pendiente
+A17: QA16 | B17: Comercial | C17: Pago confirmado sin duplicar | D17: Pendiente
+A18: QA17 | B18: Seguridad | C18: Separación de datos íntimos y CRM | D18: Pendiente
+A19: QA18 | B19: Seguridad | C19: Permisos por rol | D19: Pendiente
+A20: QA19 | B20: Seguridad | C20: Exportación y eliminación de datos | D20: Pendiente
+A21: QA20 | B21: Seguridad | C21: Restauración comprobada | D21: Pendiente
+A22: QA21 | B22: Identidad | C22: Coherencia con 00 y 02 | D22: Pendiente
+A23: QA22 | B23: Identidad | C23: Identidad visual preservada | D23: Pendiente
+A24: QA23 | B24: Identidad | C24: Accesibilidad y claridad | D24: Pendiente
+A25: QA24 | B25: Identidad | C25: Sin presión comercial invasiva | D25: Pendiente

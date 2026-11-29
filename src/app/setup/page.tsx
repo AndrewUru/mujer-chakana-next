@@ -75,7 +75,7 @@ export default function SetupPage() {
       <div className={styles.layout}>
         <section className={styles.story} aria-labelledby="setup-title">
           <p className={styles.eyebrow}>01 / Un punto de partida</p>
-          <h1 id="setup-title">Tu ciclo empieza<br /><em>contigo.</em></h1>
+          <h1 id="setup-title">Tu experiencia<br /><em>a tu manera.</em></h1>
           <p className={styles.intro}>Dale un nombre a este espacio y un comienzo a tu recorrido. Puedes volver aquí cuando necesites ajustar tu perfil.</p>
           {loading ? <p className={styles.loading} role="status">Preparando tu espacio...</p> : perfil ? (
             <div className={styles.summary}>
@@ -104,8 +104,9 @@ export default function SetupPage() {
         <section className={styles.panel} aria-labelledby="profile-title">
           <p className={styles.eyebrow}>02 / A tu manera</p>
           <h2 id="profile-title">Habita tu <em>espacio.</em></h2>
-          <p className={styles.panelIntro}>Tu nombre, tu imagen y el inicio de esta vuelta.</p>
+          <p className={styles.panelIntro}>Tu perfil, tu acompañamiento lunar o corporal y tu camino vital.</p>
           <SetupPerfil />
+          <nav aria-label="Mi espacio" className="flex flex-wrap gap-5 mt-8"><Link href="/mi-camino">Mi Camino</Link><Link href="/moonboard">Mi Moonboard</Link><Link href="/registros">Mi Diario</Link><Link href="/recursos?favoritos=si">Mis favoritos</Link><Link href="/maiku">Maikú</Link><Link href="/red-rubi">Red Rubí</Link><Link href="/privacidad">Mis datos</Link></nav>
         </section>
       </div>
     </main>

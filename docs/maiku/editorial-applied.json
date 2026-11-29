@@ -1,0 +1,146 @@
+[
+  {
+    "id": "TXT-008",
+    "files": [
+      "src\\components\\Moonboard.tsx",
+      "src\\components\\RitmoPorFase.tsx",
+      "src\\app\\dashboard\\page.tsx",
+      "src\\app\\manual\\page.tsx"
+    ]
+  },
+  {
+    "id": "TXT-011",
+    "files": []
+  },
+  {
+    "id": "TXT-016",
+    "files": []
+  },
+  {
+    "id": "TXT-024",
+    "files": [
+      "src\\components\\CicloResumen.tsx"
+    ]
+  },
+  {
+    "id": "TXT-026",
+    "files": [
+      "src\\components\\CicloResumen.tsx"
+    ]
+  },
+  {
+    "id": "TXT-028",
+    "files": [
+      "src\\components\\CicloResumen.tsx"
+    ]
+  },
+  {
+    "id": "TXT-030",
+    "files": [
+      "src\\components\\CicloResumen.tsx"
+    ]
+  },
+  {
+    "id": "TXT-031",
+    "files": [
+      "src\\components\\CicloResumen.tsx",
+      "src\\components\\RitualViewer.tsx"
+    ]
+  },
+  {
+    "id": "TXT-033",
+    "files": [
+      "src\\components\\CicloResumen.tsx"
+    ]
+  },
+  {
+    "id": "TXT-041",
+    "files": [
+      "src\\components\\Moonboard.tsx"
+    ]
+  },
+  {
+    "id": "TXT-042",
+    "files": [
+      "src\\components\\Moonboard.tsx"
+    ]
+  },
+  {
+    "id": "TXT-046",
+    "files": [
+      "src\\components\\moonboard\\MoonboardObservatory.tsx"
+    ]
+  },
+  {
+    "id": "TXT-048",
+    "files": [
+      "src\\components\\moonboard\\MoonboardObservatory.tsx"
+    ]
+  },
+  {
+    "id": "TXT-064",
+    "files": [
+      "src\\app\\dashboard\\page.tsx"
+    ]
+  },
+  {
+    "id": "TXT-068",
+    "files": [
+      "src\\app\\dashboard\\page.tsx"
+    ]
+  },
+  {
+    "id": "TXT-070",
+    "files": []
+  },
+  {
+    "id": "TXT-072",
+    "files": [
+      "src\\app\\dashboard\\page.tsx"
+    ]
+  },
+  {
+    "id": "TXT-073",
+    "files": [
+      "src\\components\\ArquetiposPanel.tsx"
+    ]
+  },
+  {
+    "id": "TXT-078",
+    "files": [
+      "src\\app\\dashboard\\page.tsx"
+    ]
+  },
+  {
+    "id": "TXT-079",
+    "files": [
+      "src\\app\\dashboard\\page.tsx"
+    ]
+  },
+  {
+    "id": "TXT-080",
+    "files": []
+  },
+  {
+    "id": "TXT-082",
+    "files": [
+      "src\\components\\RecursosList.tsx"
+    ]
+  },
+  {
+    "id": "TXT-099",
+    "files": []
+  },
+  {
+    "id": "TXT-100",
+    "files": []
+  },
+  {
+    "id": "TXT-101",
+    "files": []
+  },
+  {
+    "id": "TXT-102",
+    "files": []
+  }
+]

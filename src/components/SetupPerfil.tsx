@@ -4,6 +4,8 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { supabase } from "@/lib/supabaseClient";
+import { defaultPreferences, LIFE_PATHS, REALMS, localDate, type ExperiencePreferences, type CycleMode, type LifePath, type Realm } from "@/lib/experience";
+import { loadExperience } from "@/lib/experience-store";
 import styles from "./SetupPerfil.module.css";
 import AvatarUploader from "./AvatarUploader";
 import { ELEMENT_AVATARS } from "@/lib/avatars";
@@ -18,7 +20,9 @@ export default function SetupPerfil() {
   const [username, setUsername] = useState("");
   const [avatarUrl, setAvatarUrl] = useState("");
   const [userId, setUserId] = useState("");
-  const [fechaInicio, setFechaInicio] = useState("");
+  const [preferences, setPreferences] = useState<ExperiencePreferences>(defaultPreferences());
+  const [available, setAvailable] = useState(true);
+  const patch = (value: Partial<ExperiencePreferences>) => setPreferences(current => ({ ...current, ...value }));
   const [loading, setLoading] = useState(true);
   const [isUploading, setIsUploading] = useState(false);
   const [saving, setSaving] = useState(false);
@@ -48,13 +52,17 @@ export default function SetupPerfil() {
       if (perfil) {
         setUsername(perfil.display_name || "");
         setAvatarUrl(perfil.avatar_url || "");
-        setFechaInicio(perfil.fecha_inicio || "");
+        try {
+          const result = await loadExperience(supabase, user.id, perfil.fecha_inicio || null);
+          setAvailable(result.available);
+          setPreferences({ ...result.preferences, zona_horaria: Intl.DateTimeFormat().resolvedOptions().timeZone });
+        } catch { setNotice({ text: "No pudimos cargar tu experiencia. Recarga la página antes de guardar." }); setAvailable(false); }
       }
 
       setLoading(false);
     };
 
-    fetchUser();
+    void fetchUser().catch(() => { setNotice({ text: "No pudimos cargar tu perfil. Recarga la página para volver a intentarlo." }); setAvailable(false); setLoading(false); });
   }, [router]);
 
   // Los avisos se muestran en el propio formulario, nunca con alert()/confirm().
@@ -67,81 +75,18 @@ export default function SetupPerfil() {
     if (saving) return;
     setNotice(null);
 
-    if (!fechaInicio) {
-      fail("Elige la fecha en que comenzó tu último ciclo.", "fecha");
-      return;
-    }
-
-    // Se comparan fechas locales AAAA-MM-DD: new Date("AAAA-MM-DD") es UTC.
-    if (fechaInicio > today()) {
-      fail("Esa fecha todavía no ha llegado. Elige hoy o un día anterior.", "fecha");
-      return;
-    }
-
+    if (!available) { fail("La configuración ampliada todavía no está disponible. Inténtalo después de la actualización."); return; }
+    if (preferences.modalidad !== "lunar" && !preferences.consentimiento_corporal) { fail("Confirma que deseas guardar voluntariamente la información de tu ciclo."); return; }
+    if ((preferences.inicio_menstrual && preferences.inicio_menstrual > today()) || (preferences.recorrido_inicio && preferences.recorrido_inicio > today())) { fail("Elige hoy o un día anterior.", "fecha"); return; }
+    if (preferences.duracion_ciclo !== null && (!Number.isInteger(preferences.duracion_ciclo) || preferences.duracion_ciclo < 15 || preferences.duracion_ciclo > 120)) { fail("Introduce una duración entre 15 y 120 días, o deja el campo vacío."); return; }
     setSaving(true);
-
-    const { data: cicloExistente } = await supabase
-      .from("ciclos")
-      .select("*")
-      .eq("usuario_id", userId)
-      .order("created_at", { ascending: false })
-      .limit(1)
-      .single();
-
-    let cicloId;
-
-    if (cicloExistente) {
-      const { error: errorUpdateCiclo } = await supabase
-        .from("ciclos")
-        .update({ fecha_inicio: fechaInicio })
-        .eq("id", cicloExistente.id);
-
-      if (errorUpdateCiclo) {
-        console.error("Error al actualizar el ciclo:", errorUpdateCiclo.message);
-        fail("No pudimos actualizar tu ciclo. Comprueba tu conexión e inténtalo de nuevo.");
-        return;
-      }
-
-      cicloId = cicloExistente.id;
-    } else {
-      const { data: cicloNuevo, error: errorCicloNuevo } = await supabase
-        .from("ciclos")
-        .insert({
-          usuario_id: userId,
-          fecha_inicio: fechaInicio,
-          duracion: 28,
-          fase_actual: "agua",
-          notas_generales: "Inicio del ciclo desde SetupPerfil",
-        })
-        .select()
-        .single();
-
-      if (errorCicloNuevo) {
-        console.error("Error al crear el ciclo:", errorCicloNuevo.message);
-        fail("No pudimos crear tu ciclo. Comprueba tu conexión e inténtalo de nuevo.");
-        return;
-      }
-
-      cicloId = cicloNuevo.id;
-    }
-
-    const { error: errorPerfil } = await supabase
-      .from("perfiles")
-      .update({
-        display_name: username,
-        avatar_url: avatarUrl,
-        fecha_inicio: fechaInicio,
-        ciclo_actual: cicloId,
-        perfil_completo: true,
-      })
-      .eq("user_id", userId);
-
-    if (errorPerfil) {
-      console.error("Error al guardar el perfil:", errorPerfil.message);
-      fail("No pudimos guardar tu perfil. Comprueba tu conexión e inténtalo de nuevo.");
-      return;
-    }
-
+    try {
+      const { error } = await supabase.rpc("guardar_experiencia", {
+        p_nombre: username, p_avatar: avatarUrl,
+        p_preferencias: { ...preferences, recorrido_inicio: preferences.recorrido_inicio || today() },
+      });
+      if (error) { fail("No pudimos guardar tu experiencia. Comprueba la conexión e inténtalo de nuevo."); return; }
+    } catch { fail("No pudimos conectar. Tus cambios aún no se han guardado."); return; }
     // El botón sigue en "Guardando…" hasta que carga el dashboard.
     setNotice({ text: "Perfil y ciclo guardados. Entrando en tu espacio…", ok: true });
     router.push("/dashboard");
@@ -203,26 +148,42 @@ export default function SetupPerfil() {
           />
         )}
 
-        <label htmlFor="cycle-start">
-          ¿Cuándo comenzó tu último ciclo?
-        </label>
-        <input
-          id="cycle-start"
-          aria-describedby="cycle-date-help"
-          aria-invalid={notice?.field === "fecha"}
-          type="date"
-          max={today()}
-          value={fechaInicio}
-          onChange={(e) => {
-            setFechaInicio(e.target.value);
-            if (notice?.field === "fecha") setNotice(null);
-          }}
-          className={styles.input}
-        />
-        <p id="cycle-date-help" className={styles.help}>
-          Puedes corregir esta fecha más adelante si lo necesitas.
-        </p>
-
+        <fieldset className={styles.preferences}>
+          <legend>Honra tu naturaleza cíclica</legend>
+          <p className={styles.help}>Elige cómo quieres acompañarte. No necesitas menstruar para usar este espacio.</p>
+          <label htmlFor="cycle-mode">Tu acompañamiento</label>
+          <select id="cycle-mode" className={styles.input} value={preferences.modalidad} onChange={e => patch({ modalidad: e.target.value as CycleMode })}>
+            <option value="lunar">Solo ciclo lunar</option><option value="menstrual">Ciclo menstrual</option><option value="ambos">Ambos ciclos</option>
+          </select>
+          {preferences.modalidad !== "lunar" && <>
+            <label htmlFor="cycle-start">Inicio de tu último ciclo menstrual (opcional)</label>
+            <input id="cycle-start" type="date" max={today()} value={preferences.inicio_menstrual || ""} onChange={e => patch({ inicio_menstrual: e.target.value || null })} className={styles.input} aria-invalid={notice?.field === "fecha"} />
+            <p className={styles.help}>Puedes corregir la fecha si tu ciclo se adelanta o retrasa. Tu recorrido de 28 Lunas se conserva.</p>
+            <label htmlFor="cycle-length">Duración habitual en días (opcional)</label>
+            <input id="cycle-length" type="number" min="15" max="120" value={preferences.duracion_ciclo ?? ""} onChange={e => patch({ duracion_ciclo: e.target.value ? Number(e.target.value) : null })} className={styles.input} />
+            <label className={styles.check}><input type="checkbox" checked={preferences.ciclo_irregular} onChange={e => patch({ ciclo_irregular: e.target.checked })} />Mi ciclo es irregular o prefiero no estimarlo</label>
+            <label htmlFor="declared-phase">Tu momento de hoy (opcional)</label>
+            <select id="declared-phase" className={styles.input} value={preferences.fase_declarada_fecha === localDate() ? preferences.fase_declarada || "" : ""} onChange={e => patch({ fase_declarada: (e.target.value || null) as Realm | null, fase_declarada_fecha: e.target.value ? localDate() : null })}>
+              <option value="">Fase no determinada</option>{REALMS.map((realm, index) => <option key={realm} value={realm}>{realm} · {["Menstruación", "Folicular posmenstrual", "Momento ovulatorio", "Lútea"][index]}</option>)}
+            </select>
+            <p className={styles.help}>Es una observación tuya para hoy. El calendario no confirma la ovulación. Las correspondencias con los reinos son simbólicas.</p>
+            <label className={styles.check}><input type="checkbox" checked={preferences.consentimiento_corporal} onChange={e => patch({ consentimiento_corporal: e.target.checked })} />Deseo guardar voluntariamente estos datos privados para mi seguimiento. Puedo desactivarlo y borrarlos eligiendo solo ciclo lunar.</label>
+          </>}
+        </fieldset>
+        <fieldset className={styles.preferences}>
+          <legend>Mi Camino e intención</legend>
+          <label htmlFor="life-path">La etapa con la que te identificas (opcional)</label>
+          <select id="life-path" className={styles.input} value={preferences.camino || ""} onChange={e => patch({ camino: (e.target.value || null) as LifePath | null })}>
+            <option value="">Sin selección</option>{LIFE_PATHS.map(path => <option key={path.id} value={path.id}>{path.name}</option>)}
+          </select>
+          <p className={styles.help}>Puedes cambiar o eliminar tu selección. No depende de tu edad ni exige maternidad biológica.</p>
+          <label htmlFor="intention">Mi intención (opcional)</label>
+          <textarea id="intention" className={styles.input} maxLength={500} value={preferences.intencion} onChange={e => patch({ intencion: e.target.value })} />
+          <label htmlFor="journey-start">Inicio del recorrido de 28 Lunas</label>
+          <input id="journey-start" type="date" max={today()} className={styles.input} value={preferences.recorrido_inicio || ""} onChange={e => patch({ recorrido_inicio: e.target.value || null })} />
+          <p className={styles.help}>Un recorrido simbólico independiente de la Luna y de tu ciclo corporal. Si lo dejas vacío, comenzará hoy. Puedes guardar sin completar los campos opcionales.</p>
+        </fieldset>
+        {!available && <p className={styles.notice} role="alert">La configuración ampliada necesita completar la actualización del servicio. Tu experiencia actual sigue disponible.</p>}
         {notice && (
           <p
             role={notice.ok ? "status" : "alert"}
@@ -234,7 +195,7 @@ export default function SetupPerfil() {
 
         <button
           onClick={handleSave}
-          disabled={isUploading || saving}
+          disabled={isUploading || saving || !available}
           className={styles.save}
           type="button"
         >

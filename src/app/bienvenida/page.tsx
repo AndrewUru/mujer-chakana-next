@@ -21,9 +21,10 @@ import {
 import type { LucideIcon } from "lucide-react";
 import { supabase } from "@/lib/supabaseClient";
 import BrandLogo from "@/components/ui/BrandLogo";
+import { experienceAt } from "@/lib/experience";
+import { loadExperience } from "@/lib/experience-store";
 import styles from "./bienvenida.module.css";
 
-const TOTAL_CYCLE_DAYS = 28;
 const DEPARTURE_MS = 920;
 
 interface WelcomeContext {
@@ -64,17 +65,6 @@ function normalizeElement(value: string | null) {
     .replace(/[\u0300-\u036f]/g, "")
     .toLowerCase()
     .trim();
-}
-
-function calculateCycleDay(startDate: string | null) {
-  if (!startDate) return null;
-  const start = new Date(`${startDate.slice(0, 10)}T00:00:00`);
-  if (Number.isNaN(start.getTime())) return null;
-  const now = new Date();
-  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-  const elapsed = Math.floor((today.getTime() - start.getTime()) / 86_400_000);
-  if (elapsed < 0) return 1;
-  return (elapsed % TOTAL_CYCLE_DAYS) + 1;
 }
 
 export default function BienvenidaPage() {
@@ -138,7 +128,8 @@ export default function BienvenidaPage() {
 
       if (profileError) console.error("Error obteniendo el perfil:", profileError.message);
 
-      const cycleDay = calculateCycleDay(profile?.fecha_inicio ?? null);
+      const { preferences } = await loadExperience(supabase, user.id, profile?.fecha_inicio ?? null);
+      const cycleDay = experienceAt(preferences).activeDay;
       const archetypeResult = cycleDay
         ? await supabase
             .from("mujer_chakana")
@@ -154,7 +145,7 @@ export default function BienvenidaPage() {
       if (active) {
         setContext({
           name: profile?.display_name || user.user_metadata?.display_name || "",
-          startDate: profile?.fecha_inicio ?? null,
+          startDate: preferences.recorrido_inicio,
           cycleDay,
           archetype: archetypeResult.data?.arquetipo ?? null,
           element: archetypeResult.data?.elemento ?? null,
@@ -163,7 +154,7 @@ export default function BienvenidaPage() {
       }
     }
 
-    void loadWelcomeContext();
+    void loadWelcomeContext().catch(() => { if (active) router.replace("/dashboard"); });
     router.prefetch("/dashboard");
 
     return () => {

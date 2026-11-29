@@ -23,6 +23,8 @@ interface Recurso {
   fase?: string;
   arquetipo?: string;
   elemento?: string;
+  preparacion?: string;
+  archivo_disponible?: boolean;
 }
 
 const formats = {
@@ -40,6 +42,7 @@ export default function ResourceDetail({ id, initialResource }: { id: string; in
   const [attempt, setAttempt] = useState(0);
   const [available, setAvailable] = useState(false);
   const [coverFailed, setCoverFailed] = useState(false);
+  const [preview, setPreview] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
@@ -49,7 +52,17 @@ export default function ResourceDetail({ id, initialResource }: { id: string; in
       setCheckingAccess(true);
       setError(null);
       try {
-        const { data, error: resourceError } = await supabase.from("recursos").select("*").eq("id", id).eq("activo", true).abortSignal(controller.signal).maybeSingle();
+        let adminPreview = false;
+        if (new URLSearchParams(window.location.search).get("preview") === "si") {
+          const { data: { user } } = await supabase.auth.getUser();
+          if (user) {
+            const { data: profile } = await supabase.from("perfiles").select("rol").eq("user_id", user.id).maybeSingle();
+            adminPreview = profile?.rol === "admin";
+          }
+        }
+        let query = supabase.from("recursos").select("*").eq("id", id);
+        if (!adminPreview) query = query.eq("activo", true);
+        const { data, error: resourceError } = await query.abortSignal(controller.signal).maybeSingle();
         if (resourceError) throw resourceError;
         if (!data) {
           if (!cancelled) router.replace("/recursos/no-disponible");
@@ -57,7 +70,7 @@ export default function ResourceDetail({ id, initialResource }: { id: string; in
         }
         const result = data as Recurso;
         const tiers = Array.isArray(result.tipo_suscripcion) ? result.tipo_suscripcion : [result.tipo_suscripcion];
-        let canAccess = tiers.includes("gratuito");
+        let canAccess = adminPreview || tiers.includes("gratuito");
         // Mirror the library's access rules. Storage/RLS remains responsible for authorization.
         if (!canAccess && tiers.some(tier => tier === "mensual" || tier === "anual")) {
           const { data: { user }, error: authError } = await supabase.auth.getUser();
@@ -68,7 +81,7 @@ export default function ResourceDetail({ id, initialResource }: { id: string; in
             canAccess = Boolean(profile?.suscripcion_activa);
           }
         }
-        if (!cancelled) { setResource(result); setAvailable(canAccess); }
+        if (!cancelled) { setResource(result); setAvailable(canAccess); setPreview(adminPreview); }
       } catch {
         if (!cancelled) setError("connection");
       } finally {
@@ -94,6 +107,7 @@ export default function ResourceDetail({ id, initialResource }: { id: string; in
         <BrandLogo href="/dashboard" aria-label="Ginergética · Mi espacio" />
         <span className={styles.topNote}>TU ESPACIO DE PRÁCTICA</span>
       </header>
+      {preview && <p role="status">Previsualización editorial. Esta ficha puede no estar publicada.</p>}
 
       {loading ? <div className={styles.loading} role="status" aria-live="polite">
         <p className={styles.eyebrow}>Preparando tu momento…</p>
@@ -114,7 +128,7 @@ export default function ResourceDetail({ id, initialResource }: { id: string; in
               <span className={styles.coverBadge}><Icon size={15} aria-hidden="true" /> {format.label}</span>
               <div className={styles.coverCaption}><span>GINERGÉTICA</span><p>Escuchar. Sentir. Integrar.</p></div>
             </div>
-            <div className={styles.preparation}><span className={styles.smallIcon}><Leaf size={19} strokeWidth={1.3} aria-hidden="true" /></span><div><h2>Antes de empezar</h2><p>{format.preparation}</p></div></div>
+            <div className={styles.preparation}><span className={styles.smallIcon}><Leaf size={19} strokeWidth={1.3} aria-hidden="true" /></span><div><h2>Antes de empezar</h2><p>{resource.preparacion || format.preparation}</p></div></div>
             <p className={styles.marginNote}>Sin prisa. Sin exigencias. A tu ritmo.</p>
           </aside>
 
@@ -131,7 +145,7 @@ export default function ResourceDetail({ id, initialResource }: { id: string; in
             <section className={styles.experience} aria-labelledby="experience-title">
               <div className={styles.experienceHeading}><p className={styles.eyebrow}>TU MOMENTO</p><Icon size={20} strokeWidth={1.3} aria-hidden="true" /></div>
               <h2 id="experience-title">{format.invitation}</h2>
-              {checkingAccess ? <p role="status">Preparando tu acceso al contenido…</p> : available ? <ResourceContent key={resource.id} type={type ?? ""} url={resource.url ?? ""} title={resource.titulo} poster={coverFailed ? undefined : resource.imagen_url} /> : <div className={styles.locked}><LockKeyhole size={24} strokeWidth={1.3} aria-hidden="true" /><p>{knownAccess ? "Este recurso forma parte de la colección para suscriptoras. Entra en tu cuenta o descubre los planes para disfrutarlo." : "Estamos preparando el acceso a este recurso. Mientras tanto, puedes seguir explorando la biblioteca."}</p>{knownAccess && <div className={styles.lockedActions}><Link href="/suscripcion" className={styles.primary}>Descubrir los planes <ArrowUpRight size={16} aria-hidden="true" /></Link><Link href="/auth/login" className={styles.textLink}>Ya tengo una cuenta</Link></div>}</div>}
+              {checkingAccess ? <p role="status">Preparando tu acceso al contenido…</p> : resource.archivo_disponible === false ? <p role="status">El archivo de este recurso está pendiente de actualización. Puedes seguir explorando la biblioteca.</p> : available ? <ResourceContent key={resource.id} type={type ?? ""} url={resource.url ?? ""} title={resource.titulo} poster={coverFailed ? undefined : resource.imagen_url} /> : <div className={styles.locked}><LockKeyhole size={24} strokeWidth={1.3} aria-hidden="true" /><p>{knownAccess ? "Este recurso forma parte de la colección para suscriptoras. Entra en tu cuenta o descubre los planes para disfrutarlo." : "Estamos preparando el acceso a este recurso. Mientras tanto, puedes seguir explorando la biblioteca."}</p>{knownAccess && <div className={styles.lockedActions}><Link href="/suscripcion" className={styles.primary}>Descubrir los planes <ArrowUpRight size={16} aria-hidden="true" /></Link><Link href="/auth/login" className={styles.textLink}>Ya tengo una cuenta</Link></div>}</div>}
               <div className={styles.experienceFooter}><span>{plan}</span><span>{format.label}</span></div>
             </section>
 

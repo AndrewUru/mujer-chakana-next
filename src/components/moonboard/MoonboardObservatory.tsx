@@ -1,5 +1,7 @@
 "use client";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
+import Link from "next/link";
+import { REALMS, realmHref } from "@/lib/experience";
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
@@ -9,7 +11,7 @@ import styles from "./observatory.module.css";
 
 const Scene = dynamic(() => import("./MoonboardScene"), { ssr: false });
 const WEEKS = [
-  { name: "Descenso", verb: "Escuchar", line: "Hay un lugar para bajar el ruido.", color: "#c6c2e8" },
+  { name: "Conexión", verb: "Escuchar", line: "Hay un espacio para escuchar tu luna interior.", color: "#c6c2e8" },
   { name: "Impulso", verb: "Despertar", line: "Acércate a lo que empieza a moverse.", color: "#c7dacb" },
   { name: "Expansión", verb: "Expresar", line: "Dale espacio a tu manera de estar.", color: "#e6cda3" },
   { name: "Integración", verb: "Volver", line: "Recoge lo vivido. Vuelve a tu centro.", color: "#dfb9ca" },
@@ -43,7 +45,7 @@ export default function MoonboardObservatory({ currentDay, currentStart, onOpen,
   return <div className={styles.observatory} style={{ "--moon-accent": chapter.color } as CSSProperties} data-still={still}>
     <div className={styles.topline}><span>28 días · 4 umbrales · tu propio ritmo</span><button type="button" aria-label={paused ? "Activar movimiento lunar" : "Pausar movimiento lunar"} aria-pressed={paused} disabled={Boolean(reduce)} onClick={() => setPaused(value => !value)}>{paused ? <Play size={14} /> : <Pause size={14} />}<span>{reduce ? "Sin movimiento" : paused ? "Activar" : "Pausar"}</span></button></div>
     <div className={styles.experience}>
-      <div className={styles.editorial}><p className={styles.eyebrow}>Umbral 0{week + 1} / {chapter.name}</p><AnimatePresence mode="wait" initial={false}><motion.div key={week} initial={still ? false : { opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: still ? 0 : -8 }} transition={{ duration: still ? 0 : .2 }}><h3>{chapter.verb}<em>también es avanzar.</em></h3><p className={styles.chapterLine}>{chapter.line}</p></motion.div></AnimatePresence><div className={styles.reading} aria-live="polite"><span>{date.toLocaleDateString("es-ES", { day: "numeric", month: "long" })} · Día {preview}</span><strong>{moon.name}</strong><p>{available ? "Elige una luna y abre su lectura." : "Este día se abrirá cuando llegue su momento."}</p></div><button type="button" className={styles.enter} disabled={!available} onClick={() => onOpen(preview)}>{available ? "Entrar en esta luna" : "Todavía por vivir"}<ArrowUpRight size={16} aria-hidden="true" /></button><button className={styles.backToday} type="button" onClick={() => { chooseWeek(Math.floor((currentDay - 1) / 7)); }}>Volver a hoy · Día {currentDay}</button></div>
+      <div className={styles.editorial}><p className={styles.eyebrow}>Umbral 0{week + 1} / {chapter.name}</p><AnimatePresence mode="wait" initial={false}><motion.div key={week} initial={still ? false : { opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: still ? 0 : -8 }} transition={{ duration: still ? 0 : .2 }}><h3>{chapter.verb}<em>también es avanzar.</em></h3><p className={styles.chapterLine}>{chapter.line}</p></motion.div></AnimatePresence><div className={styles.reading} aria-live="polite"><span>{date.toLocaleDateString("es-ES", { day: "numeric", month: "long" })} · Día {preview}</span><strong>{moon.name}</strong><p>{available ? "Elige una luna y abre su lectura." : "Este día se abrirá cuando llegue su momento."}</p></div><button type="button" className={styles.enter} disabled={!available} onClick={() => onOpen(preview)}>{available ? "Consultar la Luna del cielo" : "Todavía por vivir"}<ArrowUpRight size={16} aria-hidden="true" /></button><Link className={styles.backToday} href={`/ciclo?dia=${preview}`}>Enseñanza y audio de esta presencia ↗</Link><Link className={styles.backToday} href={realmHref(REALMS[week], "pdf")}>Guía del Reino {REALMS[week]} ↗</Link><button className={styles.backToday} type="button" onClick={() => { chooseWeek(Math.floor((currentDay - 1) / 7)); }}>Volver a hoy · Día {currentDay}</button></div>
       <div className={styles.surface} ref={surface}>
         {entered && reduce === false && <Scene week={week} paused={still} />}
         <div className={styles.staticOrbit} aria-hidden="true" />

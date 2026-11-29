@@ -48,9 +48,7 @@ export async function POST(request: Request) {
     }
 
     const nombre = verifiedContext.displayName || sanitizePlainText(body?.nombre, 80);
-    const diaCiclo = verifiedContext.cycleDay ?? (Number(body?.dia_ciclo) || 1);
-    const cicloActual =
-      verifiedContext.cycleNumber ?? (Number(body?.ciclo_actual) || 1);
+    const diaCiclo = verifiedContext.cycleDay ?? "sin configurar";
     const arquetipo =
       verifiedContext.archetype?.arquetipo || sanitizePlainText(body?.arquetipo, 100);
 
@@ -59,8 +57,9 @@ Crea una reflexión personal de dos o tres frases para el registro de hoy.
 
 <registro_de_hoy>
 Nombre: ${nombre || "sin nombre"}
-Día del ciclo: ${diaCiclo}
-Vuelta cíclica: ${cicloActual}
+Día simbólico (no menstrual): ${diaCiclo}
+Origen de la presencia: ${verifiedContext.cycleMode === "lunar" ? "Luna exterior" : "recorrido simbólico"}
+Recorrido independiente de 28 Lunas: ${verifiedContext.journeyDay ? `día ${verifiedContext.journeyDay}, vuelta ${verifiedContext.cycleNumber}` : "sin configurar"}
 Arquetipo: ${arquetipo || "sin arquetipo"}
 Emociones: ${emociones}
 Energía: ${sanitizeScore(body?.energia) ?? "—"}/5

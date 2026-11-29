@@ -9,6 +9,7 @@ import {
 } from "lucide-react";
 import { supabase } from "@/lib/supabaseClient";
 import { useToast } from "./Toast";
+import { localDate } from "@/lib/experience";
 import styles from "./NuevoRegistro.module.css";
 
 interface Props {
@@ -59,6 +60,7 @@ export default function NuevoRegistro({ userId, nombre, dia_ciclo, ciclo_actual,
   const [mensaje, setMensaje] = useState("");
   const [cargando, setCargando] = useState(false);
   const [success, setSuccess] = useState(false);
+  const [reflectionEnabled, setReflectionEnabled] = useState(false);
 
   const today = useMemo(() => new Date().toLocaleDateString("es-ES", {
     weekday: "long", day: "2-digit", month: "long",
@@ -93,7 +95,7 @@ export default function NuevoRegistro({ userId, nombre, dia_ciclo, ciclo_actual,
 
     setCargando(true);
     const loadingToast = addToast("loading", "Guardando tu huella y preparando la reflexión...");
-    const fecha = new Date().toISOString().split("T")[0];
+    const fecha = localDate();
 
     try {
       const { data: { session } } = await supabase.auth.getSession();
@@ -105,8 +107,8 @@ export default function NuevoRegistro({ userId, nombre, dia_ciclo, ciclo_actual,
       if (error || !registro) throw new Error("No se pudo guardar el registro.");
       onSaved?.();
 
-      let finalMessage = "Tu registro quedó guardado. Samari retomará la reflexión cuando vuelva a estar disponible.";
-      try {
+      let finalMessage = reflectionEnabled ? "Tu registro quedó guardado. La reflexión no está disponible ahora." : "Tu registro quedó guardado en tu Diario.";
+      if (reflectionEnabled) try {
         const response = await fetch("/api/generar-mensaje", {
           method: "POST",
           headers: { "Content-Type": "application/json", Authorization: `Bearer ${session.access_token}` },
@@ -145,7 +147,7 @@ export default function NuevoRegistro({ userId, nombre, dia_ciclo, ciclo_actual,
       <div className={styles.layout}>
         <div className={styles.steps}>
           <section className={styles.step} aria-labelledby="step-emotions">
-            <div className={styles.stepIntro}><span>01</span><div><h3 id="step-emotions">Nombrar</h3><p>¿Qué emociones están presentes?</p></div></div>
+            <div className={styles.stepIntro}><span>01</span><div><h3 id="step-emotions">Expresar</h3><p>¿Qué emociones están presentes?</p></div></div>
             <div className={styles.field}>
               <label htmlFor="emociones"><Heart /> Escríbelo con tus palabras</label>
               <textarea id="emociones" value={emociones} onChange={(event) => setEmociones(event.target.value)} placeholder="Hoy me siento..." maxLength={EMOTIONS_LIMIT} rows={4} />
@@ -160,7 +162,7 @@ export default function NuevoRegistro({ userId, nombre, dia_ciclo, ciclo_actual,
           </section>
 
           <section className={styles.step} aria-labelledby="step-levels">
-            <div className={styles.stepIntro}><span>02</span><div><h3 id="step-levels">Medir</h3><p>Escucha el volumen de tu mundo interno.</p></div></div>
+            <div className={styles.stepIntro}><span>02</span><div><h3 id="step-levels">Reconocer mi energía</h3><p>Escucha el volumen de tu mundo interno.</p></div></div>
             <div className={styles.sliders}>
               {sliders.map(({ id, label, value, setter, icon: Icon }) => (
                 <div className={styles.sliderRow} key={id}>
@@ -173,7 +175,7 @@ export default function NuevoRegistro({ userId, nombre, dia_ciclo, ciclo_actual,
           </section>
 
           <section className={styles.step} aria-labelledby="step-notes">
-            <div className={styles.stepIntro}><span>03</span><div><h3 id="step-notes">Dejar señal</h3><p>Sueños, símbolos, cuerpo o intuiciones.</p></div></div>
+            <div className={styles.stepIntro}><span>03</span><div><h3 id="step-notes">Recordar</h3><p>Sueños, símbolos, cuerpo o intuiciones.</p></div></div>
             <div className={styles.field}>
               <label htmlFor="notas"><Feather /> Algo que quieras recordar</label>
               <textarea id="notas" value={notas} onChange={(event) => setNotas(event.target.value)} placeholder="Soñé con agua, sentí una idea insistente..." maxLength={NOTES_LIMIT} rows={4} />
@@ -187,8 +189,9 @@ export default function NuevoRegistro({ userId, nombre, dia_ciclo, ciclo_actual,
           <div className={styles.score} style={{ "--score": `${average * 20}%` } as CSSProperties}><div><strong>{average}</strong><span>de 5</span></div></div>
           <h3>{vital.title}</h3><p className={styles.pulseCopy}>{vital.copy}</p>
           <div className={styles.pulseValues}>{sliders.map(({ id, label, value }) => <span key={id}><small>{label}</small><strong>{value}/5</strong></span>)}</div>
+          <label className={styles.privacy}><input type="checkbox" checked={reflectionEnabled} onChange={event => setReflectionEnabled(event.target.checked)} /> Quiero una reflexión del asistente virtual Samari. Se enviará este registro a la IA para prepararla.</label>
           <button className={styles.submit} type="submit" disabled={cargando || success} aria-busy={cargando}>
-            {cargando ? <><i /> Escuchando tu registro...</> : success ? <><CheckCircle /> Huella guardada</> : <><Send /> Guardar y escuchar a Samari</>}
+            {cargando ? <><i /> Escuchando tu registro...</> : success ? <><CheckCircle /> Huella guardada</> : <><Send /> {reflectionEnabled ? "Guardar y escuchar a Samari" : "Guardar en mi Diario"}</>}
           </button>
           <small className={styles.privacy}>Tu registro es privado y se guarda en tu cuenta.</small>
         </aside>

@@ -1,0 +1,154 @@
+ppt/slides/slide1.xml
+04-A · Mapa visual de navegación · Mujer Chakana
+Representación editable de la navegación propuesta para revisar con Andrés y el equipo.
+MUJER CHAKANA
+Experiencia de acompañamiento femenino cotidiano
+Objetivo: reconocerme · nutrirme · vincularme
+Navegación principal propuesta: Hoy · Maikú · Red Rubí · Mi espacio
+ppt/slides/slide2.xml
+Mapa general de navegación
+Arquitectura principal propuesta.
+Mujer Chakana
+Inicio de la experiencia
+HOY
+Tu Umbral
+Mi Luna
+Mi Ciclo
+Mi Camino
+Práctica de hoy
+Mi Diario
+MAIKÚ
+Cuatro Reinos
+Recursos y rituales
+Biblioteca
+Formación
+Acompañamientos
+RED RUBÍ
+Activación Rubí
+Próxima Luna Nueva
+Iniciación al Círculo
+Círculos y Nodos
+MI ESPACIO
+Perfil
+Moonboard
+Registros
+Favoritos
+Mis programas
+ppt/slides/slide3.xml
+Pantalla 1 · Hoy
+La usuaria debe comprender en segundos su momento actual y su siguiente acción.
+Cabecera: Vuelve a ti
+Mensaje de acogida y contexto del día
+Estado actual
+Mi Luna
+Mi Ciclo
+Mi Camino
+Centro de la experiencia
+Presencia arquetípica
+Práctica sugerida
+Acciones
+Registrar cómo estoy
+Abrir Mi Diario
+Ver próximo encuentro
+Criterio de aceptación
+La usuaria debe poder identificar su momento, acceder a su práctica y registrar su estado sin recorrer todo el dashboard.
+ppt/slides/slide4.xml
+Pantalla 2 · Maikú
+Contenedor dinámico del patrimonio espiritual, formativo y experiencial.
+Cabecera: Conecta con la conciencia de Gaia
+Cuatro Reinos
+Agua
+Tierra
+Fuego
+Aire
+Biblioteca
+Rituales
+Audios
+Guías PDF
+Prácticas
+Formación
+Despertar de la Madre Interior
+Camino del Femenino
+Certificación Guías
+Acompañamientos
+Reprogramación Ginergética
+Camino de la Belleza
+Regla técnica
+Una sola plantilla dinámica debe cargar los contenidos según su clasificación en la base de datos.
+ppt/slides/slide5.xml
+Pantalla 3 · Red Rubí
+Puente entre la experiencia individual y la dimensión comunitaria.
+Activación Rubí
+Guía
+Meditación
+Puerta de entrada
+Luna Nueva
+Próximo encuentro
+Agenda
+Participación
+Iniciación al Círculo
+Cultura de hermandad
+Formación de base
+Círculos y Nodos
+Comunidad
+Encuentros
+Facilitación
+Objetivo
+Ofrecer continuidad comunitaria sin convertir Red Rubí en una simple extensión comercial de Maikú.
+ppt/slides/slide6.xml
+Pantalla 4 · Mi espacio
+Zona personal de seguimiento, memoria y acceso a lo adquirido.
+Perfil
+Configuración del ciclo
+Mi Camino
+Mi Intención
+Seguimiento
+Moonboard
+Registros
+Mi Diario
+Organización
+Favoritos
+Biblioteca personal
+Mis programas
+Ayuda
+Chat Samari
+Soporte
+Accesos
+Privacidad
+Separar técnicamente los datos íntimos (ciclo, diario, emociones) de los datos comerciales e inscripciones.
+ppt/slides/slide7.xml
+Flujos clave dentro de la app
+Cómo debe circular la usuaria entre recursos, programas y comunidad.
+Mi Camino
+Edad ginergética
+Camino de la Belleza
+Acompañamiento
+Rito de paso
+Transición personal
+Reserva / inscripción
+Acción contextual
+Cuatro Reinos
+Exploración
+Biblioteca Maikú
+Rituales y enseñanzas
+Formación
+Cursos y certificación
+Inscripción
+Paso siguiente
+Activación Rubí
+Entrada comunitaria
+Red Rubí
+Hermandad
+Luna Nueva
+Participación
+Iniciación al Círculo
+Continuidad
+ppt/slides/slide8.xml
+Notas para revisión del equipo
+Esta presentación está pensada para editarse y comentarse.
+Cómo usar este documento
+Editar textos, nombres de secciones y botones directamente en cada slide.
+Añadir comentarios con decisiones de Dirección, programación y diseño.
+Usar esta versión como base para la reunión con Andrés y el equipo.
+Si lo prefieres, puedes subir el .pptx a Google Drive y abrirlo con Google Slides para editarlo colaborativamente.
+Pendientes: ajustar microcopy final, revisar alcance técnico y conectar cada pantalla con el inventario de patrimonio.

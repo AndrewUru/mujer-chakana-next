@@ -12,7 +12,7 @@ import styles from "./Moonboard.module.css";
 
 const TOTAL_DAYS = 28;
 const DAY_MS = 86_400_000;
-const WEEK_NAMES = ["Descenso", "Impulso", "Expansión", "Integración"];
+const WEEK_NAMES = ["Conexión", "Impulso", "Expansión", "Integración"];
 
 interface MoonboardProps { startDate: Date | null; immersive?: boolean; standalone?: boolean; motionPaused?: boolean; }
 
@@ -59,16 +59,16 @@ export default function Moonboard({ startDate, immersive = false, standalone = f
         {!standalone && <header className={styles.header}>
           <div className={styles.copy}>
             <span><Moon size={15} aria-hidden="true" /> Tu mapa lunar</span>
-            <h2 id="moonboard-title">Cada luna es una puerta.<br /><em>Abre la tuya.</em></h2>
-            <p>Descubre la fase que acompaña cada día y encuentra una pausa para volver a ti.</p>
+            <h2 id="moonboard-title">Cada día tiene una guía.<br /><em>Escucha a tu luna de hoy.</em></h2>
+            <p>Descubre donde estas y qué energías te acompañan</p>
           </div>
-          {!standalone && <JourneyLink href="/moonboard" label="Moonboard" className={styles.fullscreen}>Abrir el observatorio <ArrowUpRight size={17} aria-hidden="true" /></JourneyLink>}
+          {!standalone && <JourneyLink href="/moonboard" label="Moonboard" className={styles.fullscreen}>Explorar mi mapa lunar <ArrowUpRight size={17} aria-hidden="true" /></JourneyLink>}
 
         </header>}
 
         {!cycle ? (
           <div className={styles.noDate}>
-            <CalendarRange aria-hidden="true" /><div><h3>Tu mapa necesita un punto de partida</h3><p>Configura la fecha de inicio para activar los 28 días de esta vuelta.</p><Link href="/setup">Configurar mi ciclo <ArrowUpRight size={16} aria-hidden="true" /></Link></div>
+            <CalendarRange aria-hidden="true" /><div><h3>Tu mapa necesita un punto de partida</h3><p>Configura la fecha de inicio para activar los 28 días de esta vuelta.</p><Link href="/setup">Configurar mi experiencia <ArrowUpRight size={16} aria-hidden="true" /></Link></div>
           </div>
         ) : (
           <>
@@ -104,7 +104,7 @@ export default function Moonboard({ startDate, immersive = false, standalone = f
               ))}
             </div>
 
-            <p className={styles.mapNote}><Lock size={13} aria-hidden="true" /> Los próximos días se abren a medida que avanzas en tu ciclo.</p>
+            <p className={styles.mapNote}><Lock size={13} aria-hidden="true" /> Los próximos días se abren a medida que avanzas en tu recorrido.</p>
           </div>
           </details>
           </>

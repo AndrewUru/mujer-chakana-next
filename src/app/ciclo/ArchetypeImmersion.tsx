@@ -22,7 +22,7 @@ export interface ArquetipoDia {
 }
 
 export const WEEK_META: Record<number, { name: string; action: string; copy: string }> = {
-  1: { name: "Descenso", action: "Sentir", copy: "Escuchar el cuerpo antes de buscar respuestas." },
+  1: { name: "Conexión", action: "Sentir", copy: "Escuchar el cuerpo antes de buscar respuestas." },
   2: { name: "Impulso", action: "Encender", copy: "Reconocer la energía que pide movimiento y expresión." },
   3: { name: "Expansión", action: "Crear", copy: "Dar forma, voz y dirección a lo que está naciendo." },
   4: { name: "Integración", action: "Enraizar", copy: "Cerrar la vuelta con presencia y memoria." },

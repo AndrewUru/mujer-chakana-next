@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import Moonboard from "@/components/Moonboard";
 import JourneyLink from "@/components/JourneyLink";
 import { supabase } from "@/lib/supabaseClient";
+import { loadExperience } from "@/lib/experience-store";
 import styles from "./moonboard-page.module.css";
 
 export default function MoonboardPage() {
@@ -22,8 +23,9 @@ export default function MoonboardPage() {
         if (authError) throw authError;
         const { data, error: profileError } = await supabase.from("perfiles").select("fecha_inicio").eq("user_id", user.id).maybeSingle();
         if (profileError) throw profileError;
+        const { preferences } = await loadExperience(supabase, user.id, data?.fecha_inicio ?? null);
         if (active) {
-          const date = data?.fecha_inicio ? new Date(`${data.fecha_inicio.slice(0, 10)}T00:00:00`) : null;
+          const date = preferences.recorrido_inicio ? new Date(`${preferences.recorrido_inicio}T00:00:00`) : null;
           setStartDate(date && Number.isFinite(date.getTime()) ? date : null);
         }
       } catch { if (active) setError("No pudimos abrir tu mapa. Vuelve a intentarlo."); }

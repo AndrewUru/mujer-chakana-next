@@ -90,25 +90,25 @@ export default function Navbar() {
             <NavItem
               href="/dashboard"
               icon={<Home />}
-              label="Hoy"
+              label="Mi Centro"
               active={pathname === "/dashboard"}
             />
             <NavItem
               href="/ciclo"
               icon={<Moon />}
-              label="Ciclo"
+              label="Mi Ciclo"
               active={pathname === "/ciclo"}
             />
             <NavItem
               href="/registros"
               icon={<BookOpen />}
-              label="Registros"
+              label="Mi Diario"
               active={pathname.startsWith("/registros")}
             />
             <NavItem
               href="/recursos"
               icon={<Library />}
-              label="Recursos"
+              label="Biblioteca"
               active={pathname.startsWith("/recursos")}
             />
           </>
@@ -118,7 +118,7 @@ export default function Navbar() {
             <NavItem
               href="/recursos"
               icon={<Library />}
-              label="Recursos"
+              label="Biblioteca"
               active={pathname.startsWith("/recursos")}
             />
             <NavItem
@@ -148,7 +148,7 @@ export default function Navbar() {
                 <UserRound />
               )
             }
-            label="Perfil"
+            label="Mi espacio"
             active={pathname.startsWith("/setup")}
           />
         ) : (

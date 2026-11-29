@@ -44,6 +44,7 @@ export default function MoonboardScene({ week, paused }: { week: number; paused:
     function render(now: number) {
       frame = 0;
       if (!visible || lost || document.hidden) return;
+      if (!settings.current.paused && last && now - last < 1000 / 30) { frame = requestAnimationFrame(render); return; }
       const dt = last ? Math.min((now - last) / 1000, .05) : 0; last = now;
       const { paused, week } = settings.current;
       if (!paused) time += dt;

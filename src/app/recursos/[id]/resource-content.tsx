@@ -97,7 +97,7 @@ function PdfReader({ url, title }: { url: string; title: string }) {
     <p>Un espacio para leer, detenerte y volver a lo que te inspira.</p>
     <div className={styles.documentActions}><button type="button" className={styles.primary} aria-expanded={open} aria-controls="resource-document" onClick={() => setOpen(value => !value)}>{open ? <X size={17} aria-hidden="true" /> : <BookOpen size={17} aria-hidden="true" />}{open ? "Cerrar lectura" : "Leer la guía aquí"}</button><OpenResource url={url} label="Abrir PDF" /></div>
     <div id="resource-document" hidden={!open}>{open && <iframe src={url} title={`Guía PDF: ${title}`} className={styles.pdf} />}</div>
-    <p className={styles.fileHint}>Si tu navegador no muestra el documento, usa «Abrir PDF» para leerlo en otra pestaña.</p>
+    <p className={styles.fileHint}>También puedes abrir el PDF en otra pestaña para descargarlo o imprimirlo.</p>
   </div>;
 }
 

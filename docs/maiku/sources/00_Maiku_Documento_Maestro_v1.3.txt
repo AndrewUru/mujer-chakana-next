@@ -1,0 +1,341 @@
+DOCUMENTO MAESTRO 00
+Arquitectura integraldel ecosistema Maikú
+Ginergética.com · Filosofía, experiencias, escuela y comunidad
+Dirección: Samarí Luz  |  29 de noviembre de 2026
+Mandato del documento
+Este documento establece la arquitectura rectora del ecosistema Maikú. Es jerárquicamente superior al Documento Fundacional 01, que conserva su función de fundamento doctrinal y hoja de ruta de la primera experiencia formativa. Los documentos subordinados desarrollarán sus respectivas áreas sin duplicar ni contradecir este marco.
+Definición integral
+Maikú · Escuela de Ginergética es la institución dedicada al estudio, exploración y transmisión de la Ginergética, disciplina metafísica cuyo objeto es la Ginergía. La escuela recibe su nombre en honor a Maikú, la energía que Gaia nos ha regalado para recibir su conciencia y medicina espiritual desde los cuatro reinos, mediante la conexión con el Corazón de Rubí. Integra conocimiento, experiencias, formación, acompañamiento y comunidad. ginergetica.com es su hogar digital.
+Estado editorial
+Versión 1.3 · 29/11/2026. Integra los siete caminos originales aprobados, Mi Camino y el principio de circulación del patrimonio. Incorpora el inventario, la auditoría digital y las especificaciones funcionales de desarrollo. Las propuestas técnicas y condiciones comerciales requieren validación.
+01 / Mapa rector del ecosistema
+ginergetica.com es la plataforma maestra; Mujer Chakana es el ecosistema digital de experiencia femenina. Maikú es la energía de Gaia y la marca de la escuela fundada en su honor. La Ginergética es la disciplina que estudia la Ginergía.
+Área
+Función estratégica
+Ginergética
+Disciplina que estudia la Ginergía: metafísica, percepción y anatomía ginergética.
+Mujer Chakana
+Ecosistema digital femenino: experiencia Maikú y acceso autónomo a Red Rubí.
+Cuatro Reinos de Gaia
+Biblioteca de conocimiento elemental, arquetípico y experiencial.
+Bendición Maikú
+Iniciación, profundización y certificación de Guías.
+Reprogramación Ginergética
+Sesiones, directorio de Guías y Camino de la Belleza.
+Red Rubí
+Comunidad autónoma de hermandad femenina; puente opcional mediante Activación Rubí.
+Principios de arquitectura
+Los Cuatro Reinos son territorios de conocimiento y los Cuatro Portales, experiencias de acceso. Mujer Chakana integra Maikú y Red Rubí sin absorber la escuela ni la comunidad. El Camino del Femenino es formativo; el Camino de la Belleza acompaña las edades vitales. Se conservan las 28 Lunas originales.
+La cuenta unificada y la conexión entre servicios son objetivos de diseño sujetos a viabilidad técnica.
+02 / Núcleo filosófico y cosmología
+El Éter es el campo universal de información y la quintaesencia. La Ginergía es una expresión específica del Éter vinculada al femenino: el campo compartido de información y energía de las mujeres. La Ginergética estudia este campo. La presencia y la conexión con el Yo Superior son la vía de acceso consciente. La Rueda de la Medicina integra las cuatro fuerzas elementales; su totalidad expresa el Éter, no un quinto reino ni una envoltura espacial.
+Maikú es la energía que Gaia nos ha regalado para recibir su conciencia y medicina espiritual desde los cuatro reinos, mediante el Corazón de Rubí. Tiene sonido y significados propios, pendientes de documentar desde las enseñanzas originales. La analogía con Akasha es filosófica, no una equivalencia histórica o científica.
+Concepto
+Función
+Éter
+Campo universal de información; quintaesencia
+Presencia
+Estado de acceso
+Yo Superior
+Vía de conexión consciente
+Agua, Tierra, Fuego y Aire
+Fuerzas de manifestación
+Rueda de la Medicina
+Unidad de las cuatro fuerzas elementales; expresión de la totalidad del Éter, sub campos de informacion.
+Secuencia pedagógica propuesta
+Presencia → conexión con el Yo Superior → acceso contemplativo → encuentro con la cualidad elemental → integración y discernimiento.
+Criterio doctrinal y ético
+El Documento 02 v1.0, Ontología y cuerpo de conocimiento de la Ginergética, desarrolla la referencia doctrinal subordinada a este marco. Distinguir enseñanzas metafísicas, tradiciones históricas y experiencia individual. No hacer promesas clínicas ni presentar percepciones subjetivas como hechos verificables.
+03 / Los Cuatro Reinos de Gaia
+Los Cuatro Reinos son estaciones de conocimiento y experiencia de las fuerzas elementales de la Rueda de la Medicina. Los Cuatro Portales ofrecen un recorrido introductorio; no agotan su contenido.
+Reino
+Correspondencias de trabajo
+Temas
+Agua
+Umbrales (trompas de Falopio); luna nueva; fase menstrual; invierno.
+Sentir, memoria, emociones, receptividad.
+Tierra
+Matriz; creciente; fase folicular; primavera.
+Cómo nos vemos, cuerpo, nutrición, arraigo.
+Fuego
+Ovarios / Casa de las Estrellas; luna llena; fase ovulatoria; verano.
+Cómo pensamos, creación y transformación.
+Aire
+Canal del parto, vulva y piel; menguante; fase lútea; otoño.
+Expresión, inspiración, liberación.
+Las asociaciones lunares, estacionales y cíclicas son simbólicas, no equivalencias fisiológicas. Consultar el Documento 02 para las correspondencias y centros ginergéticos documentados; los detalles no cotejados permanecen pendientes.
+Estructura común de cada reino
+Cosmología elemental; fase lunar; ciclicidad; anatomía y centros ginergéticos; siete Lunas; saberes ancestrales; rituales y meditaciones; estudios de profundización; aplicaciones profesionales.
+Atlas de Númenes de Gaia
+Línea complementaria de investigación: elementales, féricos, tutelares, animales simbólicos, primordiales, ancestrales y divinos. Las fichas documentarán tradición, fuente, relato e interpretación Maikú. No se confundirán deidades o espíritus indígenas con elementales ni se reproducirán prácticas reservadas. Se pospone su incorporación al producto inicial.
+04 / Mujer Chakana
+Mujer Chakana es el ecosistema digital femenino que integra la experiencia personal de Maikú y el acceso voluntario a Red Rubí. Acompaña la vivencia cotidiana sin replicar toda la escuela, biblioteca o directorio profesional.
+Módulo
+Funcionalidad propuesta
+Moonboard Maikú
+Panel personal, Mandala Lunar y experiencia del día.
+Mi Ciclo · Mi Luna
+Registro menstrual y visualización del ciclo lunar.
+Las 28 Lunas
+Arquetipos originales, audios, reflexiones, tareas y prácticas.
+Mi Diario
+Registro de estados internos e integración personal.
+Recursos
+Rituales, meditaciones, cuadernos y Activación Rubí (opcional, compartida con Red Rubí).
+Mi Camino
+Selección vital voluntaria; enseñanzas y ritos de paso del Camino de la Belleza.
+Experiencia cotidiana
+Presencia → conexión con el Yo Superior → presencia arquetípica del recorrido activo → práctica → diario. Mantener las 28 Lunas originales; recuperar su catálogo completo sin sustituirlo por el Atlas de Númenes.
+Tres recorridos independientes
+Distinguir el calendario menstrual, el calendario lunar y el progreso de la iniciación de 28 días. Permitir recorridos con ciclos irregulares o sin menstruación. Mi Camino añade una dimensión vital independiente; Mi Intención es una preferencia voluntaria de exploración.
+Requisitos antes del piloto
+La auditoría INV-02 identifica ocho fichas de recursos en el panel privado y funcionalidades ya desarrolladas. Falta comprobar archivos, permisos, código, accesibilidad, pagos y seguridad. Definir consentimiento, minimización y eliminación de datos; no utilizar registros íntimos para campañas comerciales.
+05 / Arquitectura formativa
+Nivel
+Experiencia
+Precio propuesto
+I · Iniciación
+Despertar de la Madre Interior: experimentar presencia y los Cuatro Portales de Gaia.
+80 €
+II · Profundización
+El Camino del Femenino: comprender la Ginergética, percepción y los Cuatro Reinos.
+251 €
+III · Profesionalización
+Certificación Guías Maikú: metodología, protocolos, ética y práctica.
+710 €
+Secuencia pedagógica: experimentar → comprender → facilitar. Los precios son hipótesis numerológicas del Documento 01, no tarifas aprobadas. Debe aclararse su relación con la certificación vigente de 780 € y si los niveles son acumulativos o independientes.
+Primer producto: Mujer Chakana tu brújula femenina
+Subtítulo propuesto: Los Cuatro Portales de Gaia. Recorrido de 28 días, siete por elemento, integrado con Mujer Chakana.
+Momento
+Contenido
+Apertura
+Introducción a la Ginergética y práctica de presencia.
+Semana 1
+Agua y ritual ancestral.
+Semana 2
+Tierra y ritual ancestral.
+Semana 3
+Fuego y ritual ancestral.
+Semana 4
+Aire y práctica pendiente de grabación.
+Cierre
+Integración elemental; Éter transversal, no quinta semana.
+Entregables: 28 fichas, audios revisados, cuatro rituales, diario, apertura y cierre. No incluir protocolos profesionales completos en la iniciación. Duración, accesos y directos pendientes de confirmar.
+06 / Reprogramación y comunidad
+Bendición Maikú
+Ritual sistemico de lectura de la sinergia y activacion de los 4 reinos, funciona como un rito de paso y se recibe y se aprende en nuestros retiros anuales.
+Reprogramación Ginergética
+Área de acompañamiento para quienes desean recibir sesiones sin necesidad de certificarse. Incluye sesiones con la maestra, directorio internacional de Guías Maikú (perfiles, idiomas, países y reservas) y Camino de la Belleza. Los servicios se comunicarán como acompañamiento espiritual, sin promesas de curación clínica.
+Camino de la Belleza
+Plan de acompañamiento por las siete edades de la vida femenina, inspirado en las enseñanzas incorporadas por la creadora a través de Jamie Sams y el Libro Rojo. Cada mujer podrá acceder a su momento vital, con un rito personal de paso.
+Camino original
+Eje vital (síntesis editorial)
+Camino de la Niña
+Gestación, nacimiento y primera infancia
+Camino de la Elección
+Pubertad y preparación de la primera menstruación
+Camino de la Joven Mujer
+Identidad, vocación y sexualidad
+Camino de la Madre
+Maternidad, creación y entrega
+Camino de la Recolectora y la Ritualista
+Sustento, cosecha y realización espiritual
+Camino de la Abuela o Maestra
+Madurez y transmisión
+Camino de la Sabia
+Remanso y legado
+Se aprueban los siete caminos originales del Libro Rojo (pp. 174–177). Mi Camino permite elegir voluntariamente la etapa con la que cada mujer se identifica, cambiarla o eliminarla sin deducirla de su edad cronológica. Vincular enseñanzas y prácticas con el acompañamiento y los ritos de paso, sin exigir su contratación.
+Red Rubí
+Red Rubí es una comunidad autónoma de hermandad femenina: ceremonias de Luna Nueva, Iniciación al Círculo, círculos, nodos y formación de facilitadoras. No requiere estudiar Maikú ni certificarse. La Activación Rubí es el puente ceremonial compartido; el acceso comunitario no se condiciona a realizarla. Las condiciones comerciales permanecen abiertas.
+07 / Navegación y gobernanza digital
+Menú principal
+Subáreas
+Inicio
+Universo Maikú; introducción a la Ginergética; encuentra tu camino.
+Mujer Chakana
+Hoy; Maikú; Red Rubí; Mi espacio (propuesta funcional 04). Mi Luna, Mi Ciclo, Mi Camino, Moonboard, diario y recursos.
+Cuatro Reinos de Gaia
+Agua; Tierra; Fuego; Aire.
+Bendición Maikú
+Despertar de la Madre Interior; Camino del Femenino; Certificación.
+Reprogramación Ginergética
+Sesiones con la maestra; directorio; Camino de la Belleza. Formación Guías Maikú
+Red Rubí
+Activación Rubí; Luna Nueva; Iniciación al Círculo; círculos y nodos.
+Principios de experiencia de usuaria
+Navegación principal simple, profundidad progresiva y separación de la vivencia diaria, el aprendizaje y la contratación. El Documento 04 propone cuatro espacios: Hoy, Maikú, Red Rubí y Mi espacio. Una cuenta personal unificada es un objetivo sujeto a evaluación técnica.
+Sostenibilidad
+El Documento 01 plantea acceso esencial gratuito, iniciación de 98 € y círculo opcional de 17 €/mes. Son hipótesis, no compromisos. Revisar costes, fiscalidad, comisiones, devoluciones, demanda y flujo de caja antes de aprobar un modelo comercial o asumir financiación.
+08 / Jerarquía documental
+El Documento 00 gobierna la arquitectura; el 01 conserva el fundamento histórico; el 02 desarrolla la ontología. Los documentos 03–15 desarrollan áreas específicas. INV-01, INV-02 y 04-PLAN son instrumentos transversales de gestión, auditoría y ejecución. La versión 1.3 no altera el archivo histórico 01.
+Código
+Documento maestro
+00
+Arquitectura integral del ecosistema Maikú
+01
+Documento fundacional de la Escuela Maikú
+02
+Ontología y cuerpo de conocimiento de la Ginergética
+03
+Cosmología de los Cuatro Reinos de Gaia
+04
+Manual Maestro de Desarrollo de Mujer Chakana (04-A a 04-E)
+05
+Las 28 Lunas y sus contenidos arquetípicos
+06
+Nivel I · Despertar de la Madre Interior
+07
+Nivel II · El Camino del Femenino
+08
+Nivel III · Certificación Guías Maikú
+09
+Reprogramación Ginergética y protocolos
+10
+Camino de la Belleza y ritos de paso
+11
+Directorio internacional de Guías Maikú
+12
+Red Rubí y estrategia comunitaria
+13
+Arquitectura tecnológica y experiencia de usuaria
+14
+Modelo económico y comercial
+15
+Plan de desarrollo y organización del equipo
+09 / Hoja de ruta y responsables
+Fase
+Entregables
+Responsables propuestos
+1 · Fundamentos
+Aprobar arquitectura, glosario y correspondencias.
+Dirección + Ruth
+2 · Mujer Chakana
+Inventario de 28 Lunas, recursos, navegación, privacidad y lógica de ciclos.
+Andrés + Noelia + Ruth
+3 · Primer producto
+Ficha diaria, ritual de Aire, integración de los portales y piloto.
+Dirección + equipo
+4 · Expansión
+Biblioteca de reinos, servicios, directorio y Red Rubí.
+Equipo
+Roles y coordinación
+Dirección: aprobación doctrinal y pedagógica. Ruth: gestión del proyecto. Aymara: coordinación del equipo. Noelia: diseño. Andrés: web e integración técnica. Confirmar disponibilidad, alcance y dependencias.
+Reunión semanal de 30 minutos: entregables, bloqueos y tres prioridades. Tablero con estados pendiente, en curso, revisión y aprobado; cada tarea tendrá responsable, fecha, evidencia y criterio de aceptación.
+Criterio de avance
+El inventario inicial y la auditoría digital están disponibles. Antes de programar, completar la auditoría técnica, exportar el catálogo original y validar el alcance y presupuesto por fases. Priorizar reutilización y una ficha diaria modelo antes de producir nuevos contenidos.
+10 / Registro de decisiones y aprobación
+Estado
+Decisión
+Fundamento establecido
+Éter universal; Ginergía como expresión del femenino; Ginergética como estudio; Maikú como energía de Gaia; Corazón de Rubí como conexión; presencia y Yo Superior como acceso.
+Arquitectura aprobada
+Mujer Chakana integra Maikú y Red Rubí; Activación Rubí opcional y única; acceso directo a Red Rubí. ginergetica.com conserva su papel de plataforma maestra.
+Conservar
+28 Lunas originales; Cuatro Portales como primer producto; tres niveles formativos.
+Validar
+Correspondencias pendientes, catálogo completo de las 28 Lunas y protocolos de los ritos de paso. Los siete caminos originales están aprobados.
+Validar
+Precios, accesos, suscripción, duración, gratuidad comunitaria y condiciones de certificación.
+Verificar
+Inventario real, código, permisos, pagos, privacidad y viabilidad de cuenta unificada.
+Posponer
+Atlas de Númenes como producto independiente; investigar sus fuentes.
+Control de versiones
+Toda modificación del marco rector deberá registrarse con fecha, responsable, motivo, documentos afectados y aprobación de Dirección. En caso de conflicto, revisar el Documento 00 antes de modificar los documentos subordinados; la fuente doctrinal original prevalece sobre cualquier propuesta editorial no aprobada.
+Fuentes y alcance
+Fuentes: Documento Fundacional 01 v0.1 (28/11/2026); Documento Maestro 00 v1.2; Libro Rojo de la Ginergía, pp. 174–177, según el cotejo recogido en 02 v1.0; Guía de Activación Rubí; INV-01 v1.0; INV-02 v1.0; Manual Maestro 04 v1.0 y 04-PLAN; decisiones de Dirección del 29/11/2026. No se ha auditado el código ni comprobado individualmente todos los archivos.
+Aprobaciones de Dirección · 29/11/2026: arquitectura integradora, siete caminos originales, selección vital voluntaria y optimización del patrimonio. Las especificaciones funcionales se entregan para contraste técnico y presupuestario.
+11 / Identidad institucional y arquitectura de marca
+Maikú · Escuela de Ginergética
+La institución lleva el nombre de la energía que inspira su nacimiento. Esta decisión preserva la continuidad de las Guías Maikú y de la trayectoria de la creadora, mientras la Ginergética adquiere identidad propia como disciplina. No implica que toda futura práctica ginergética deba utilizar necesariamente Maikú.
+Identidad
+Función
+Samarí Luz
+Creadora de la Ginergética; fundadora y directora de Maikú
+Maikú
+Energía de Gaia y marca institucional por extensión
+Escuela de Ginergética
+Descriptor institucional
+ginergetica.com
+Plataforma digital
+Corazón de Rubí
+Conexión con Gaia para recibir Maikú
+Guías Maikú
+Identidad de las facilitadoras certificadas
+Mujer Chakana
+Ecosistema digital femenino integrador
+Red Rubí
+Identidad comunitaria autónoma
+Patrimonios diferenciados
+Intelectual: Ginergética, terminología, cosmología y conocimiento. Espiritual: Maikú, su sonido, significados y Corazón de Rubí. Comercial: escuela, productos, certificaciones, servicios y aplicaciones. La protección registral y las licencias requieren estudio específico.
+Registro de cambios · v1.1 y v1.2
+Se rectifica la identificación anterior de Maikú como metodología y del Éter como campo exclusivamente ginergético. Se distingue campo universal, expresión femenina, disciplina, energía, técnica e institución. La marca se mantiene por continuidad estratégica. Los protocolos y significados no documentados quedan pendientes de validación. En v1.2 se aprueba Mujer Chakana como ecosistema digital integrador, la autonomía de Red Rubí y la Activación Rubí como recurso compartido y opcional.
+12 / Integración aprobada · Activación Rubí
+Principio rector: Maikú nos invita a reconocer nuestro universo femenino. Red Rubí nos invita a encontrarnos con otras mujeres desde ese reconocimiento. Mujer Chakana alberga ambos caminos.
+Arquitectura y límites
+La Escuela de Ginergética es la institución de conocimiento y formación bajo la marca Maikú. Maikú es, en su dimensión experiencial, el camino energético de conexión con Gaia. Red Rubí mantiene identidad y acceso propios. La Activación Rubí es un recurso ceremonial único de Red Rubí, accesible también desde Maikú sin duplicar contenidos ni imponer un requisito de progreso.
+Recorrido ceremonial
+La guía propone aproximadamente 40 minutos: preparar el altar de los cuatro elementos, elegir la Piedra Rubí, trazar la rueda energética, tejer simbólicamente la red, pronunciar la Gran Invocación de Fraternidad Femenina, escuchar la Meditación de Hermanamiento (21 minutos), beber agua, guardar la piedra y recibir la bienvenida. La guía plantea una activación única y continuidad voluntaria en Luna Nueva y en la Iniciación al Círculo gratuita.
+Criterios de integración digital
+Acceso desde Maikú → Recursos → Activación Rubí y desde Red Rubí; una sola fuente de contenido.
+Mantener el PDF descargable y proponer una experiencia móvil por etapas, con audio integrado y opción de pausa. No añadir un menú principal exclusivo para la ceremonia.
+Al finalizar, ofrecer acceso voluntario a la agenda de Luna Nueva, Iniciación al Círculo y comunidad. No exigir formación, compra de piedra ni activación para pertenecer.
+Registro privado de fecha de activación: propuesta opcional, sujeto a consentimiento y viabilidad. No equivale a certificación.
+13 / Implementación y control de cambios
+Pendientes antes de publicar
+Corregir erratas y cierre incompleto de la página 9 de la guía; revisar legibilidad móvil.
+Verificar reproducción de la meditación, enlaces de WhatsApp y Telegram, destino de próxima Luna Nueva y acceso a la Iniciación al Círculo.
+Validar con Dirección la incorporación de una frase sobre Éter y Ginergía; no modificar la invocación fundacional sin aprobación.
+Añadir alternativas accesibles (rueda sentada, sin humo), seguridad de la vela y posibilidad de detener la meditación. El hermanamiento no exige reconciliación ni renunciar a límites.
+Actualizar los documentos 04 (Mujer Chakana), 12 (Red Rubí) y 13 (arquitectura tecnológica) para reflejar la decisión aprobada.
+Responsables propuestos
+Dirección: validación ceremonial y editorial. Ruth: inventario y coordinación de implementación. Noelia: tarjeta y experiencia visual móvil. Javi: recurso único, reproductor, navegación y enlaces. Aymara: coordinación de comunidad y agenda. Asignaciones y fechas concretas pendientes de confirmación.
+Estado de aprobación
+Aprobado: arquitectura integradora, autonomía de Red Rubí, Activación opcional y única, siete caminos originales y conexión de Mi Camino con los ritos de paso. Pendiente: edición final de la guía, pruebas de audio y enlaces, desarrollo, privacidad y modelo económico.
+14 / Optimización y circulación del patrimonio
+Principio rector: un recurso original, una ficha maestra, múltiples aplicaciones. Preservar la autoría, fuente, identidad y coherencia doctrinal de cada unidad de conocimiento. La actualización de una ficha deberá reflejarse en sus espacios asociados, sin duplicar archivos ni enseñanzas.
+Mujer Chakana facilita el reconocimiento del momento cíclico, energético y vital y el acceso voluntario a la Escuela, la Reprogramación Ginergética, Camino de la Belleza y Red Rubí. Priorizar claridad, autonomía, continuidad y facilidad de inscripción. No condicionar la pertenencia comunitaria a compras o formaciones.
+Instrumentos de gestión
+INV-01 · Inventario Maestro del Patrimonio y Mapa de Conexiones: catálogo vivo, clasificación, relaciones y prioridades.
+INV-02 · Auditoría del Patrimonio Digital: ocho fichas visibles en el panel privado; cinco gratuitas y tres del plan anual. No confirma la reproducción de cada archivo ni el acceso de todas las cuentas.
+04 · Manual Maestro de Desarrollo: navegación, administrador, personalización, programas, pruebas y validación.
+04-PLAN · Plan de Desarrollo Tecnológico: tareas, dependencias, responsables, criterios de aceptación y presupuesto pendiente de valoración.
+Gobernanza de contenidos y accesos
+El administrador deberá permitir clasificar, relacionar, editar y publicar recursos y convocatorias sin cambios de código. Mantener los derechos adquiridos; distinguir acceso gratuito, suscripción, formación, acompañamiento y comunidad. Separar datos íntimos de información comercial y limitar permisos del equipo. La selección de Mi Camino será privada y no se usará para segmentar publicidad.
+15 / Desarrollo progresivo y decisiones pendientes
+Fase 1: auditoría técnica, copias de seguridad, recuperación del patrimonio y consolidación.
+Fase 2: navegación, administrador, biblioteca y catálogo de programas.
+Fase 3: Mi Camino, Cuatro Reinos, Red Rubí y acompañamientos.
+Fase 4: directorio, integraciones avanzadas y estadísticas.
+Presupuestar por entregables y validar en un entorno de pruebas antes de intervenir en producción. Los roles, integraciones, tarifas, comisiones, condiciones comerciales y reglas específicas de recomendación siguen sujetos a aprobación. Recuperar los 28 arquetipos, protocolos originales de ritos de paso y grabación pendiente de Aire.
+Registro de cambios · v1.3
+29/11/2026 · Dirección: sustitución de la lista provisional de edades por los siete caminos originales; vinculación de Mi Camino con el Camino de la Belleza y sus ritos de paso; optimización y reutilización del patrimonio. Se incorporan las referencias a INV-01, INV-02, 04 y 04-PLAN. La arquitectura técnica es una propuesta de implementación, no un cambio ejecutado.
+El Éter · Campo de información ginergético
+En la cosmología Maikú, el Éter constituye la quintaesencia de la Ginergética: el campo de información en el que se encuentran interrelacionadas las inteligencias y fuerzas primordiales de la naturaleza.
+El Éter no es una energía elemental adicional ni una envoltura espacial que rodea a los cuatro elementos. Es el campo de información desde el cual podemos acceder a su conocimiento.
+La Rueda de la Medicina representa simbólicamente esta unidad, expresando la interacción del Agua, la Tierra, el Fuego y el Aire dentro de una misma totalidad.
+El acceso al campo ginergético se realiza mediante un estado de presencia, en conexión consciente con nuestro Yo Superior.
+Desde este estado, la percepción trasciende la aproximación exclusivamente intelectual a los elementos y se abre a una experiencia directa, contemplativa y receptiva de sus cualidades e inteligencias.
+La Ginergética propone, por tanto, no solamente el conocimiento de las fuerzas de la naturaleza, sino el desarrollo de una capacidad consciente de conexión, percepción e integración de su información.
+Este principio constituye uno de los fundamentos diferenciadores de la técnica Maikú.
+Maikú · Escuela de Ginergética
+Maikú es el nombre de la energía que Gaia nos ha regalado para recibir su conciencia y su medicina espiritual a través de los Cuatro Reinos de la Naturaleza: Agua, Tierra, Fuego y Aire.
+En su honor nace nuestra Escuela de Ginergética, un espacio de conocimiento metafísico y desarrollo espiritual dedicado al estudio y la vivencia de la Ginergía. Llamamos Ginergía a la expresión del Éter en la información y la energía que compartimos las mujeres. En nuestra tradición, el Éter es el campo de información ginergético al que nos acercamos mediante la presencia y la conexión con el Yo Superior.
+Nuestras enseñanzas y prácticas nos invitan a redescubrir nuestra naturaleza multidimensional, reconocer nuestra ciclicidad y cultivar una conexión consciente con Gaia a través del Corazón de Rubí.
+ÉTER
+Campo universal de información · Quintaesencia
+GINERGÍA
+Expresión del Éter vinculada al femenino
+Campo compartido de información y energía de las mujeres.
+GINERGÉTICA
+Disciplina de estudio de la Ginergía
+GAIA · CORAZÓN RUBÍ
+Origen y conexión con la energía Maikú, según la enseñanza
+MAIKÚ
+Energía · Resonancia · Clave vibracional
+Agua
+Tierra
+Fuego
+Aire
+Rueda de la Medicina Femenina
+Integración de las cuatro fuerzas elementales

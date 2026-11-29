@@ -1,0 +1,427 @@
+SHEET Revisión editorial
+A1: ID | B1: Pantalla / sección | C1: Texto actual literal | D1: Sugerencia de texto actualizado | E1: Texto final de Dirección | F1: Validación | G1: Notas / instrucciones para Andrés | H1: Fuente
+A2: TXT-001 | B2: Navegación | C2: Tu umbral | D2: Hoy · Tu Umbral | E2: Hoy - Mi Centro | F2: Pendiente | H2: https://www.ginergetica.com/dashboard | J2: EXPRESATE Y REGISTRA TU ESTADO DE HOY
+A3: TXT-002 | B3: Navegación | C3: Ciclo | D3: Mi Ciclo | E3: Mi Ciclo -  | F3: Pendiente | H3: https://www.ginergetica.com/dashboard | J3: AUDIO DEL DIA
+A4: TXT-003 | B4: Navegación | C4: Moonboard | D4: Mi Moonboard | F4: Pendiente | H4: https://www.ginergetica.com/dashboard
+A5: TXT-004 | B5: Navegación | C5: Registro | D5: Mi Diario | F5: Pendiente | G5: Agregar conexión con recurso Diario descargable | H5: https://www.ginergetica.com/dashboard
+A6: TXT-005 | B6: Navegación | C6: Arquetipos | D6: Presencias arquetípicas | F6: Aprobado | H6: https://www.ginergetica.com/dashboard
+A7: TXT-006 | B7: Navegación | C7: Recursos | D7: Biblioteca de recursos | F7: Pendiente | H7: https://www.ginergetica.com/dashboard
+A8: TXT-007 | B8: Navegación | C8: Perfil | D8: Mi perfil | F8: Pendiente | H8: https://www.ginergetica.com/dashboard
+A9: TXT-008 | B9: Navegación | C9: Configurar mi ciclo | D9: Configurar mi experiencia | E9: Configurar mi experiencia | F9: Pendiente | H9: https://www.ginergetica.com/dashboard
+A10: TXT-009 | B10: Navegación | C10: Círculo activo | D10: Círculo activo (validar significado del estado) | F10: Pendiente | H10: https://www.ginergetica.com/dashboard
+A11: TXT-010 | B11: Tu Umbral | C11: Vuelve a ti, | D11: Vuelve a ti, | F11: Pendiente | H11: https://www.ginergetica.com/dashboard
+A12: TXT-011 | B12: Tu Umbral | C12: Hoy te acompaña La Creativa. | D12: La presencia que te acompaña hoy: La Creativa. | E12: Hoy eres | F12: Pendiente | H12: https://www.ginergetica.com/dashboard
+A13: TXT-012 | B13: Tu Umbral | C13: Fluyendo entre emociones, La Creativa transforma todo en expresión. | D13: La Creativa transforma lo que siente en expresión. (Validar con enseñanza original.) | F13: Pendiente | H13: https://www.ginergetica.com/dashboard
+A14: TXT-013 | B14: Tu Umbral | C14: Registrar cómo estoy | D14: Registrar cómo me siento | F14: Pendiente | H14: https://www.ginergetica.com/dashboard
+A15: TXT-014 | B15: Tu Umbral | C15: Explorar mi Moonboard | D15: Explorar mi Moonboard | F15: Pendiente | H15: https://www.ginergetica.com/dashboard
+A16: TXT-015 | B16: Tu Umbral | C16: ESTÁS AQUÍ | D16: Tu momento actual | E16: La Luna en el cielo de hoy | F16: Pendiente | H16: https://www.ginergetica.com/dashboard
+A17: TXT-016 | B17: Tu Umbral | C17: Menstrual · de 28 días | D17: Fase menstrual · duración según tu configuración | E17: Fase menstrual · duración según tu configuración | F17: Pendiente | H17: https://www.ginergetica.com/dashboard
+A18: TXT-017 | B18: Tu Umbral | C18: Abre tu constelación | D18: Bajo el Cielo y sobre la Tierra estas tu con tu propia ciclicidad. | E18: La Luna en el cielo de hoy | F18: Pendiente | H18: https://www.ginergetica.com/dashboard
+A19: TXT-018 | B19: Tu Umbral | C19: Agua · Ciclo 1 | D19: Reino del Agua · recorrido 1 (validar significado de ciclo 1) | E19: Reino del Agua · recorrido semana 1 Fase Menstrual | F19: Pendiente | H19: https://www.ginergetica.com/dashboard
+A20: TXT-019 | B20: Tu Umbral | C20: Desliza y entra en tu recorrido | D20: Explora tu experiencia a tu ritmo | F20: Pendiente | H20: https://www.ginergetica.com/dashboard
+A21: TXT-020 | B21: Ciclo | C21: Habita
+tu momento. | D21: Habita tu Reino  | E21: Habita tu Reino  | F21: Pendiente | H21: https://www.ginergetica.com/dashboard
+A22: TXT-021 | B22: Ciclo | C22: Cada etapa tiene algo que contarte. Acércate a la energía que te acompaña hoy. | D22: Cada semana Habitas un reino, des la energía que te acompaña hoy. | F22: Pendiente | H22: https://www.ginergetica.com/dashboard
+A23: TXT-022 | B23: Ciclo | C23: UNA INVITACIÓN PARA HOY | D23: Una invitación para hoy | F23: Pendiente | H23: https://www.ginergetica.com/dashboard
+A24: TXT-023 | B24: Ciclo | C24: Haz espacio para lo que sientes. | D24: Haz espacio para lo que sientes. | F24: Pendiente | H24: https://www.ginergetica.com/dashboard
+A25: TXT-024 | B25: Ciclo | C25: Fluye con sensibilidad y encuentra un momento para escuchar tu intuición. | D25: Regálate un momento de presencia para escuchar lo que sientes. | E25: Regálate un momento de presencia para escuchar lo que sientes. | F25: Pendiente | H25: https://www.ginergetica.com/dashboard
+A26: TXT-025 | B26: Ciclo | C26: Semana lunar · 1 | D26: Semana 1 del recorrido (si se refiere al día del ciclo; confirmar) | F26: Pendiente | H26: https://www.ginergetica.com/dashboard
+A27: TXT-026 | B27: Ciclo | C27: A TU MANERA, SIN PRISA | D27: A tu manera, sin prisa | E27: A tu manera, sin prisa | F27: Pendiente | H27: https://www.ginergetica.com/dashboard
+A28: TXT-027 | B28: Ciclo | C28: Pequeños rituales.
+Tiempo para ti. | D28: Prácticas y rituales. Un tiempo para ti. | E28: Prácticas y rituales. Un tiempo para ti. | F28: Pendiente | H28: https://www.ginergetica.com/dashboard
+A29: TXT-028 | B29: Ciclo | C29: Escucha tu audio guía | D29: Escuchar audio guía para esta semana | E29: Escuchar audio guía para esta semana | F29: Pendiente | H29: https://www.ginergetica.com/dashboard
+A30: TXT-029 | B30: Ciclo | C30: Un momento para conectar hacia dentro | D30: Un momento para volver a tu presencia. | F30: Pendiente | H30: https://www.ginergetica.com/dashboard
+A31: TXT-030 | B31: Ciclo | C31: Un ritual para este día | D31: Explorar el ritual de hoy | E31: Explorar el ritual de la semana | F31: Pendiente | H31: https://www.ginergetica.com/dashboard
+A32: TXT-031 | B32: Ciclo | C32: Lleva tu intención a un pequeño gesto | D32: Lleva tu intención a una práctica consciente. | E32: Lleva tu intención a un pequeño gesto | F32: Pendiente | H32: https://www.ginergetica.com/dashboard
+A33: TXT-032 | B33: Ciclo | C33: Explora la guía práctica | D33: Consultar la guía práctica | F33: Pendiente | H33: https://www.ginergetica.com/dashboard
+A34: TXT-033 | B34: Ciclo | C34: Ideas para acompañar tu propio ritmo | D34: Prácticas para acompañar tu ritmo. | E34: Prácticas para acompañar tu ritmo. | F34: Pendiente | H34: https://www.ginergetica.com/dashboard
+A35: TXT-034 | B35: Ciclo | C35: Una idea para llevarte | D35: Una reflexión para llevar contigo | F35: Pendiente | H35: https://www.ginergetica.com/dashboard
+A36: TXT-035 | B36: Ciclo | C36: Abrir guía | D36: Consultar guía | E36: Abrir guía | F36: Pendiente | H36: https://www.ginergetica.com/dashboard
+A37: TXT-036 | B37: Ciclo | C37: Siguiente · Moonboard | D37: Explorar mi Moonboard | F37: Pendiente | H37: https://www.ginergetica.com/dashboard
+A38: TXT-037 | B38: Moonboard | C38: Tu ciclo es
+una constelación. | D38: Tu recorrido lunar es un viaje por los cuatro reinos de Gaia | E38: Tu ciclo lunar es un viaje por los cuatro reinos de Gaia | F38: Pendiente | H38: https://www.ginergetica.com/dashboard
+A39: TXT-038 | B39: Moonboard | C39: Recorre los días que has vivido. Cada uno guarda una forma distinta de ti. | D39: Explora los días de tu recorrido y las presencias que los acompañan. | F39: Pendiente | H39: https://www.ginergetica.com/dashboard
+A40: TXT-039 | B40: Moonboard | C40: Tu mapa lunar | D40: Tu mapa lunar | E40: Explora los días de tu recorrido y las presencias que los acompañan. | F40: Pendiente | H40: https://www.ginergetica.com/dashboard
+A41: TXT-040 | B41: Moonboard | C41: Cada luna es una puerta.
+Abre la tuya. | D41: Cada día tiene una guía, escucha a tu luna de hoy | E41: Cada día tiene una guía, escucha a tu luna de hoy | F41: Pendiente | H41: https://www.ginergetica.com/dashboard
+A42: TXT-041 | B42: Moonboard | C42: Descubre la fase que acompaña cada día y encuentra una pausa para volver a ti. | D42: Consulta la fase lunar de cada fecha y las enseñanzas de tu recorrido. | E42: Descubre donde estas y qué energías te acompañan | F42: Pendiente | H42: https://www.ginergetica.com/dashboard
+A43: TXT-042 | B43: Moonboard | C43: Abrir el observatorio | D43: Explorar mi mapa lunar | E43: Explorar mi mapa lunar | F43: Pendiente | H43: https://www.ginergetica.com/dashboard
+A44: TXT-043 | B44: Moonboard | C44: 28 días · 4 umbrales · tu propio ritmo | D44: Recorrido consciente de 28 días · cuatro etapas · a tu ritmo | E44: Tu ciclo femenino guiado por la luna, conoce tus 4 fases en los 4 reinos de Gaia | F44: Pendiente | H44: https://www.ginergetica.com/dashboard
+A45: TXT-044 | B45: Moonboard | C45: Umbral 01 / Descenso | D45: Etapa 01 · Descenso (nombre pendiente de validación doctrinal) | E45: Umbral 1 Conexión, esta fase menstrual corresponde a la luna nueva en tu ciclo personal | F45: Pendiente | H45: https://www.ginergetica.com/dashboard
+A46: TXT-045 | B46: Moonboard | C46: Escuchar
+también es avanzar. | D46: Escuchar también es avanzar. | E46: Compara tu ciclo menstrual con el ciclo lunar del cielo. | F46: Pendiente | H46: https://www.ginergetica.com/dashboard
+A47: TXT-046 | B47: Moonboard | C47: Hay un lugar para bajar el ruido. | D47: Hay un espacio para escuchar tu luna interior. | E47: Hay un espacio para escuchar tu luna interior. | F47: Pendiente | H47: https://www.ginergetica.com/dashboard
+A48: TXT-047 | B48: Moonboard | C48: Elige una luna y abre su lectura. | D48: Selecciona un día disponible para explorar su lectura. | F48: Pendiente | H48: https://www.ginergetica.com/dashboard
+A49: TXT-048 | B49: Moonboard | C49: Entrar en esta luna | D49: Explorar tu luna | E49: Acceso al audio del arquetipo del dia | F49: Pendiente | G49: AGRAGAR ACCESO AL AUDIO DEL DIA | H49: https://www.ginergetica.com/dashboard
+A50: TXT-049 | B50: Moonboard | C50: Volver a hoy · Día 3 | D50: Volver a hoy · Día {día del recorrido} | E50: Entrar al PDF del Reino correspondiente | F50: Pendiente | H50: https://www.ginergetica.com/dashboard
+A51: TXT-050 | B51: Moonboard | C51: Descenso | D51: Conexión · fase menstrual (Agua) | E51: Conexión (fase mesntrual) | F51: Pendiente | G51: Luna nueva: correspondencia simbólica; respetar el texto de Dirección. | H51: https://www.ginergetica.com/dashboard
+A52: TXT-051 | B52: Moonboard | C52: Impulso | D52: Impulso · fase preovulatoria (Tierra) | E52: Impulso · fase folicular posmenstrual (Tierra) | F52: Pendiente | G52: Luna creciente: correspondencia simbólica. | H52: https://www.ginergetica.com/dashboard
+A53: TXT-052 | B53: Moonboard | C53: Expansión | D53: Expansión · fase ovulatoria (Fuego) | E53: Expansión · fase ovulatoria (Fuego) | F53: Pendiente | G53: Luna llena: correspondencia simbólica; fase estimada. | H53: https://www.ginergetica.com/dashboard
+A54: TXT-053 | B54: Moonboard | C54: Integración | D54: Integración · fase lútea (Aire) | E54: Integración · fase lútea (Aire) | F54: Pendiente | G54: Luna menguante: correspondencia simbólica; denominación pendiente de validación. | H54: https://www.ginergetica.com/dashboard
+A55: TXT-054 | B55: Moonboard | C55: Llévate un poco de este cielo. | D55: Llévate un poco de este cielo. | F55: Pendiente | H55: https://www.ginergetica.com/dashboard
+A56: TXT-055 | B56: Moonboard | C56: Una postal con la luna y la fecha. Sin tu diario ni datos personales. | D56: Una postal con la fase lunar y la fecha, sin tus registros privados. | F56: Pendiente | H56: https://www.ginergetica.com/dashboard
+A57: TXT-056 | B57: Moonboard | C57: Guardar postal lunar | D57: Guardar postal lunar | F57: Pendiente | H57: https://www.ginergetica.com/dashboard
+A58: TXT-057 | B58: Moonboard | C58: Explorar el mapa completo de 28 días | D58: Explorar el recorrido de 28 días | F58: Pendiente | H58: https://www.ginergetica.com/dashboard
+A59: TXT-058 | B59: Moonboard | C59: Explora tus días | D59: Explora tus días | F59: Pendiente | H59: https://www.ginergetica.com/dashboard
+A60: TXT-059 | B60: Moonboard | C60: Toca una luna disponible para abrir su lectura. | D60: Selecciona un día disponible para consultar su lectura. | F60: Pendiente | H60: https://www.ginergetica.com/dashboard
+A61: TXT-060 | B61: Moonboard | C61: Los próximos días se abren a medida que avanzas en tu ciclo. | D61: Los próximos días se desbloquean al avanzar en tu recorrido. | F61: Pendiente | H61: https://www.ginergetica.com/dashboard
+A62: TXT-061 | B62: Moonboard | C62: Pronto | D62: Próximamente | F62: Pendiente | H62: https://www.ginergetica.com/dashboard
+A63: TXT-062 | B63: Moonboard | C63: Siguiente · Registro | D63: Ir a Mi Diario | F63: Pendiente | H63: https://www.ginergetica.com/dashboard
+A64: TXT-063 | B64: Registro | C64: Baja el ruido.
+Escúchate. | D64: Vuelve a tu presencia. Escúchate. | E64: Habita tu presencia.
+Exprésate aquí.
+Este es tu espacio para expresar lo que sientes, reconocer tu energía y dar lugar a lo que emerge de tu universo interior. | F64: Pendiente | H64: https://www.ginergetica.com/dashboard
+A65: TXT-064 | B65: Registro | C65: No hay una forma correcta de sentir. Este espacio es para lo que aparece hoy. | D65: Este es tu espacio privado para reconocer lo que sientes, sin juzgarte. | E65: Este es tu espacio privado para reconocer lo que sientes, sin juzgarte. | F65: Pendiente | H65: https://www.ginergetica.com/dashboard
+A66: TXT-065 | B66: Registro | C66: Día 03 · aún sin registrar | D66: Día {día} · pendiente de registro | F66: Pendiente | H66: https://www.ginergetica.com/dashboard
+A67: TXT-066 | B67: Registro | C67: Nombrar, medir, dejar señal. | D67: Reconocer, expresar y registrar. | F67: Pendiente | H67: https://www.ginergetica.com/dashboard
+A68: TXT-067 | B68: Registro | C68: Tres pasos breves y Samari te devuelve un reflejo de tu día. Puedes volver a escribir tantas veces como lo necesites. | D68: Registra tu momento en tres pasos. Si lo deseas, el asistente virtual Samari puede ofrecerte una reflexión. Puedes volver a escribir cuando quieras. (Validar que sea opcional.) | F68: Pendiente | H68: https://www.ginergetica.com/dashboard
+A69: TXT-068 | B69: Registro | C69: Abrir mi bitácora | D69: Escribir en mi Diario | E69: Escribir en mi Diario | F69: Pendiente | H69: https://www.ginergetica.com/dashboard
+A70: TXT-069 | B70: Registro | C70: Ver mis registros | D70: Consultar mis registros | F70: Pendiente | H70: https://www.ginergetica.com/dashboard
+A71: TXT-070 | B71: Registro | C71: Siguiente · Arquetipos | D71: Explorar las presencias arquetípicas | E71: Conoce a la presencia de cada dia | F71: Pendiente | H71: https://www.ginergetica.com/dashboard
+A72: TXT-071 | B72: Arquetipos | C72: Muchas formas
+de ser tú. | D72: Muchas formas de reconocerte. | E72: 28 presencias para reconocerte. | F72: Pendiente | H72: https://www.ginergetica.com/dashboard
+A73: TXT-072 | B73: Arquetipos | C73: Encuentra un espejo en los arquetipos y descubre las historias que te habitan. | D73: Explora las presencias arquetípicas y reconoce las enseñanzas que resuenan contigo. | E73: Explora las presencias arquetípicas y reconoce las enseñanzas que resuenan contigo. | F73: Pendiente | H73: https://www.ginergetica.com/dashboard
+A74: TXT-073 | B74: Arquetipos | C74: Galería de arquetipos | D74: Galería de presencias arquetípicas | E74: Galería de presencias diarias | F74: Pendiente | H74: https://www.ginergetica.com/dashboard
+A75: TXT-074 | B75: Arquetipos | C75: Accede a los arquetipos visuales y sus enseñanzas para profundizar cada fase. Las suscriptoras activas disfrutan de contenidos anticipados y ceremonias guiadas. | D75: Explora las ilustraciones y enseñanzas de las presencias arquetípicas. Consulta los recursos incluidos en tu plan. (Confirmar acceso anticipado y ceremonias antes de cambiar la oferta.) | E75: Explora las ilustraciones y enseñanzas de las presencias arquetípicas. Consulta los recursos incluidos en tu plan. (Confirmar acceso anticipado y ceremonias antes de cambiar la oferta.) | F75: Pendiente | H75: https://www.ginergetica.com/dashboard
+A76: TXT-075 | B76: Arquetipos | C76: Ver arquetipos | D76: Explorar la galería | E76: Conocelas | F76: Pendiente | H76: https://www.ginergetica.com/dashboard
+A77: TXT-076 | B77: Arquetipos | C77: Siguiente · Recursos | D77: Explorar la biblioteca | F77: Pendiente | H77: https://www.ginergetica.com/dashboard
+A78: TXT-077 | B78: Biblioteca | C78: Llévate algo
+para el camino. | D78: ¡Qué más puedo hacer hoy? | E78: ¡Qué más puedo hacer hoy? | F78: Pendiente | H78: https://www.ginergetica.com/dashboard
+A79: TXT-078 | B79: Biblioteca | C79: Audios, rituales y pequeñas prácticas para continuar a tu manera. | D79: Audios, rituales, enseñanzas y prácticas Maikú para continuar a tu ritmo. | E79: Audios, rituales, enseñanzas y prácticas Maikú para continuar a tu ritmo. | F79: Pendiente | H79: https://www.ginergetica.com/dashboard
+A80: TXT-079 | B80: Biblioteca | C80: Biblioteca para tu proceso | D80: Biblioteca Ginergética | E80: Biblioteca Ginergética | F80: Pendiente | H80: https://www.ginergetica.com/dashboard
+A81: TXT-080 | B81: Biblioteca | C81: Rituales, audios y guías para acompañar el momento del ciclo que estás transitando. | D81: Explora el patrimonio Maikú: recursos para tu momento lunar, corporal y vital. | E81: Explora el patrimonio Maikú: recursos para tu momento lunar, corporal y vital. | F81: Pendiente | H81: https://www.ginergetica.com/dashboard
+A82: TXT-081 | B82: Biblioteca | C82: Ver todos | D82: Ver todos los recursos | E82: Ver todos los recursos | F82: Pendiente | H82: https://www.ginergetica.com/dashboard
+A83: TXT-082 | B83: Biblioteca | C83: Pequeñas pausas, nuevas perspectivas | D83: Prácticas para sincronizarte  | E83: Prácticas para sincronizarte  | F83: Pendiente | H83: https://www.ginergetica.com/dashboard
+A84: TXT-083 | B84: Biblioteca | C84: 8 de 8 disponibles para ti | D84: {disponibles} de {total} recursos disponibles para ti | F84: Pendiente | H84: https://www.ginergetica.com/dashboard
+A85: TXT-084 | B85: Biblioteca | C85: Mis favoritos (0) | D85: Mis favoritos ({total}) | F85: Pendiente | H85: https://www.ginergetica.com/dashboard
+A86: TXT-085 | B86: Biblioteca | C86: Guardados en este navegador para tu cuenta. | D86: Tus favoritos se guardan en este navegador. (Actualizar si se sincronizan.) | F86: Pendiente | H86: https://www.ginergetica.com/dashboard
+A87: TXT-086 | B87: Biblioteca | C87: Buscar en la biblioteca | D87: Buscar en la biblioteca | F87: Pendiente | H87: https://www.ginergetica.com/dashboard
+A88: TXT-087 | B88: Biblioteca | C88: Filtrar por acceso | D88: Filtrar por acceso | F88: Pendiente | H88: https://www.ginergetica.com/dashboard
+A89: TXT-088 | B89: Biblioteca | C89: Todo el contenido | D89: Todos los recursos | F89: Pendiente | H89: https://www.ginergetica.com/dashboard
+A90: TXT-089 | B90: Biblioteca | C90: Disponible para mí | D90: Disponibles para mí | F90: Pendiente | H90: https://www.ginergetica.com/dashboard
+A91: TXT-090 | B91: Biblioteca | C91: Por desbloquear | D91: Recursos de otros planes | F91: Pendiente | H91: https://www.ginergetica.com/dashboard
+A92: TXT-091 | B92: Biblioteca | C92: Audios | D92: Audios | F92: Pendiente | H92: https://www.ginergetica.com/dashboard
+A93: TXT-092 | B93: Biblioteca | C93: Guías PDF | D93: Guías PDF | F93: Pendiente | H93: https://www.ginergetica.com/dashboard
+A94: TXT-093 | B94: Biblioteca | C94: Guardar | D94: Guardar en favoritos | F94: Pendiente | H94: https://www.ginergetica.com/dashboard
+A95: TXT-094 | B95: Biblioteca | C95: Explorar audio | D95: Escuchar audio | F95: Pendiente | H95: https://www.ginergetica.com/dashboard
+A96: TXT-095 | B96: Biblioteca | C96: Abrir guía | D96: Consultar guía | F96: Pendiente | H96: https://www.ginergetica.com/dashboard
+A97: TXT-096 | B97: Biblioteca | C97: Volver a mi umbral | D97: Volver a Hoy | F97: Pendiente | H97: https://www.ginergetica.com/dashboard
+A98: TXT-097 | B98: Fichas de recursos | C98: Ritual de Tierra | D98: Ritual de Tierra | F98: Pendiente | H98: https://www.ginergetica.com/dashboard
+A99: TXT-098 | B99: Fichas de recursos | C99: Entre los días 9 y 13 puedes hacer este Ritual para conectar con la tierra sagrada en tu ser y en toda la naturaleza. | D99: Conecta con la Tierra sagrada en tu ser y en la naturaleza. Puedes realizar este ritual durante el recorrido asociado al Reino de la Tierra o cuando lo desees. (Validar días 9–13.) | E99: Conecta con la Tierra sagrada en tu ser y en la naturaleza. Puedes realizar este ritual durante el recorrido asociado al Reino de la Tierra o cuando lo desees. (Validar días 9–13.) | F99: Pendiente | H99: https://www.ginergetica.com/dashboard
+A100: TXT-099 | B100: Fichas de recursos | C100: DIARIO LUNAR MENUSUAL | D100: Diario Lunar Menstrual | E100: Diario Lunar Menstrual | F100: Pendiente | H100: https://www.ginergetica.com/dashboard
+A101: TXT-100 | B101: Fichas de recursos | C101: Lleva tu propio registro 🌸 Imprime o dibuja en tu cuaderno | D101: Lleva tu propio registro: descarga e imprime el diario o dibújalo en tu cuaderno. | E101: Lleva tu propio registro: descarga e imprime el diario o dibújalo en tu cuaderno. | F101: Pendiente | H101: https://www.ginergetica.com/dashboard
+A102: TXT-101 | B102: Fichas de recursos | C102: Guía de Activación Rubí | D102: Guía de Activación Rubí | E102: Guía de Activación Rubí.  | F102: Pendiente | H102: https://www.ginergetica.com/dashboard
+A103: TXT-102 | B103: Fichas de recursos | C103: .Si deseas profundizar en la conexión energética entra aquí. | D103: Descubre una ceremonia voluntaria de conexión y hermanamiento con Red Rubí, accesible también desde Maikú. | E103: Descubre una ceremonia voluntaria de conexión y hermanamiento con Red Rubí, accesible también desde Maikú. | F103: Pendiente | H103: https://www.ginergetica.com/dashboard
+A104: TXT-103 | B104: Fichas de recursos | C104: Ritual de Fuego | D104: Ritual de Fuego | F104: Pendiente | H104: https://www.ginergetica.com/dashboard
+A105: TXT-104 | B105: Fichas de recursos | C105: Los días 13 al 18 son ideales para hacer este ritual con tu Fuego interior. | D105: Conecta con tu Fuego interior a través de esta práctica. (Validar la asociación original con los días 13–18.) | F105: Pendiente | H105: https://www.ginergetica.com/dashboard
+A106: TXT-105 | B106: Fichas de recursos | C106: Ritual de Agua Ancestral | D106: Ritual de Agua Ancestral | F106: Pendiente | H106: https://www.ginergetica.com/dashboard
+A107: TXT-106 | B107: Fichas de recursos | C107: Ritual de conexión emocional con el elemento Agua.
+💧💧 Ritual de Agua Ancestral | D107: Un ritual Maikú para conectar con el Reino del Agua y explorar tu mundo emocional. | F107: Pendiente | H107: https://www.ginergetica.com/dashboard
+A108: TXT-107 | B108: Fichas de recursos | C108: REINO AGUA | D108: Reino del Agua | F108: Pendiente | H108: https://www.ginergetica.com/dashboard
+A109: TXT-108 | B109: Fichas de recursos | C109: Semana 1 de tu ciclo mensual | D109: Enseñanzas del Reino del Agua · primera etapa del recorrido (validar correspondencia). | F109: Pendiente | H109: https://www.ginergetica.com/dashboard
+A110: TXT-109 | B110: Fichas de recursos | C110: REINO TIERRA | D110: Reino de la Tierra | F110: Pendiente | H110: https://www.ginergetica.com/dashboard
+A111: TXT-110 | B111: Fichas de recursos | C111: Semana 2 | D111: El Reino de la Tierra · segunda etapa del recorrido., es tu fase preovulatotia y es la luna creciente. | F111: Pendiente | H111: https://www.ginergetica.com/dashboard
+A112: TXT-111 | B112: Fichas de recursos | C112: Practica Maikú Diaria | D112: Práctica Maikú Diaria | F112: Pendiente | H112: https://www.ginergetica.com/dashboard
+A113: TXT-112 | B113: Fichas de recursos | C113: Ejercicio diario conociendo los 4 centros de la ginergía. | D113: Una práctica cotidiana de conexión Maikú para reconocer los cuatro centros ginergéticos. | F113: Pendiente | H113: https://www.ginergetica.com/dashboard
+A114: TXT-113 | B114: Asistente | C114: Samari | D114: Samari · asistente virtual | F114: Pendiente | H114: https://www.ginergetica.com/dashboard
+A115: TXT-114 | B115: Asistente | C115: Abrir chat de Samari | D115: Abrir asistente virtual Samari | F115: Pendiente | H115: https://www.ginergetica.com/dashboard
+A116: TXT-115 | B116: Atlas · cabecera | C116: Archivo vivo / 01—28 | D116: Las 28 Lunas · 01–28 | F116: Pendiente | H116: https://www.ginergetica.com/ciclo
+A117: TXT-116 | B117: Atlas · cabecera | C117: Atlas cíclico | D117: Las 28 Lunas de Mujer Chakana | F117: Pendiente | H117: https://www.ginergetica.com/ciclo
+A118: TXT-117 | B118: Atlas · cabecera | C118: Veintiocho voces.
+Una sola vuelta. | D118: 28 presencias. Un viaje por los Cuatro Reinos de Gaia. | F118: Pendiente | H118: https://www.ginergetica.com/ciclo
+A119: TXT-118 | B119: Atlas · cabecera | C119: No vienes a elegir un arquetipo. Vienes a reconocer cuál de ellos ya está hablando en ti. | D119: Reconoce la presencia arquetípica que te acompaña y explora las enseñanzas de cada Luna. | F119: Pendiente | G119: Permitir explorar el atlas sin confundir arquetipo con diagnóstico o fase biológica. | H119: https://www.ginergetica.com/ciclo
+A120: TXT-119 | B120: Atlas · cabecera | C120: Hoy · Día 03
+La Creativa | D120: Hoy · Día {día_recorrido}
+{presencia_arquetípica} | F120: Pendiente | G120: Día del recorrido, no día menstrual. | H120: https://www.ginergetica.com/ciclo
+A121: TXT-120 | B121: Atlas · cabecera | C121: 28
+
+días para volver a ti | D121: 28 días para recorrer los Cuatro Reinos | F121: Pendiente | H121: https://www.ginergetica.com/ciclo
+A122: TXT-121 | B122: Atlas · cabecera | C122: Comenzar el recorrido | D122: Comenzar mi recorrido | F122: Pendiente | G122: Si está activo, mostrar Continuar mi recorrido; comprobar comportamiento. | H122: https://www.ginergetica.com/ciclo
+A123: TXT-122 | B123: Atlas · umbrales | C123: Umbral 1 · Agua | D123: Reino del Agua · Conexión | F123: Pendiente | G123: Menstrual / luna nueva; asociación simbólica, no sincronía obligatoria. | H123: https://www.ginergetica.com/ciclo
+A124: TXT-123 | B124: Atlas · umbrales | C124: Descenso | D124: Conexión | F124: Pendiente | G124: Validar denominación con Dirección. | H124: https://www.ginergetica.com/ciclo
+A125: TXT-124 | B125: Atlas · umbrales | C125: Sentir | D125: Cómo nos sentimos | F125: Pendiente | H125: https://www.ginergetica.com/ciclo
+A126: TXT-125 | B126: Atlas · umbrales | C126: Escuchar el cuerpo antes de buscar respuestas. | D126: Reconoce tu mundo emocional desde la presencia. | F126: Pendiente | H126: https://www.ginergetica.com/ciclo
+A127: TXT-126 | B127: Atlas · umbrales | C127: Umbral 2 · Tierra | D127: Reino de la Tierra · Impulso | F127: Pendiente | G127: Folicular posmenstrual / creciente; asociación simbólica, no sincronía obligatoria. | H127: https://www.ginergetica.com/ciclo
+A128: TXT-127 | B128: Atlas · umbrales | C128: Impulso | D128: Impulso | F128: Pendiente | G128: Validar denominación con Dirección. | H128: https://www.ginergetica.com/ciclo
+A129: TXT-128 | B129: Atlas · umbrales | C129: Encender | D129: Cómo nos vemos | F129: Pendiente | H129: https://www.ginergetica.com/ciclo
+A130: TXT-129 | B130: Atlas · umbrales | C130: Reconocer la energía que pide movimiento y expresión. | D130: Nutre tu cuerpo y cultiva lo que deseas materializar. | F130: Pendiente | H130: https://www.ginergetica.com/ciclo
+A131: TXT-130 | B131: Atlas · umbrales | C131: Umbral 3 · Fuego / Aire | D131: Reino del Fuego · Expansión | F131: Pendiente | G131: Ovulatoria / llena; validar mezcla Fuego/Aire en fichas.; asociación simbólica, no sincronía obligatoria. | H131: https://www.ginergetica.com/ciclo
+A132: TXT-131 | B132: Atlas · umbrales | C132: Expansión | D132: Expansión | F132: Pendiente | G132: Validar denominación con Dirección. | H132: https://www.ginergetica.com/ciclo
+A133: TXT-132 | B133: Atlas · umbrales | C133: Crear | D133: Cómo pensamos | F133: Pendiente | H133: https://www.ginergetica.com/ciclo
+A134: TXT-133 | B134: Atlas · umbrales | C134: Dar forma, voz y dirección a lo que está naciendo. | D134: Reconoce tus pensamientos, tu visión y tu capacidad creadora. | F134: Pendiente | H134: https://www.ginergetica.com/ciclo
+A135: TXT-134 | B135: Atlas · umbrales | C135: Umbral 4 · Fuego / Aire | D135: Reino del Aire · Integración | F135: Pendiente | G135: Lútea / menguante; validar mezcla Fuego/Aire en fichas.; asociación simbólica, no sincronía obligatoria. | H135: https://www.ginergetica.com/ciclo
+A136: TXT-135 | B136: Atlas · umbrales | C136: Integración | D136: Integración | F136: Pendiente | G136: Validar denominación con Dirección. | H136: https://www.ginergetica.com/ciclo
+A137: TXT-136 | B137: Atlas · umbrales | C137: Enraizar | D137: Cómo nos expresamos | F137: Pendiente | H137: https://www.ginergetica.com/ciclo
+A138: TXT-137 | B138: Atlas · umbrales | C138: Cerrar la vuelta con presencia y memoria. | D138: Integra lo vivido y expresa lo que deseas compartir o liberar. | F138: Pendiente | H138: https://www.ginergetica.com/ciclo
+A139: TXT-138 | B139: Atlas · Luna 01 · La Visionaria | C139: Agua
+Día 1 · Semana 1
+La Visionaria | D139: Agua
+Día 1 · Semana 1
+La Visionaria | F139: Pendiente | G139: Día del recorrido; no día biológico. | H139: https://www.ginergetica.com/ciclo
+A140: TXT-139 | B140: Atlas · Luna 01 · La Visionaria · enseñanza | C140: En su cueva interior, La Visionaria recibe imágenes, símbolos y mensajes del alma.  | D140: En su cueva interior, La Visionaria recibe imágenes, símbolos y mensajes del alma.  | F140: Pendiente | G140: Conservar significado original; revisar con Dirección las alusiones al sangrado, dolor o efectos terapéuticos. | H140: https://www.ginergetica.com/ciclo
+A141: TXT-140 | B141: Atlas · Luna 01 · La Visionaria · contexto | C141: Intuye sin necesidad de lógica. Su mirada atraviesa los velos. Sabe lo que aún no se ha dicho. 
+Es guía silenciosa, conectada a sueños, señales y ancestras.
+
+Segundo día del ciclo, una pausa contigo para sentirte y recibir de adentro hacia afuera. | D141: Intuye sin necesidad de lógica. Su mirada atraviesa los velos. Sabe lo que aún no se ha dicho. 
+Es guía silenciosa, conectada a sueños, señales y ancestras.
+
+Segundo día del ciclo, una pausa contigo para sentirte y recibir de adentro hacia afuera. | F141: Pendiente | G141: Centralizar descripción elemental repetida; separar día del recorrido y día menstrual. | H141: https://www.ginergetica.com/ciclo
+A142: TXT-141 | B142: Atlas · Luna 02 · La Sanadora | C142: Agua
+Día 2 · Semana 1
+La Sanadora | D142: Agua
+Día 2 · Semana 1
+La Sanadora | F142: Pendiente | G142: Día del recorrido; no día biológico. | H142: https://www.ginergetica.com/ciclo
+A143: TXT-142 | B143: Atlas · Luna 02 · La Sanadora · enseñanza | C143: En el día del sangrado, la Sanadora sostiene el dolor y lo convierte en medicina. Su poder es la ternura. Escucha el cuerpo y lo respeta. Llora si lo necesita, duerme profundo, y con cada gota purifica memorias antiguas. Es la que se permite ser suave, para transformarse con amor. | D143: La Sanadora escucha y honra su cuerpo. Su poder es la ternura: se permite descansar, sentir y cuidarse, integrando sus memorias con amor. | F143: Pendiente | G143: Conservar significado original; revisar con Dirección las alusiones al sangrado, dolor o efectos terapéuticos. | H143: https://www.ginergetica.com/ciclo
+A144: TXT-143 | B144: Atlas · Luna 02 · La Sanadora · contexto | C144: Elemento Agua, dentro del sistema Mujer Chakana. Y en este primer ciclo de 7 días trabajamos profundamente con el Agua, símbolo de la emoción, la memoria, la sanación y la conexión con lo sensible. | D144: Elemento Agua, dentro del sistema Mujer Chakana. Y en esta semana 1 del recorrido trabajamos profundamente con el Agua, símbolo de la emoción, la memoria, la sanación y la conexión con lo sensible. | F144: Pendiente | G144: Centralizar descripción elemental repetida; separar día del recorrido y día menstrual. | H144: https://www.ginergetica.com/ciclo
+A145: TXT-144 | B145: Atlas · Luna 03 · La Creativa | C145: Agua
+Día 3 · Semana 1
+La Creativa | D145: Agua
+Día 3 · Semana 1
+La Creativa | F145: Pendiente | G145: Día del recorrido; no día biológico. | H145: https://www.ginergetica.com/ciclo
+A146: TXT-145 | B146: Atlas · Luna 03 · La Creativa · enseñanza | C146: Fluyendo entre emociones, La Creativa transforma todo en expresión. Canta lo que siente, pinta lo que sueña. Es niña mágica, libre y fértil en ideas. Juega con los hilos del misterio y los convierte en formas, colores, palabras, movimiento. | D146: Fluyendo entre emociones, La Creativa transforma todo en expresión. Canta lo que siente, pinta lo que sueña. Es niña mágica, libre y fértil en ideas. Juega con los hilos del misterio y los convierte en formas, colores, palabras, movimiento. | F146: Pendiente | G146: Conservar significado original; revisar con Dirección las alusiones al sangrado, dolor o efectos terapéuticos. | H146: https://www.ginergetica.com/ciclo
+A147: TXT-146 | B147: Atlas · Luna 03 · La Creativa · contexto | C147: Día 4 | D147: Día 3 del recorrido | F147: Pendiente | G147: Centralizar descripción elemental repetida; separar día del recorrido y día menstrual. | H147: https://www.ginergetica.com/ciclo
+A148: TXT-147 | B148: Atlas · Luna 04 · La Guerrera | C148: Agua
+Día 4 · Semana 1
+La Guerrera | D148: Agua
+Día 4 · Semana 1
+La Guerrera | F148: Pendiente | G148: Día del recorrido; no día biológico. | H148: https://www.ginergetica.com/ciclo
+A149: TXT-148 | B149: Atlas · Luna 04 · La Guerrera · enseñanza | C149: La que se defiende con amor.
+Empieza a emerger la claridad después del desborde. La Guerrera sabe poner límites dulces, protegerse sin cerrar el corazón. Enfrenta lo que duele con valentía, no para combatir, sino para cuidar su jardín interno. Su escudo es la conciencia emocional. | D149: La que se defiende con amor.
+Empieza a emerger la claridad después del desborde. La Guerrera sabe poner límites dulces, protegerse sin cerrar el corazón. Enfrenta lo que duele con valentía, no para combatir, sino para cuidar su jardín interno. Su escudo es la conciencia emocional. | F149: Pendiente | G149: Conservar significado original; revisar con Dirección las alusiones al sangrado, dolor o efectos terapéuticos. | H149: https://www.ginergetica.com/ciclo
+A150: TXT-149 | B150: Atlas · Luna 04 · La Guerrera · contexto | C150: Día 3 del ciclo | D150: Día 4 del recorrido | F150: Pendiente | G150: Centralizar descripción elemental repetida; separar día del recorrido y día menstrual. | H150: https://www.ginergetica.com/ciclo
+A151: TXT-150 | B151: Atlas · Luna 05 · La Sabia | C151: Agua
+Día 5 · Semana 1
+La Sabia | D151: Agua
+Día 5 · Semana 1
+La Sabia | F151: Pendiente | G151: Día del recorrido; no día biológico. | H151: https://www.ginergetica.com/ciclo
+A152: TXT-151 | B152: Atlas · Luna 05 · La Sabia · enseñanza | C152: La que recuerda.
+Ya no está tan adolorida. Está atenta. Observa lo que su cuerpo le cuenta. Sabe que todo tiene un sentido más profundo. No se apresura, pero va tomando nota. Es la aprendiz que empieza a ser guía, reconociendo su propia voz. | D152: La que recuerda. Observa lo que su cuerpo le cuenta, sin apresurarse. Reconoce su propia voz y acoge lo que siente con sabiduría. | F152: Pendiente | G152: Conservar significado original; revisar con Dirección las alusiones al sangrado, dolor o efectos terapéuticos. | H152: https://www.ginergetica.com/ciclo
+A153: TXT-152 | B153: Atlas · Luna 05 · La Sabia · contexto | C153: Elemento Agua, dentro del sistema Mujer Chakana. Y en este primer ciclo de 7 días trabajamos profundamente con el Agua, símbolo de la emoción, la memoria, la sanación y la conexión con lo sensible. | D153: Elemento Agua, dentro del sistema Mujer Chakana. Y en esta semana 1 del recorrido trabajamos profundamente con el Agua, símbolo de la emoción, la memoria, la sanación y la conexión con lo sensible. | F153: Pendiente | G153: Centralizar descripción elemental repetida; separar día del recorrido y día menstrual. | H153: https://www.ginergetica.com/ciclo
+A154: TXT-153 | B154: Atlas · Luna 06 · La Líder | C154: Agua
+Día 6 · Semana 1
+La Líder | D154: Agua
+Día 6 · Semana 1
+La Líder | F154: Pendiente | G154: Día del recorrido; no día biológico. | H154: https://www.ginergetica.com/ciclo
+A155: TXT-154 | B155: Atlas · Luna 06 · La Líder · enseñanza | C155: La que organiza desde la sensibilidad.
+No impone, pero propone. Escucha el ritmo del grupo, de su tribu interior, y guía desde el ejemplo. Reconoce su ciclo y lo honra. Está lista para sembrar una nueva intención, liderar un nuevo ciclo con amor, sin prisa, con sabiduría. | D155: La que organiza desde la sensibilidad.
+No impone, pero propone. Escucha el ritmo del grupo, de su tribu interior, y guía desde el ejemplo. Reconoce su ciclo y lo honra. Está lista para sembrar una nueva intención, liderar un nuevo ciclo con amor, sin prisa, con sabiduría. | F155: Pendiente | G155: Conservar significado original; revisar con Dirección las alusiones al sangrado, dolor o efectos terapéuticos. | H155: https://www.ginergetica.com/ciclo
+A156: TXT-155 | B156: Atlas · Luna 06 · La Líder · contexto | C156: Elemento Agua, dentro del sistema Mujer Chakana. Y en este primer ciclo de 7 días trabajamos profundamente con el Agua, símbolo de la emoción, la memoria, la sanación y la conexión con lo sensible. | D156: Elemento Agua, dentro del sistema Mujer Chakana. Y en esta semana 1 del recorrido trabajamos profundamente con el Agua, símbolo de la emoción, la memoria, la sanación y la conexión con lo sensible. | F156: Pendiente | G156: Centralizar descripción elemental repetida; separar día del recorrido y día menstrual. | H156: https://www.ginergetica.com/ciclo
+A157: TXT-156 | B157: Atlas · Luna 07 · La Chamana | C157: Agua
+Día 7 · Semana 1
+La Chamana | D157: Agua
+Día 7 · Semana 1
+La Chamana | F157: Pendiente | G157: Día del recorrido; no día biológico. | H157: https://www.ginergetica.com/ciclo
+A158: TXT-157 | B158: Atlas · Luna 07 · La Chamana · enseñanza | C158: La que viaja entre mundos.
+Con este Ritual, cierra la semana de Agua en conexión con su alma, su linaje y sus visiones. Es puente entre lo visible y lo invisible. Integra todo lo sentido en estos días y lo convierte en ofrenda. Sabe que el sangrado es portal, y que su cuerpo es templo. | D158: La que viaja entre mundos.
+Con este Ritual, cierra la semana de Agua en conexión con su alma, su linaje y sus visiones. Es puente entre lo visible y lo invisible. Integra todo lo sentido en estos días y lo convierte en ofrenda. Reconoce su cuerpo como templo y honra su ciclicidad. | F158: Pendiente | G158: Conservar significado original; revisar con Dirección las alusiones al sangrado, dolor o efectos terapéuticos. | H158: https://www.ginergetica.com/ciclo
+A159: TXT-158 | B159: Atlas · Luna 07 · La Chamana · contexto | C159: Elemento Agua, dentro del sistema Mujer Chakana. Y en este primer ciclo de 7 días trabajamos profundamente con el Agua, símbolo de la emoción, la memoria, la sanación y la conexión con lo sensible. | D159: Elemento Agua, dentro del sistema Mujer Chakana. Y en esta semana 1 del recorrido trabajamos profundamente con el Agua, símbolo de la emoción, la memoria, la sanación y la conexión con lo sensible. | F159: Pendiente | G159: Centralizar descripción elemental repetida; separar día del recorrido y día menstrual. | H159: https://www.ginergetica.com/ciclo
+A160: TXT-159 | B160: Atlas · Luna 08 · La que Ordena | C160: Tierra
+Día 8 · Semana 2
+La que Ordena | D160: Tierra
+Día 8 · Semana 2
+La que Ordena | F160: Pendiente | G160: Día del recorrido; no día biológico. | H160: https://www.ginergetica.com/ciclo
+A161: TXT-160 | B161: Atlas · Luna 08 · La que Ordena · enseñanza | C161: Tiene la perspectiva y ordena todo desde su centro, | D161: Tiene la perspectiva y ordena todo desde su centro, | F161: Pendiente | G161: Conservar significado original; revisar con Dirección las alusiones al sangrado, dolor o efectos terapéuticos. | H161: https://www.ginergetica.com/ciclo
+A162: TXT-161 | B162: Atlas · Luna 08 · La que Ordena · contexto | C162: Elemento Tierra, dentro del sistema Mujer Chakana. Y en este primer ciclo de 7 días trabajamos profundamente con la Tierra, símbolo de la estabilidad, la presencia, la nutrición y el enraizamiento. Es un tiempo para conectar con lo concreto, cultivar seguridad interior y honrar el cuerpo como templo sagrado. | D162: Elemento Tierra, dentro del sistema Mujer Chakana. Y en esta semana 2 del recorrido trabajamos profundamente con la Tierra, símbolo de la estabilidad, la presencia, la nutrición y el enraizamiento. Es un tiempo para conectar con lo concreto, cultivar seguridad interior y honrar el cuerpo como templo sagrado. | F162: Pendiente | G162: Centralizar descripción elemental repetida; separar día del recorrido y día menstrual. | H162: https://www.ginergetica.com/ciclo
+A163: TXT-162 | B163: Atlas · Luna 09 · La que espera | C163: Tierra
+Día 9 · Semana 2
+La que espera | D163: Tierra
+Día 9 · Semana 2
+La que espera | F163: Pendiente | G163: Día del recorrido; no día biológico. | H163: https://www.ginergetica.com/ciclo
+A164: TXT-163 | B164: Atlas · Luna 09 · La que espera · enseñanza | C164: La energía de soltar después de plantar. Ella ha plantado, ha cultivado, ha actuado y definido el futuro, ahora espera paciente y descubre su forma de regularse en esta transición. | D164: La energía de soltar después de plantar. Ella ha plantado, ha cultivado, ha actuado y definido el futuro, ahora espera paciente y descubre su forma de regularse en esta transición. | F164: Pendiente | G164: Conservar significado original; revisar con Dirección las alusiones al sangrado, dolor o efectos terapéuticos. | H164: https://www.ginergetica.com/ciclo
+A165: TXT-164 | B165: Atlas · Luna 09 · La que espera · contexto | C165: Elemento Tierra, dentro del sistema Mujer Chakana. Y en este primer ciclo de 7 días trabajamos profundamente con la Tierra, símbolo de la estabilidad, la presencia, la nutrición y el enraizamiento. Es un tiempo para conectar con lo concreto, cultivar seguridad interior y honrar el cuerpo como templo sagrado. | D165: Elemento Tierra, dentro del sistema Mujer Chakana. Y en esta semana 2 del recorrido trabajamos profundamente con la Tierra, símbolo de la estabilidad, la presencia, la nutrición y el enraizamiento. Es un tiempo para conectar con lo concreto, cultivar seguridad interior y honrar el cuerpo como templo sagrado. | F165: Pendiente | G165: Centralizar descripción elemental repetida; separar día del recorrido y día menstrual. | H165: https://www.ginergetica.com/ciclo
+A166: TXT-165 | B166: Atlas · Luna 10 · La Emprendedora | C166: Tierra
+Día 10 · Semana 2
+La Emprendedora | D166: Tierra
+Día 10 · Semana 2
+La Emprendedora | F166: Pendiente | G166: Día del recorrido; no día biológico. | H166: https://www.ginergetica.com/ciclo
+A167: TXT-166 | B167: Atlas · Luna 10 · La Emprendedora · enseñanza | C167: Toma acción hacia tus metas, cuida el jardín y espera el cultivo, con paciencia organiza el futuro de los recursos que aun no han llegado pero van a florecer. | D167: Toma acción hacia tus metas, cuida el jardín y espera el cultivo, con paciencia organiza el futuro de los recursos que aún no han llegado pero van a florecer. | F167: Pendiente | G167: Conservar significado original; revisar con Dirección las alusiones al sangrado, dolor o efectos terapéuticos. | H167: https://www.ginergetica.com/ciclo
+A168: TXT-167 | B168: Atlas · Luna 10 · La Emprendedora · contexto | C168: Elemento Tierra, dentro del sistema Mujer Chakana. Y en este primer ciclo de 7 días trabajamos profundamente con la Tierra, símbolo de la estabilidad, la presencia, la nutrición y el enraizamiento. Es un tiempo para conectar con lo concreto, cultivar seguridad interior y honrar el cuerpo como templo sagrado. | D168: Elemento Tierra, dentro del sistema Mujer Chakana. Y en esta semana 2 del recorrido trabajamos profundamente con la Tierra, símbolo de la estabilidad, la presencia, la nutrición y el enraizamiento. Es un tiempo para conectar con lo concreto, cultivar seguridad interior y honrar el cuerpo como templo sagrado. | F168: Pendiente | G168: Centralizar descripción elemental repetida; separar día del recorrido y día menstrual. | H168: https://www.ginergetica.com/ciclo
+A169: TXT-168 | B169: Atlas · Luna 11 · La Artista | C169: Tierra
+Día 11 · Semana 2
+La Artista | D169: Tierra
+Día 11 · Semana 2
+La Artista | F169: Pendiente | G169: Día del recorrido; no día biológico. | H169: https://www.ginergetica.com/ciclo
+A170: TXT-169 | B170: Atlas · Luna 11 · La Artista · enseñanza | C170: Da forma a tus visiones con belleza, su estética, apariencia y gustos se definen y se presentan con intensidad y claridad. | D170: Da forma a tus visiones con belleza, su estética, apariencia y gustos se definen y se presentan con intensidad y claridad. | F170: Pendiente | G170: Conservar significado original; revisar con Dirección las alusiones al sangrado, dolor o efectos terapéuticos. | H170: https://www.ginergetica.com/ciclo
+A171: TXT-170 | B171: Atlas · Luna 11 · La Artista · contexto | C171: Elemento Tierra, dentro del sistema Mujer Chakana. Y en este primer ciclo de 7 días trabajamos profundamente con la Tierra, símbolo de la estabilidad, la presencia, la nutrición y el enraizamiento. Es un tiempo para conectar con lo concreto, cultivar seguridad interior y honrar el cuerpo como templo sagrado. | D171: Elemento Tierra, dentro del sistema Mujer Chakana. Y en esta semana 2 del recorrido trabajamos profundamente con la Tierra, símbolo de la estabilidad, la presencia, la nutrición y el enraizamiento. Es un tiempo para conectar con lo concreto, cultivar seguridad interior y honrar el cuerpo como templo sagrado. | F171: Pendiente | G171: Centralizar descripción elemental repetida; separar día del recorrido y día menstrual. | H171: https://www.ginergetica.com/ciclo
+A172: TXT-171 | B172: Atlas · Luna 12 · La Seleccionadora | C172: Tierra
+Día 12 · Semana 2
+La Seleccionadora | D172: Tierra
+Día 12 · Semana 2
+La Seleccionadora | F172: Pendiente | G172: Día del recorrido; no día biológico. | H172: https://www.ginergetica.com/ciclo
+A173: TXT-172 | B173: Atlas · Luna 12 · La Seleccionadora · enseñanza | C173: Mira desde adentro hacia afuera, selecciona semillas buenas, decide y adminitra cuando y como sembrar. | D173: Mira desde adentro hacia afuera, selecciona semillas buenas, decide y administra cuando y como sembrar. | F173: Pendiente | G173: Conservar significado original; revisar con Dirección las alusiones al sangrado, dolor o efectos terapéuticos. | H173: https://www.ginergetica.com/ciclo
+A174: TXT-173 | B174: Atlas · Luna 12 · La Seleccionadora · contexto | C174: Elemento Tierra, dentro del sistema Mujer Chakana. Y en este primer ciclo de 7 días trabajamos profundamente con la Tierra, símbolo de la estabilidad, la presencia, la nutrición y el enraizamiento. Es un tiempo para conectar con lo concreto, cultivar seguridad interior y honrar el cuerpo como templo sagrado. | D174: Elemento Tierra, dentro del sistema Mujer Chakana. Y en esta semana 2 del recorrido trabajamos profundamente con la Tierra, símbolo de la estabilidad, la presencia, la nutrición y el enraizamiento. Es un tiempo para conectar con lo concreto, cultivar seguridad interior y honrar el cuerpo como templo sagrado. | F174: Pendiente | G174: Centralizar descripción elemental repetida; separar día del recorrido y día menstrual. | H174: https://www.ginergetica.com/ciclo
+A175: TXT-174 | B175: Atlas · Luna 13 · La Vital | C175: Tierra
+Día 13 · Semana 2
+La Vital | D175: Tierra
+Día 13 · Semana 2
+La Vital | F175: Pendiente | G175: Día del recorrido; no día biológico. | H175: https://www.ginergetica.com/ciclo
+A176: TXT-175 | B176: Atlas · Luna 13 · La Vital · enseñanza | C176: La vitalidad resurge, llena de vida y energía para emprender el camino pautado desde la visión interior, hacia materializar y dar forma a los sueños. Usa tu fuerza vital con inteligencia. | D176: La vitalidad resurge, llena de vida y energía para emprender el camino pautado desde la visión interior, hacia materializar y dar forma a los sueños. Usa tu fuerza vital con inteligencia. | F176: Pendiente | G176: Conservar significado original; revisar con Dirección las alusiones al sangrado, dolor o efectos terapéuticos. | H176: https://www.ginergetica.com/ciclo
+A177: TXT-176 | B177: Atlas · Luna 13 · La Vital · contexto | C177: Elemento Tierra, dentro del sistema Mujer Chakana. Y en este primer ciclo de 7 días trabajamos profundamente con la Tierra, símbolo de la estabilidad, la presencia, la nutrición y el enraizamiento. Es un tiempo para conectar con lo concreto, cultivar seguridad interior y honrar el cuerpo como templo sagrado. | D177: Elemento Tierra, dentro del sistema Mujer Chakana. Y en esta semana 2 del recorrido trabajamos profundamente con la Tierra, símbolo de la estabilidad, la presencia, la nutrición y el enraizamiento. Es un tiempo para conectar con lo concreto, cultivar seguridad interior y honrar el cuerpo como templo sagrado. | F177: Pendiente | G177: Centralizar descripción elemental repetida; separar día del recorrido y día menstrual. | H177: https://www.ginergetica.com/ciclo
+A178: TXT-177 | B178: Atlas · Luna 14 · La Jardinera | C178: Tierra
+Día 14 · Semana 2
+La Jardinera | D178: Tierra
+Día 14 · Semana 2
+La Jardinera | F178: Pendiente | G178: Día del recorrido; no día biológico. | H178: https://www.ginergetica.com/ciclo
+A179: TXT-178 | B179: Atlas · Luna 14 · La Jardinera · enseñanza | C179: Cuida de su creación, cultiva con detalles, hábitos y gestos,
+Crea un espacio seguro para ti y otros. | D179: Cuida de su creación, cultiva con detalles, hábitos y gestos,
+Crea un espacio seguro para ti y otros. | F179: Pendiente | G179: Conservar significado original; revisar con Dirección las alusiones al sangrado, dolor o efectos terapéuticos. | H179: https://www.ginergetica.com/ciclo
+A180: TXT-179 | B180: Atlas · Luna 14 · La Jardinera · contexto | C180: Elemento Tierra, dentro del sistema Mujer Chakana. Y en este primer ciclo de 7 días trabajamos profundamente con la Tierra, símbolo de la estabilidad, la presencia, la nutrición y el enraizamiento. Es un tiempo para conectar con lo concreto, cultivar seguridad interior y honrar el cuerpo como templo sagrado. | D180: Elemento Tierra, dentro del sistema Mujer Chakana. Y en esta semana 2 del recorrido trabajamos profundamente con la Tierra, símbolo de la estabilidad, la presencia, la nutrición y el enraizamiento. Es un tiempo para conectar con lo concreto, cultivar seguridad interior y honrar el cuerpo como templo sagrado. | F180: Pendiente | G180: Centralizar descripción elemental repetida; separar día del recorrido y día menstrual. | H180: https://www.ginergetica.com/ciclo
+A181: TXT-180 | B181: Atlas · Luna 15 · La Libertadora | C181: Fuego
+Día 15 · Semana 3
+La Libertadora | D181: Fuego
+Día 15 · Semana 3
+La Libertadora | F181: Pendiente | G181: Día del recorrido; no día biológico. | H181: https://www.ginergetica.com/ciclo
+A182: TXT-181 | B182: Atlas · Luna 15 · La Libertadora · enseñanza | C182: Actúa con valentía y protege lo sagrado, hace cambios, sana, actúa y mientras se libera, extiende liberación a todos a su alrededor y al campo colectivo femenino. | D182: Actúa con valentía y protege lo sagrado, hace cambios, sana, actúa y mientras se libera, extiende liberación a todos a su alrededor y al campo colectivo femenino. | F182: Pendiente | G182: Conservar significado original; revisar con Dirección las alusiones al sangrado, dolor o efectos terapéuticos. | H182: https://www.ginergetica.com/ciclo
+A183: TXT-182 | B183: Atlas · Luna 15 · La Libertadora · contexto | C183: Elemento Aire, dentro del sistema Mujer Chakana. Y en este primer ciclo de 7 días trabajamos profundamente con el Aire, símbolo del pensamiento, la claridad mental, la comunicación y la inspiración. Es un tiempo para observar tus ideas, abrir espacios de reflexión y permitir que nuevos vientos traigan sabiduría y visión renovada. | D183: Elemento Aire, dentro del sistema Mujer Chakana. Y en esta semana 3 del recorrido trabajamos profundamente con el Aire, símbolo del pensamiento, la claridad mental, la comunicación y la inspiración. Es un tiempo para observar tus ideas, abrir espacios de reflexión y permitir que nuevos vientos traigan sabiduría y visión renovada. | F183: Pendiente | G183: Incoherencia: texto menciona Aire, ficha Fuego. Validar elemento y texto antes de publicar. Centralizar descripción elemental repetida; separar día del recorrido y día menstrual. | H183: https://www.ginergetica.com/ciclo
+A184: TXT-183 | B184: Atlas · Luna 16 · La Neutral | C184: Aire
+Día 16 · Semana 3
+La Neutral | D184: Aire
+Día 16 · Semana 3
+La Neutral | F184: Pendiente | G184: Revisar: etiqueta Aire, reino de etapa propuesto Fuego. No cambiar arquetipo sin aprobación. Día del recorrido; no día biológico. | H184: https://www.ginergetica.com/ciclo
+A185: TXT-184 | B185: Atlas · Luna 16 · La Neutral · enseñanza | C185: Acepta los tiempos del proceso. | D185: Acepta los tiempos del proceso. | F185: Pendiente | G185: Conservar significado original; revisar con Dirección las alusiones al sangrado, dolor o efectos terapéuticos. | H185: https://www.ginergetica.com/ciclo
+A186: TXT-185 | B186: Atlas · Luna 16 · La Neutral · contexto | C186: Elemento Aire, dentro del sistema Mujer Chakana. Y en este primer ciclo de 7 días trabajamos profundamente con el Aire, símbolo del pensamiento, la claridad mental, la comunicación y la inspiración. Es un tiempo para observar tus ideas, abrir espacios de reflexión y permitir que nuevos vientos traigan sabiduría y visión renovada. | D186: Elemento Aire, dentro del sistema Mujer Chakana. Y en esta semana 3 del recorrido trabajamos profundamente con el Aire, símbolo del pensamiento, la claridad mental, la comunicación y la inspiración. Es un tiempo para observar tus ideas, abrir espacios de reflexión y permitir que nuevos vientos traigan sabiduría y visión renovada. | F186: Pendiente | G186: Centralizar descripción elemental repetida; separar día del recorrido y día menstrual. | H186: https://www.ginergetica.com/ciclo
+A187: TXT-186 | B187: Atlas · Luna 17 · La Mística | C187: Aire
+Día 17 · Semana 3
+La Mística | D187: Aire
+Día 17 · Semana 3
+La Mística | F187: Pendiente | G187: Revisar: etiqueta Aire, reino de etapa propuesto Fuego. No cambiar arquetipo sin aprobación. Día del recorrido; no día biológico. | H187: https://www.ginergetica.com/ciclo
+A188: TXT-187 | B188: Atlas · Luna 17 · La Mística · enseñanza | C188: Escucha los mensajes del alma.
+La mística, te ayuda con esta meditación para sanar la comunicación con relaciones difíciles. | D188: Escucha los mensajes del alma.
+La mística, te ayuda con esta meditación para sanar la comunicación con relaciones difíciles. | F188: Pendiente | G188: Conservar significado original; revisar con Dirección las alusiones al sangrado, dolor o efectos terapéuticos. | H188: https://www.ginergetica.com/ciclo
+A189: TXT-188 | B189: Atlas · Luna 17 · La Mística · contexto | C189: Elemento Aire, dentro del sistema Mujer Chakana. Y en este primer ciclo de 7 días trabajamos profundamente con el Aire, símbolo del pensamiento, la claridad mental, la comunicación y la inspiración. Es un tiempo para observar tus ideas, abrir espacios de reflexión y permitir que nuevos vientos traigan sabiduría y visión renovada. | D189: Elemento Aire, dentro del sistema Mujer Chakana. Y en esta semana 3 del recorrido trabajamos profundamente con el Aire, símbolo del pensamiento, la claridad mental, la comunicación y la inspiración. Es un tiempo para observar tus ideas, abrir espacios de reflexión y permitir que nuevos vientos traigan sabiduría y visión renovada. | F189: Pendiente | G189: Centralizar descripción elemental repetida; separar día del recorrido y día menstrual. | H189: https://www.ginergetica.com/ciclo
+A190: TXT-189 | B190: Atlas · Luna 18 · La Fidelidad | C190: Aire
+Día 18 · Semana 3
+La Fidelidad | D190: Aire
+Día 18 · Semana 3
+La Fidelidad | F190: Pendiente | G190: Revisar: etiqueta Aire, reino de etapa propuesto Fuego. No cambiar arquetipo sin aprobación. Día del recorrido; no día biológico. | H190: https://www.ginergetica.com/ciclo
+A191: TXT-190 | B191: Atlas · Luna 18 · La Fidelidad · enseñanza | C191: Lealtad a sus valores y corazón. Defiende lo que es correcto. | D191: Lealtad a sus valores y corazón. Defiende lo que es correcto. | F191: Pendiente | G191: Conservar significado original; revisar con Dirección las alusiones al sangrado, dolor o efectos terapéuticos. | H191: https://www.ginergetica.com/ciclo
+A192: TXT-191 | B192: Atlas · Luna 18 · La Fidelidad · contexto | C192: Elemento Aire, dentro del sistema Mujer Chakana. Y en este primer ciclo de 7 días trabajamos profundamente con el Aire, símbolo del pensamiento, la claridad mental, la comunicación y la inspiración. Es un tiempo para observar tus ideas, abrir espacios de reflexión y permitir que nuevos vientos traigan sabiduría y visión renovada. | D192: Elemento Aire, dentro del sistema Mujer Chakana. Y en esta semana 3 del recorrido trabajamos profundamente con el Aire, símbolo del pensamiento, la claridad mental, la comunicación y la inspiración. Es un tiempo para observar tus ideas, abrir espacios de reflexión y permitir que nuevos vientos traigan sabiduría y visión renovada. | F192: Pendiente | G192: Centralizar descripción elemental repetida; separar día del recorrido y día menstrual. | H192: https://www.ginergetica.com/ciclo
+A193: TXT-192 | B193: Atlas · Luna 19 · La Exploradora | C193: Fuego
+Día 19 · Semana 3
+La Exploradora | D193: Fuego
+Día 19 · Semana 3
+La Exploradora | F193: Pendiente | G193: Día del recorrido; no día biológico. | H193: https://www.ginergetica.com/ciclo
+A194: TXT-193 | B194: Atlas · Luna 19 · La Exploradora · enseñanza | C194: Aventúrate más allá de lo conocido. | D194: Aventúrate más allá de lo conocido. | F194: Pendiente | G194: Conservar significado original; revisar con Dirección las alusiones al sangrado, dolor o efectos terapéuticos. | H194: https://www.ginergetica.com/ciclo
+A195: TXT-194 | B195: Atlas · Luna 19 · La Exploradora · contexto | C195: Elemento Aire, dentro del sistema Mujer Chakana. Y en este primer ciclo de 7 días trabajamos profundamente con el Aire, símbolo del pensamiento, la claridad mental, la comunicación y la inspiración. Es un tiempo para observar tus ideas, abrir espacios de reflexión y permitir que nuevos vientos traigan sabiduría y visión renovada. | D195: Elemento Aire, dentro del sistema Mujer Chakana. Y en esta semana 3 del recorrido trabajamos profundamente con el Aire, símbolo del pensamiento, la claridad mental, la comunicación y la inspiración. Es un tiempo para observar tus ideas, abrir espacios de reflexión y permitir que nuevos vientos traigan sabiduría y visión renovada. | F195: Pendiente | G195: Incoherencia: texto menciona Aire, ficha Fuego. Validar elemento y texto antes de publicar. Centralizar descripción elemental repetida; separar día del recorrido y día menstrual. | H195: https://www.ginergetica.com/ciclo
+A196: TXT-195 | B196: Atlas · Luna 20 · La Reflexiva | C196: Fuego
+Día 20 · Semana 3
+La Reflexiva | D196: Fuego
+Día 20 · Semana 3
+La Reflexiva | F196: Pendiente | G196: Día del recorrido; no día biológico. | H196: https://www.ginergetica.com/ciclo
+A197: TXT-196 | B197: Atlas · Luna 20 · La Reflexiva · enseñanza | C197: Integra lo aprendido en el silencio. | D197: Integra lo aprendido en el silencio. | F197: Pendiente | G197: Conservar significado original; revisar con Dirección las alusiones al sangrado, dolor o efectos terapéuticos. | H197: https://www.ginergetica.com/ciclo
+A198: TXT-197 | B198: Atlas · Luna 20 · La Reflexiva · contexto | C198: Elemento Aire, dentro del sistema Mujer Chakana. Y en este primer ciclo de 7 días trabajamos profundamente con el Aire, símbolo del pensamiento, la claridad mental, la comunicación y la inspiración. Es un tiempo para observar tus ideas, abrir espacios de reflexión y permitir que nuevos vientos traigan sabiduría y visión renovada. | D198: Elemento Aire, dentro del sistema Mujer Chakana. Y en esta semana 3 del recorrido trabajamos profundamente con el Aire, símbolo del pensamiento, la claridad mental, la comunicación y la inspiración. Es un tiempo para observar tus ideas, abrir espacios de reflexión y permitir que nuevos vientos traigan sabiduría y visión renovada. | F198: Pendiente | G198: Incoherencia: texto menciona Aire, ficha Fuego. Validar elemento y texto antes de publicar. Centralizar descripción elemental repetida; separar día del recorrido y día menstrual. | H198: https://www.ginergetica.com/ciclo
+A199: TXT-198 | B199: Atlas · Luna 21 · La Empática | C199: Aire
+Día 21 · Semana 3
+La Empática | D199: Aire
+Día 21 · Semana 3
+La Empática | F199: Pendiente | G199: Revisar: etiqueta Aire, reino de etapa propuesto Fuego. No cambiar arquetipo sin aprobación. Día del recorrido; no día biológico. | H199: https://www.ginergetica.com/ciclo
+A200: TXT-199 | B200: Atlas · Luna 21 · La Empática · enseñanza | C200: La sensación de unidad con el conjunto. Conecto con la información colectiva. Siente con profundidad lo ajeno. | D200: La sensación de unidad con el conjunto. Conecto con la información colectiva. Siente con profundidad lo ajeno. | F200: Pendiente | G200: Conservar significado original; revisar con Dirección las alusiones al sangrado, dolor o efectos terapéuticos. | H200: https://www.ginergetica.com/ciclo
+A201: TXT-200 | B201: Atlas · Luna 21 · La Empática · contexto | C201: Elemento Aire, dentro del sistema Mujer Chakana. Y en este primer ciclo de 7 días trabajamos profundamente con el Aire, símbolo del pensamiento, la claridad mental, la comunicación y la inspiración. Es un tiempo para observar tus ideas, abrir espacios de reflexión y permitir que nuevos vientos traigan sabiduría y visión renovada. | D201: Elemento Aire, dentro del sistema Mujer Chakana. Y en esta semana 3 del recorrido trabajamos profundamente con el Aire, símbolo del pensamiento, la claridad mental, la comunicación y la inspiración. Es un tiempo para observar tus ideas, abrir espacios de reflexión y permitir que nuevos vientos traigan sabiduría y visión renovada. | F201: Pendiente | G201: Centralizar descripción elemental repetida; separar día del recorrido y día menstrual. | H201: https://www.ginergetica.com/ciclo
+A202: TXT-201 | B202: Atlas · Luna 22 · La Madre | C202: Fuego
+Día 22 · Semana 4
+La Madre | D202: Fuego
+Día 22 · Semana 4
+La Madre | F202: Pendiente | G202: Revisar: etiqueta Fuego, reino de etapa propuesto Aire. No cambiar arquetipo sin aprobación. Día del recorrido; no día biológico. | H202: https://www.ginergetica.com/ciclo
+A203: TXT-202 | B203: Atlas · Luna 22 · La Madre · enseñanza | C203: Nutre con amor, cuida y da vida a tu visión. | D203: Nutre con amor, cuida y da vida a tu visión. | F203: Pendiente | G203: Conservar significado original; revisar con Dirección las alusiones al sangrado, dolor o efectos terapéuticos. | H203: https://www.ginergetica.com/ciclo
+A204: TXT-203 | B204: Atlas · Luna 22 · La Madre · contexto | C204: Elemento Fuego, dentro del sistema Mujer Chakana. Y en este primer ciclo de 7 días trabajamos profundamente con el Fuego, símbolo de la transformación, la acción, la pasión y la voluntad. Es un tiempo para encender tu energía vital, tomar decisiones con valentía y dejar que tu poder interior ilumine el camino. | D204: Elemento Fuego, dentro del sistema Mujer Chakana. Y en esta semana 4 del recorrido trabajamos profundamente con el Fuego, símbolo de la transformación, la acción, la pasión y la voluntad. Es un tiempo para encender tu energía vital, tomar decisiones con valentía y dejar que tu poder interior ilumine el camino. | F204: Pendiente | G204: Centralizar descripción elemental repetida; separar día del recorrido y día menstrual. | H204: https://www.ginergetica.com/ciclo
+A205: TXT-204 | B205: Atlas · Luna 23 · La Creadora | C205: Fuego
+Día 23 · Semana 4
+La Creadora | D205: Fuego
+Día 23 · Semana 4
+La Creadora | F205: Pendiente | G205: Revisar: etiqueta Fuego, reino de etapa propuesto Aire. No cambiar arquetipo sin aprobación. Día del recorrido; no día biológico. | H205: https://www.ginergetica.com/ciclo
+A206: TXT-205 | B206: Atlas · Luna 23 · La Creadora · enseñanza | C206: Diseña con claridad el próximo paso. | D206: Diseña con claridad el próximo paso. | F206: Pendiente | G206: Conservar significado original; revisar con Dirección las alusiones al sangrado, dolor o efectos terapéuticos. | H206: https://www.ginergetica.com/ciclo
+A207: TXT-206 | B207: Atlas · Luna 23 · La Creadora · contexto | C207: Elemento Fuego, dentro del sistema Mujer Chakana. Y en este primer ciclo de 7 días trabajamos profundamente con el Fuego, símbolo de la transformación, la acción, la pasión y la voluntad. Es un tiempo para encender tu energía vital, tomar decisiones con valentía y dejar que tu poder interior ilumine el camino. | D207: Elemento Fuego, dentro del sistema Mujer Chakana. Y en esta semana 4 del recorrido trabajamos profundamente con el Fuego, símbolo de la transformación, la acción, la pasión y la voluntad. Es un tiempo para encender tu energía vital, tomar decisiones con valentía y dejar que tu poder interior ilumine el camino. | F207: Pendiente | G207: Centralizar descripción elemental repetida; separar día del recorrido y día menstrual. | H207: https://www.ginergetica.com/ciclo
+A208: TXT-207 | B208: Atlas · Luna 24 · La comunicadora | C208: Aire
+Día 24 · Semana 4
+La comunicadora | D208: Aire
+Día 24 · Semana 4
+La comunicadora | F208: Pendiente | G208: Día del recorrido; no día biológico. | H208: https://www.ginergetica.com/ciclo
+A209: TXT-208 | B209: Atlas · Luna 24 · La comunicadora · enseñanza | C209: Expresa desde su espíritu y llega a todos los corazones y mentes. | D209: Expresa desde su espíritu y llega a todos los corazones y mentes. | F209: Pendiente | G209: Conservar significado original; revisar con Dirección las alusiones al sangrado, dolor o efectos terapéuticos. | H209: https://www.ginergetica.com/ciclo
+A210: TXT-209 | B210: Atlas · Luna 24 · La comunicadora · contexto | C210: Elemento Fuego, dentro del sistema Mujer Chakana. Y en este primer ciclo de 7 días trabajamos profundamente con el Fuego, símbolo de la transformación, la acción, la pasión y la voluntad. Es un tiempo para encender tu energía vital, tomar decisiones con valentía y dejar que tu poder interior ilumine el camino. | D210: Elemento Fuego, dentro del sistema Mujer Chakana. Y en esta semana 4 del recorrido trabajamos profundamente con el Fuego, símbolo de la transformación, la acción, la pasión y la voluntad. Es un tiempo para encender tu energía vital, tomar decisiones con valentía y dejar que tu poder interior ilumine el camino. | F210: Pendiente | G210: Incoherencia: texto menciona Fuego, ficha Aire. Validar elemento y texto antes de publicar. Centralizar descripción elemental repetida; separar día del recorrido y día menstrual. | H210: https://www.ginergetica.com/ciclo
+A211: TXT-210 | B211: Atlas · Luna 25 · La Conectada | C211: Aire
+Día 25 · Semana 4
+La Conectada | D211: Aire
+Día 25 · Semana 4
+La Conectada | F211: Pendiente | G211: Día del recorrido; no día biológico. | H211: https://www.ginergetica.com/ciclo
+A212: TXT-211 | B212: Atlas · Luna 25 · La Conectada · enseñanza | C212: Sintoniza con la energía del universo. | D212: Sintoniza con la energía del universo. | F212: Pendiente | G212: Conservar significado original; revisar con Dirección las alusiones al sangrado, dolor o efectos terapéuticos. | H212: https://www.ginergetica.com/ciclo
+A213: TXT-212 | B213: Atlas · Luna 25 · La Conectada · contexto | C213: Elemento Fuego, dentro del sistema Mujer Chakana. Y en este primer ciclo de 7 días trabajamos profundamente con el Fuego, símbolo de la transformación, la acción, la pasión y la voluntad. Es un tiempo para encender tu energía vital, tomar decisiones con valentía y dejar que tu poder interior ilumine el camino. | D213: Elemento Fuego, dentro del sistema Mujer Chakana. Y en esta semana 4 del recorrido trabajamos profundamente con el Fuego, símbolo de la transformación, la acción, la pasión y la voluntad. Es un tiempo para encender tu energía vital, tomar decisiones con valentía y dejar que tu poder interior ilumine el camino. | F213: Pendiente | G213: Incoherencia: texto menciona Fuego, ficha Aire. Validar elemento y texto antes de publicar. Centralizar descripción elemental repetida; separar día del recorrido y día menstrual. | H213: https://www.ginergetica.com/ciclo
+A214: TXT-213 | B214: Atlas · Luna 26 · La Alquimista | C214: Fuego
+Día 26 · Semana 4
+La Alquimista | D214: Fuego
+Día 26 · Semana 4
+La Alquimista | F214: Pendiente | G214: Revisar: etiqueta Fuego, reino de etapa propuesto Aire. No cambiar arquetipo sin aprobación. Día del recorrido; no día biológico. | H214: https://www.ginergetica.com/ciclo
+A215: TXT-214 | B215: Atlas · Luna 26 · La Alquimista · enseñanza | C215: Saca oro de cualquier situación. Transmuta tus sombras en luz. | D215: Saca oro de cualquier situación. Transmuta tus sombras en luz. | F215: Pendiente | G215: Conservar significado original; revisar con Dirección las alusiones al sangrado, dolor o efectos terapéuticos. | H215: https://www.ginergetica.com/ciclo
+A216: TXT-215 | B216: Atlas · Luna 26 · La Alquimista · contexto | C216: Elemento Fuego, dentro del sistema Mujer Chakana. Y en este primer ciclo de 7 días trabajamos profundamente con el Fuego, símbolo de la transformación, la acción, la pasión y la voluntad. Es un tiempo para encender tu energía vital, tomar decisiones con valentía y dejar que tu poder interior ilumine el camino. | D216: Elemento Fuego, dentro del sistema Mujer Chakana. Y en esta semana 4 del recorrido trabajamos profundamente con el Fuego, símbolo de la transformación, la acción, la pasión y la voluntad. Es un tiempo para encender tu energía vital, tomar decisiones con valentía y dejar que tu poder interior ilumine el camino. | F216: Pendiente | G216: Centralizar descripción elemental repetida; separar día del recorrido y día menstrual. | H216: https://www.ginergetica.com/ciclo
+A217: TXT-216 | B217: Atlas · Luna 27 · La Soberana | C217: Fuego
+Día 27 · Semana 4
+La Soberana | D217: Fuego
+Día 27 · Semana 4
+La Soberana | F217: Pendiente | G217: Revisar: etiqueta Fuego, reino de etapa propuesto Aire. No cambiar arquetipo sin aprobación. Día del recorrido; no día biológico. | H217: https://www.ginergetica.com/ciclo
+A218: TXT-217 | B218: Atlas · Luna 27 · La Soberana · enseñanza | C218: Sentada en su trono interior, se ve a si misma desde adentro y entra en estado de realización. Honra tu poder personal. | D218: Sentada en su trono interior, se ve a sí misma desde adentro y entra en estado de realización. Honra tu poder personal. | F218: Pendiente | G218: Conservar significado original; revisar con Dirección las alusiones al sangrado, dolor o efectos terapéuticos. | H218: https://www.ginergetica.com/ciclo
+A219: TXT-218 | B219: Atlas · Luna 27 · La Soberana · contexto | C219: Elemento Fuego, dentro del sistema Mujer Chakana. Y en este primer ciclo de 7 días trabajamos profundamente con el Fuego, símbolo de la transformación, la acción, la pasión y la voluntad. Es un tiempo para encender tu energía vital, tomar decisiones con valentía y dejar que tu poder interior ilumine el camino. | D219: Elemento Fuego, dentro del sistema Mujer Chakana. Y en esta semana 4 del recorrido trabajamos profundamente con el Fuego, símbolo de la transformación, la acción, la pasión y la voluntad. Es un tiempo para encender tu energía vital, tomar decisiones con valentía y dejar que tu poder interior ilumine el camino. | F219: Pendiente | G219: Centralizar descripción elemental repetida; separar día del recorrido y día menstrual. | H219: https://www.ginergetica.com/ciclo
+A220: TXT-219 | B220: Atlas · Luna 28 · La Integrada | C220: Aire
+Día 28 · Semana 4
+La Integrada | D220: Aire
+Día 28 · Semana 4
+La Integrada | F220: Pendiente | G220: Día del recorrido; no día biológico. | H220: https://www.ginergetica.com/ciclo
+A221: TXT-220 | B221: Atlas · Luna 28 · La Integrada · enseñanza | C221: Todas las voces colapsan en una única mente y único cuerpo, todo de reúne dentro de ti. 
+Celebra todas tus fases en armonía. | D221: Todas las voces colapsan en una única mente y único cuerpo, todo se reúne dentro de ti. 
+Celebra todas tus fases en armonía. | F221: Pendiente | G221: Conservar significado original; revisar con Dirección las alusiones al sangrado, dolor o efectos terapéuticos. | H221: https://www.ginergetica.com/ciclo
+A222: TXT-221 | B222: Atlas · Luna 28 · La Integrada · contexto | C222: Elemento Fuego, dentro del sistema Mujer Chakana. Y en este primer ciclo de 7 días trabajamos profundamente con el Fuego, símbolo de la transformación, la acción, la pasión y la voluntad. Es un tiempo para encender tu energía vital, tomar decisiones con valentía y dejar que tu poder interior ilumine el camino. | D222: Elemento Fuego, dentro del sistema Mujer Chakana. Y en esta semana 4 del recorrido trabajamos profundamente con el Fuego, símbolo de la transformación, la acción, la pasión y la voluntad. Es un tiempo para encender tu energía vital, tomar decisiones con valentía y dejar que tu poder interior ilumine el camino. | F222: Pendiente | G222: Incoherencia: texto menciona Fuego, ficha Aire. Validar elemento y texto antes de publicar. Centralizar descripción elemental repetida; separar día del recorrido y día menstrual. | H222: https://www.ginergetica.com/ciclo
+A223: TXT-222 | B223: Atlas · controles | C223: Entrar | D223: Explorar esta Luna | F223: Pendiente | G223: Aplicar a las 28 fichas; conservar enlaces. | H223: https://www.ginergetica.com/ciclo
+A224: TXT-223 | B224: Atlas · controles | C224: Audio | D224: Audio | F224: Pendiente | H224: https://www.ginergetica.com/ciclo
+A225: TXT-224 | B225: Atlas · controles | C225: Ritual | D225: Ritual | F225: Pendiente | H225: https://www.ginergetica.com/ciclo
+A226: TXT-225 | B226: Atlas · estado | C226: Tu día de hoy | D226: Tu Luna de hoy | F226: Pendiente | G226: Según progreso del recorrido. | H226: https://www.ginergetica.com/ciclo
+A227: TXT-226 | B227: Atlas · cierre | C227: Fin del atlas / Inicio de otra vuelta | D227: Fin del recorrido · Un nuevo comienzo | F227: Pendiente | H227: https://www.ginergetica.com/ciclo
+A228: TXT-227 | B228: Atlas · cierre | C228: La observación continúa en ti. | D228: Tu experiencia continúa en ti. Vuelve a las Lunas cuando lo desees. | F228: Pendiente | H228: https://www.ginergetica.com/ciclo
+A229: TXT-228 | B229: Atlas · cierre | C229: Volver a mi día | D229: Volver a Hoy | F229: Pendiente | H229: https://www.ginergetica.com/ciclo
+A230: TXT-229 | B230: Atlas · navegación | C230: Ciclo | D230: Las 28 Lunas | F230: Pendiente | G230: Propuesta de nombre para esta ruta, distinguir de Mi Ciclo menstrual; validar navegación. | H230: https://www.ginergetica.com/ciclo
+A231: TXT-230 | B231: Atlas · navegación | C231: Registros | D231: Mi Diario | F231: Pendiente | H231: https://www.ginergetica.com/ciclo
+A232: TXT-231 | B232: Atlas · navegación | C232: Recursos | D232: Biblioteca | F232: Pendiente | H232: https://www.ginergetica.com/ciclo
+A233: TXT-232 | B233: Atlas · navegación | C233: Perfil | D233: Mi perfil | F233: Pendiente | H233: https://www.ginergetica.com/ciclo
+SHEET Nuevos textos
+A1: Pantalla | B1: Elemento | C1: Propuesta nueva (no publicada) | D1: Texto final | E1: Validación | F1: Notas
+A2: Hoy | B2: La Luna | C2: Consulta la fase de la Luna de hoy. | E2: Pendiente
+A3: Hoy | B3: Mi Ciclo | C3: Reconoce la fase de tu ciclo menstrual y acompaña tu propio ritmo. | E3: Pendiente
+A4: Hoy | B4: Mi Camino | C4: ¿En qué momento de tu vida te reconoces? | E4: Pendiente
+A5: Hoy | B5: Mi Intención | C5: ¿Qué deseas explorar en este momento? | E5: Pendiente
+A6: Mi Camino | B6: Selección voluntaria | C6: Elige el camino con el que te identificas. Puedes cambiarlo o dejarlo sin seleccionar. | E6: Pendiente
+A7: Mi Camino | B7: Acompañamiento | C7: Conoce Camino de la Belleza y sus ritos personales de paso. | E7: Pendiente
+A8: Maikú | B8: Presentación | C8: Conecta con Gaia y explora el patrimonio de la Escuela de Ginergética. | E8: Pendiente
+A9: Red Rubí | B9: Presentación | C9: Un espacio de encuentro y hermandad entre mujeres. | E9: Pendiente
+A10: Red Rubí | B10: Activación Rubí | C10: Una experiencia ceremonial voluntaria, no un requisito para pertenecer a la Red. | E10: Pendiente
+A11: Mi espacio | B11: Privacidad | C11: Tú decides qué información personal registrar y cuándo modificarla o eliminarla. (Validar implementación.) | E11: Pendiente
+A12: Mi Camino | B12: Opción | C12: Camino de la Niña | E12: Pendiente
+A13: Mi Camino | B13: Opción | C13: Camino de la Elección | E13: Pendiente
+A14: Mi Camino | B14: Opción | C14: Camino de la Joven Mujer | E14: Pendiente
+A15: Mi Camino | B15: Opción | C15: Camino de la Madre | E15: Pendiente
+A16: Mi Camino | B16: Opción | C16: Camino de la Recolectora y la Ritualista | E16: Pendiente
+A17: Mi Camino | B17: Opción | C17: Camino de la Abuela o Maestra | E17: Pendiente
+A18: Mi Camino | B18: Opción | C18: Camino de la Sabia | E18: Pendiente
+A19: Mi Ciclo | B19: Conexión · fase menstrual | C19: Reino del Agua. Honra tu ritmo y regálate un momento para escuchar lo que sientes. | E19: Pendiente | F19: Correspondencia simbólica: luna nueva; no implica coincidencia astronómica.
+A20: Mi Ciclo | B20: Impulso · fase preovulatoria | C20: Reino de la Tierra. Reconoce cómo te ves y qué deseas nutrir en ti. | E20: Pendiente | F20: Correspondencia simbólica: luna creciente. Término técnico: fase folicular posmenstrual.
+A21: Mi Ciclo | B21: Expansión · fase ovulatoria | C21: Reino del Fuego. Explora tus ideas, tu creatividad y lo que deseas expresar. | E21: Pendiente | F21: Correspondencia simbólica: luna llena; ovulación estimada, no confirmada.
+A22: Mi Ciclo | B22: Integración · fase lútea | C22: Reino del Aire. Escucha tus necesidades y reconoce aquello que deseas integrar o liberar. | E22: Pendiente | F22: Nombre Integración pendiente de validación de Dirección; correspondencia simbólica: luna menguante.
+A23: Hoy | B23: El encuentro de tus ciclos | C23: Observa cómo dialogan la fase de tu ciclo menstrual y la fase de la Luna de hoy. No necesitan coincidir. | E23: Pendiente | F23: Mostrar La Luna (ciclo exterior) y Mi Ciclo (ciclo interior) por separado; sin añadir menú principal.
+A24: La Luna | B24: Fase lunar actual | C24: Hoy la Luna está en {fase_lunar}. Explora el Reino de {reino_lunar}. | E24: Pendiente | F24: Dato astronómico independiente del ciclo menstrual.
+A25: Mi Ciclo | B25: Fase personal | C25: Tu momento corporal: {fase_menstrual}. Explora el Reino de {reino_ciclo}. | E25: Pendiente | F25: Mostrar estimación o selección personal; permitir corregir.
+A26: Mi Ciclo | B26: Sin datos suficientes | C26: Todavía no conocemos tu fase. Puedes registrar tu ciclo o explorar los reinos libremente. | E26: Pendiente | F26: No inferir fase ni ovulación sin datos suficientes.
+A27: Mi Ciclo | B27: Sin seguimiento menstrual | C27: Puedes acompañarte con la Luna exterior y los Cuatro Reinos sin registrar un ciclo menstrual. | E27: Pendiente | F27: Modalidad voluntaria; no exigir datos íntimos.
+A28: Moonboard | B28: Cuatro tiempos | C28: La Luna, Mi Ciclo, Las 28 Lunas y Mi Camino tienen sus propios ritmos. | E28: Pendiente | F28: No reiniciar el recorrido por menstruación ni por luna nueva.
+A29: Biblioteca | B29: Recursos para mi momento | C29: Explora prácticas relacionadas con tu fase lunar o menstrual y el Reino que deseas conocer. | E29: Pendiente | F29: Una ficha maestra por recurso; etiquetas independientes, sin duplicar.
+A30: Mi Ciclo | B30: Aviso de estimación | C30: Las fases estimadas son orientativas y no sirven para confirmar la ovulación ni como método anticonceptivo. | E30: Pendiente | F30: Mostrar junto a las estimaciones; sin promesas clínicas.
+A31: Hoy | B31: Tu momento cíclico | C31: Tu momento cíclico | E31: Pendiente | F31: Título del bloque que reúne La Luna y Mi Ciclo.
+A32: Hoy | B32: La Luna · subtítulo | C32: Ciclo exterior | E32: Pendiente | F32: Mostrar fase astronómica actual y reino asociado.
+A33: Hoy | B33: Mi Ciclo · subtítulo | C33: Ciclo interior | E33: Pendiente | F33: Mostrar fase menstrual estimada o registrada y reino asociado.
+A34: Hoy | B34: El encuentro de tus ciclos | C34: Reconoce tu naturaleza interior en relación con los ritmos de Gaia. | E34: Pendiente | F34: Ambos ciclos son independientes; no exigir sincronía.
+A35: Hoy | B35: Las 28 Lunas | C35: Explora las presencias arquetípicas de los Cuatro Reinos de Gaia. | E35: Pendiente | F35: Recorrido de 28 días independiente de los calendarios biológico y astronómico.
+A36: Hoy | B36: Mi Camino · subtítulo | C36: Mi momento vital | E36: Pendiente | F36: Selección voluntaria entre los siete caminos del Camino de la Belleza.
+SHEET Alcance
+A1: Campo | B1: Detalle
+A2: Fuente actual | B2: Panel privado /dashboard, inspección del 29/11/2026; textos visibles, no código ni catálogo completo.
+A3: Marco editorial | B3: Documento Maestro 00 v1.3 y Manual Maestro 04; propuestas no aprobadas.
+A4: Instrucciones | B4: Editar la columna Texto final y elegir Validación. Las notas entre paréntesis son internas, no publicar.
+A5: Pendientes | B5: Exportar textos de todas las rutas, estados, errores, onboarding, fichas de arquetipos y administrador.
+A6: Variables | B6: {día}, {total} y similares son variables propuestas; Andrés debe confirmar implementación.
+A7: Regla | B7: No cambiar derechos adquiridos, ni fusionar fases lunares con ciclo menstrual.
+A8: Ciclicidad · 04-F | B8: La Luna (ciclo exterior) y Mi Ciclo (ciclo interior) se relacionan simbólicamente mediante los Cuatro Reinos, sin sincronización obligatoria. Las 28 Lunas y Mi Camino conservan su autonomía. Los nuevos textos requieren validación.

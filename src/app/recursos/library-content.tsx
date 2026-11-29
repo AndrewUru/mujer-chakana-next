@@ -82,6 +82,7 @@ export default function RecursosPage({ initialResources }: { initialResources: R
         </motion.div>
         <div className={styles.seal} aria-hidden="true"><div /><div /><BookOpen size={54} strokeWidth={.8} /><span>ESCUCHAR · EXPLORAR · INTEGRAR</span></div>
       </section>
+      <nav className="flex flex-wrap gap-6 py-6" aria-label="Explorar el patrimonio"><Link href="/maiku">Cuatro Reinos y formación ↗</Link><Link href="/red-rubi">Red Rubí ↗</Link><Link href="/mi-camino">Mi Camino ↗</Link></nav>
       <section className={styles.collection} ref={libraryRef} tabIndex={-1} aria-labelledby="collection-title">
         <div className={styles.collectionHeading}><div><p className={styles.eyebrow}>A TU RITMO</p><h2 id="collection-title">Encuentra tu próxima pausa.</h2></div><Link href="/manual">Cómo usar tus recursos <ArrowUpRight size={16} aria-hidden="true" /></Link></div>
         {loading ? <div role="status" aria-live="polite"><p className={styles.loadingLabel}>Preparando tu biblioteca…</p><div className={styles.skeletons} aria-hidden="true">{[0, 1, 2].map(index => <div key={index}><span /><i /><i /></div>)}</div></div> : error ? <div className={styles.error} role="alert"><BookOpen size={30} strokeWidth={1} aria-hidden="true" /><h3>Volvamos a intentarlo</h3><p>No pudimos cargar la biblioteca y verificar tu acceso en este momento.</p><button type="button" onClick={() => setAttempt(value => value + 1)}><RefreshCcw size={16} aria-hidden="true" /> Reintentar</button></div> : <RecursosList recursos={recursos} isSubscriber={isSubscriber} />}

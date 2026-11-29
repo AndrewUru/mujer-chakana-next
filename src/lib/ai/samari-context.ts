@@ -1,4 +1,6 @@
 import "server-only";
+import { experienceAt } from "../experience";
+import { loadExperience } from "../experience-store";
 
 import { createHash } from "node:crypto";
 import { createClient } from "@supabase/supabase-js";
@@ -24,28 +26,10 @@ export interface SamariVerifiedContext {
   displayName: string;
   cycleDay: number | null;
   cycleNumber: number | null;
+  journeyDay: number | null;
+  cycleMode: string;
   archetype: CycleArchetype | null;
   recentRecords: RecentRecord[];
-}
-
-const TOTAL_CYCLE_DAYS = 28;
-
-function calculateCycle(fechaInicio: string | null) {
-  if (!fechaInicio) return { cycleDay: null, cycleNumber: null };
-
-  const start = new Date(`${fechaInicio.slice(0, 10)}T00:00:00`);
-  if (Number.isNaN(start.getTime())) return { cycleDay: null, cycleNumber: null };
-
-  const now = new Date();
-  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-  const elapsedDays = Math.floor((today.getTime() - start.getTime()) / 86_400_000);
-
-  if (elapsedDays < 0) return { cycleDay: 1, cycleNumber: 1 };
-
-  return {
-    cycleDay: (elapsedDays % TOTAL_CYCLE_DAYS) + 1,
-    cycleNumber: Math.floor(elapsedDays / TOTAL_CYCLE_DAYS) + 1,
-  };
 }
 
 export function readBearerToken(request: Request): string | null {
@@ -87,7 +71,10 @@ export async function loadSamariContext(
     .eq("user_id", user.id)
     .maybeSingle();
 
-  const { cycleDay, cycleNumber } = calculateCycle(profile?.fecha_inicio ?? null);
+  const { preferences } = await loadExperience(supabase, user.id, profile?.fecha_inicio ?? null);
+  const experience = experienceAt(preferences);
+  const cycleDay = experience.activeDay;
+  const cycleNumber = experience.journey?.round ?? null;
 
   const [recordsResult, archetypeResult] = await Promise.all([
     supabase
@@ -111,6 +98,8 @@ export async function loadSamariContext(
     displayName: profile?.display_name?.trim() || "",
     cycleDay,
     cycleNumber,
+    journeyDay: experience.journey?.day ?? null,
+    cycleMode: preferences.modalidad,
     archetype: (archetypeResult.data as CycleArchetype | null) ?? null,
     recentRecords: (recordsResult.data as RecentRecord[] | null) ?? [],
   };
@@ -122,7 +111,7 @@ function cleanContextText(value: string | null, maxLength: number) {
 
 export function formatSamariContext(context: SamariVerifiedContext): string {
   const cycle = context.cycleDay
-    ? `Día ${context.cycleDay} · vuelta ${context.cycleNumber ?? 1}`
+    ? `Presencia ${context.cycleDay} · ${context.cycleMode === "lunar" ? "acompañamiento de la Luna exterior" : "recorrido simbólico"}`
     : "Ciclo aún no configurado";
 
   const archetype = context.archetype
@@ -152,7 +141,8 @@ export function formatSamariContext(context: SamariVerifiedContext): string {
   return `
 <contexto_verificado>
 Nombre: ${cleanContextText(context.displayName, 80)}
-Momento cíclico: ${cycle}
+Presencia simbólica del recorrido o acompañamiento lunar (no fase menstrual): ${cycle}
+Recorrido independiente de 28 Lunas: ${context.journeyDay ? `día ${context.journeyDay}, vuelta ${context.cycleNumber}` : "sin configurar"}
 Arquetipo de hoy: ${archetype}
 Registros recientes, del más nuevo al más antiguo:
 ${records}

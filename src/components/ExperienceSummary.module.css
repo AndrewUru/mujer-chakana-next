@@ -1,0 +1,8 @@
+.summary { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:1.4rem; padding:1.4rem 0; margin:1rem 0; border-block:1px solid #ffffff25; color:#fff0e4; }
+.summary div { display:flex; flex-direction:column; gap:.4rem; }
+.summary span { font-size:.7rem; text-transform:uppercase; letter-spacing:.12em; color:#d6bba7; }
+.summary strong { font-size:1.1rem; font-weight:500; }
+.summary a { font-size:.85rem; padding:.4rem 0; color:#edcfa4; text-decoration:underline; text-underline-offset:4px; }
+.summary p { font-size:.85rem; line-height:1.6; margin:0; }
+.note { grid-column:1/-1; color:#cfbfc7; }
+@media(max-width:600px) { .summary { grid-template-columns:1fr 1fr; gap:1rem; } }

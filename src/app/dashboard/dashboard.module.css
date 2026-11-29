@@ -54,7 +54,7 @@
 .cyclePortal > strong { font-family: var(--font-display),Georgia,serif; font-size: clamp(5rem,9vw,8rem); font-weight: 400; line-height: 1; }
 .cyclePortal > span { color: #ffffffb8; font-size: .66rem; text-transform: uppercase; letter-spacing: .12em; }
 .cyclePortal > em { display: inline-flex; gap: .5rem; align-items: center; margin-top: 1.1rem; color: var(--scene-accent); font-size: .68rem; font-style: normal; }
-.introFooter { position: absolute; bottom: 7.5rem; left: clamp(2rem,8vw,9rem); right: max(8.5rem,8vw); display: flex; align-items: center; justify-content: space-between; gap: 1rem; border-top: 1px solid #ffffff20; padding-top: 1rem; }
+.introFooter { grid-column: 1 / -1; width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 1rem; border-top: 1px solid #ffffff20; padding-top: 1rem; }
 .introFooter > span, .introFooter button { display: inline-flex; align-items: center; gap: .6rem; min-height: 2.75rem; color: #ffffffc8; font-size: .72rem; }
 .introFooter button { border: 0; background: none; cursor: pointer; }
 .introFooter button svg { animation: driftDown 2.4s ease-in-out infinite; }
@@ -135,3 +135,7 @@
 .inviteStatus { display: inline-flex; align-items: center; gap: .45rem; margin: 0; color: var(--scene-accent); font-size: .72rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
 .inviteActions { display: flex; flex-wrap: wrap; gap: .75rem; }
 @media (max-width: 720px) { .registroInvite { grid-template-columns: 1fr; align-items: start; } }
+
+.chromeMeta a { width: auto; padding: 0 .9rem; gap: .5rem; font-size: .75rem; white-space: nowrap; }
+.introCopy { min-width: 0; }
+@media(max-width:420px) { .chromeMeta a { font-size:.67rem; padding:0 .65rem; } .chromeMeta a svg { width:14px; } .chromeMeta button { width:2.4rem; } }

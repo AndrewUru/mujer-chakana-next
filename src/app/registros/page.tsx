@@ -5,7 +5,9 @@ import { useRouter } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, BookOpen } from "lucide-react";
+import { loadExperience } from "@/lib/experience-store";
 import styles from "./registros.module.css";
+import DiaryDownload from "@/components/DiaryDownload";
 import RitmoPorFase from "@/components/RitmoPorFase";
 import RegistrosDiario, { type DiaArquetipo, type RegistroDiario } from "@/components/RegistrosDiario";
 import { supabase } from "@/lib/supabaseClient";
@@ -80,7 +82,8 @@ export default function RegistroPage() {
         supabase.from("mujer_chakana").select("dia_ciclo, arquetipo, elemento"),
       ]);
 
-      setFechaInicio(perfil?.fecha_inicio ?? null);
+      const { preferences } = await loadExperience(supabase, user.id, perfil?.fecha_inicio ?? null);
+      setFechaInicio(preferences.recorrido_inicio);
       setArquetipos(Object.fromEntries((dias ?? []).map((dia) => [dia.dia_ciclo, dia])));
 
       if (error) {
@@ -93,7 +96,7 @@ export default function RegistroPage() {
       setLoading(false);
     }
 
-    fetchRegistros();
+    void fetchRegistros().catch(() => { setErrorMessage("No pudimos cargar tus registros. Intenta recargar la página."); setLoading(false); });
   }, [router]);
 
   // Agrupa meses disponibles
@@ -147,12 +150,13 @@ export default function RegistroPage() {
           <p aria-live="polite"><strong>{loading ? "—" : registrosFiltrados.length}</strong> {registrosFiltrados.length === 1 ? "momento guardado" : "momentos guardados"}</p>
           <label>Explorar por mes<select onChange={(e) => setMesSeleccionado(e.target.value)} value={mesSeleccionado}><option value="todos">Todos los meses</option>{mesesDisponibles.map(mes => <option key={mes} value={mes}>{mes}</option>)}</select></label>
         </div>
-        {!loading && !errorMessage && <RitmoPorFase registros={registrosFiltrados} periodo={mesSeleccionado} fechaInicio={fechaInicio} />}
+        {!loading && !errorMessage && <><div className="py-5 underline"><DiaryDownload /></div>
+        <RitmoPorFase registros={registrosFiltrados} periodo={mesSeleccionado} fechaInicio={fechaInicio} /></>}
         {errorMessage && <p className={styles.error} role="alert">{errorMessage}</p>}
         {loading ? <div className={styles.empty} role="status">Abriendo tu diario...</div> : registrosFiltrados.length === 0 ? (
           <div className={styles.empty}>{registros.length ? <BookOpen size={32} /> : <Image src="/estados/diario-vacio.webp" alt="" width={1200} height={800} sizes="(max-width: 520px) 90vw, 420px" className={styles.emptyArt} />}<h2>{registros.length ? "Este mes espera tus palabras." : "Tu historia empieza con un día."}</h2><p>{registros.length ? "Prueba otro mes para volver a tus registros." : "Registra cómo te sientes desde tu espacio personal."}</p><Link href="/dashboard">Ir a mi espacio <ArrowUpRight size={16} /></Link></div>
         ) : <RegistrosDiario registros={registrosFiltrados} fechaInicio={fechaInicio} arquetipos={arquetipos} onDelete={pedirConfirmacion} />}
-        <aside className={styles.support}><span>Acompañar tu recorrido</span><p>Las suscriptoras pueden solicitar una videoconsulta personalizada con Samari Luz para profundizar en su camino.</p></aside>
+        <aside className={styles.support}><Link href="/guias">Acompañar tu recorrido ↗</Link><p>Puedes explorar los acompañamientos publicados cuando quieras profundizar en tu camino.</p></aside>
       </div>
       {mostrandoConfirmacion && registroAEliminar && <ConfirmModal mensaje="Esta acción no se puede deshacer. Puedes conservarlo y volver a leerlo cuando quieras." onConfirmar={() => eliminarRegistro(registroAEliminar)} onCancelar={cancelarEliminacion} />}
     </main>

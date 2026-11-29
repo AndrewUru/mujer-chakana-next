@@ -19,8 +19,8 @@ type FormatId = (typeof FORMATS)[number]["id"];
 
 function Topbar() {
   return <header className={styles.topbar}>
-    <Link href="/dashboard" className={styles.back}><ArrowLeft size={16} aria-hidden="true" /><span>Mi espacio</span></Link>
-    <BrandLogo href="/dashboard" aria-label="Ginergética · Mi espacio" />
+    <Link href="/dashboard" className={styles.back}><ArrowLeft size={16} aria-hidden="true" /><span>Mi Centro</span></Link>
+    <BrandLogo href="/dashboard" aria-label="Ginergética · Hoy" />
     <span className={styles.topNote}>TU RITUAL DE HOY</span>
   </header>;
 }
@@ -55,7 +55,7 @@ export default function RitualViewer({ pdfUrl, audioUrl, videoUrl }: { pdfUrl?: 
         <p className={styles.eyebrow}>HAGAMOS UNA PAUSA</p>
         <h1 id="ritual-title">Hoy no hay un ritual preparado.</h1>
         <p>Es un buen momento para escucharte sin guion. Puedes dejar una huella en tu diario o explorar la biblioteca.</p>
-        <div className={styles.actions}><Link href="/dashboard" className={styles.primary}>Volver a mi espacio</Link><Link href="/recursos" className={styles.secondary}>Explorar la biblioteca <ArrowUpRight size={16} aria-hidden="true" /></Link></div>
+        <div className={styles.actions}><Link href="/dashboard" className={styles.primary}>Volver a Mi Centro</Link><Link href="/recursos" className={styles.secondary}>Explorar la biblioteca <ArrowUpRight size={16} aria-hidden="true" /></Link></div>
       </section>
     </div>
   </main>;
@@ -69,7 +69,7 @@ export default function RitualViewer({ pdfUrl, audioUrl, videoUrl }: { pdfUrl?: 
         <div className={styles.intro}>
           <div className={styles.heading}>
             <p className={styles.eyebrow}>UN RITUAL PARA HOY</p>
-            <h1>Un gesto pequeño.<br /><em>Un tiempo tuyo.</em></h1>
+            <h1>Mi espacio.<br /><em>Un tiempo para ti.</em></h1>
             <p className={styles.lead}>{hasTabs && "Elige cómo quieres vivirlo hoy. "}Dedícale el tiempo que necesites: puedes pausar y volver cuando quieras.</p>
           </div>
           {hasTabs && <div role="tablist" aria-label="Formato del ritual" className={styles.tabs}>
@@ -95,7 +95,7 @@ export default function RitualViewer({ pdfUrl, audioUrl, videoUrl }: { pdfUrl?: 
           <details className={styles.reflection}><summary><span><Sparkles size={17} strokeWidth={1.3} aria-hidden="true" /> Después de tu práctica</span><span className={styles.expand} aria-hidden="true">+</span></summary><div><p>Tómate un instante antes de continuar. ¿Cómo te sientes? ¿Qué te gustaría llevar contigo de este momento?</p><Link href="/registros" className={styles.textLink}>Ir a mi diario <ArrowUpRight size={15} aria-hidden="true" /></Link></div></details>
         </div>
       </div>
-      <footer className={styles.footer}><div><Flower2 size={22} strokeWidth={1} aria-hidden="true" /><p>Cada pausa también es parte del camino.</p></div><Link href="/dashboard">Volver a mi espacio <ArrowUpRight size={17} aria-hidden="true" /></Link></footer>
+      <footer className={styles.footer}><div><Flower2 size={22} strokeWidth={1} aria-hidden="true" /><p>Cada pausa también es parte del camino.</p></div><Link href="/dashboard">Volver a Mi Centro <ArrowUpRight size={17} aria-hidden="true" /></Link></footer>
     </div>
   </main>;
 }
