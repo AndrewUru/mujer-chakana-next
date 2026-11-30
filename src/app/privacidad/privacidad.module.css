@@ -1,0 +1,86 @@
+/* Complementa ../politica-cookies/politica.module.css, que aporta el diseño base. */
+
+.updated {
+  margin: 1rem 0 0;
+  color: #ffffff8c;
+  font-size: .78rem;
+  letter-spacing: .04em;
+}
+
+/* Se aplica junto a policy.article: los módulos CSS no comparten nombres de clase. */
+.prose p + p,
+.prose p + ul,
+.prose ul + p,
+.prose dl + p,
+.prose p + dl {
+  margin-top: 1rem;
+}
+
+.list {
+  margin: 0;
+  padding-left: 1.1rem;
+  list-style: disc;
+  color: #fff8f3c2;
+  font-size: 1rem;
+  line-height: 1.85;
+}
+
+.list li + li { margin-top: .35rem; }
+
+.list li::marker { color: #f7b5c8; }
+
+.list strong { color: #fff8f3; font-weight: 600; }
+
+.list a {
+  color: #f7b5c8;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.anchor { scroll-margin-top: 1.5rem; }
+
+.panel {
+  margin-top: 1.75rem;
+  padding: 1.5rem;
+  border: 1px solid #f2b8d040;
+  border-radius: 1.25rem;
+  background: #ffffff08;
+}
+
+.panel h3 {
+  margin: 0 0 .6rem;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.panel p {
+  margin: 0;
+  color: #fff8f3c2;
+  font-size: .95rem;
+  line-height: 1.75;
+}
+
+.panel button { margin-bottom: 1.25rem; }
+
+.panel button:disabled { opacity: .6; cursor: progress; }
+
+.status {
+  margin: -.5rem 0 1.25rem !important;
+  color: #f7b5c8 !important;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  margin-top: 1rem;
+}
+
+.links a {
+  color: #f7b5c8;
+  font-size: .88rem;
+  text-decoration: none;
+}
+
+.links a:hover { text-decoration: underline; text-underline-offset: 3px; }

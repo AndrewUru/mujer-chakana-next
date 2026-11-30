@@ -106,7 +106,7 @@ export default function SetupPage() {
           <h2 id="profile-title">Habita tu <em>espacio.</em></h2>
           <p className={styles.panelIntro}>Tu perfil, tu acompañamiento lunar o corporal y tu camino vital.</p>
           <SetupPerfil />
-          <nav aria-label="Mi espacio" className="flex flex-wrap gap-5 mt-8"><Link href="/mi-camino">Mi Camino</Link><Link href="/moonboard">Mi Moonboard</Link><Link href="/registros">Mi Diario</Link><Link href="/recursos?favoritos=si">Mis favoritos</Link><Link href="/maiku">Maikú</Link><Link href="/red-rubi">Red Rubí</Link><Link href="/privacidad">Mis datos</Link></nav>
+          <nav aria-label="Mi espacio" className="flex flex-wrap gap-5 mt-8"><Link href="/mi-camino">Mi Camino</Link><Link href="/moonboard">Mi Moonboard</Link><Link href="/registros">Mi Diario</Link><Link href="/recursos?favoritos=si">Mis favoritos</Link><Link href="/maiku">Maikú</Link><Link href="/red-rubi">Red Rubí</Link><Link href="/privacidad#tus-datos">Mis datos</Link></nav>
         </section>
       </div>
     </main>

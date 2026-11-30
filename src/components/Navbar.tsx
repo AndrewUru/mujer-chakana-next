@@ -71,7 +71,8 @@ export default function Navbar() {
     pathname.startsWith("/auth") ||
     pathname.startsWith("/admin") ||
     pathname.startsWith("/bienvenida") ||
-    pathname.startsWith("/politica-cookies");
+    pathname.startsWith("/politica-cookies") ||
+    pathname.startsWith("/privacidad");
 
   if (hideNavigation || authStatus === "loading") return null;
 
