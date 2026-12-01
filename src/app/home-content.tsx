@@ -614,6 +614,8 @@ export default function Home() {
                 <Link href="/recursos">Biblioteca</Link>
                 <Link href="/manual">Cómo funciona</Link>
                 <Link href="/suscripcion">Planes</Link>
+                <Link href="/privacidad">Privacidad</Link>
+                <Link href="/politica-cookies">Cookies</Link>
               </nav>
             </footer>
           </div>
