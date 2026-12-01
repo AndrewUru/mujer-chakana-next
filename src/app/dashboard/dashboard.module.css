@@ -142,10 +142,10 @@
 
 /* Capítulos en escritorio: nodos con icono unidos por un riel que se llena con el recorrido.
    Móvil y tablet conservan los puntos; el icono solo aparece aquí. */
-.navDot svg { display: none; }
+.navDot svg, .navEmblem { display: none; }
 
 @media (min-width: 1101px) {
-  .sceneNav { --node: 3rem; right: 1.75rem; gap: .55rem; }
+  .sceneNav { --node: 3.5rem; right: 1.75rem; gap: .55rem; }
   .sceneNav::before, .sceneNav::after { content: ""; position: absolute; right: calc(.35rem + var(--node) / 2 - 1px); top: calc(.35rem + var(--node) / 2); width: 2px; border-radius: 2px; pointer-events: none; }
   .sceneNav::before { bottom: calc(.35rem + var(--node) / 2); background: #ffffff1f; }
   .sceneNav::after { height: calc((100% - .7rem - var(--node)) * var(--nav-progress, 0)); background: linear-gradient(var(--scene-accent), color-mix(in srgb, var(--scene-accent) 45%, transparent)); box-shadow: 0 0 12px var(--scene-accent); transition: height .8s cubic-bezier(.22, 1, .36, 1); }
@@ -153,10 +153,12 @@
   .sceneNav button { position: relative; z-index: 1; padding: .35rem; color: #ffffffb3; animation: navEnter .8s cubic-bezier(.22, 1, .36, 1) both; animation-delay: calc(var(--i) * 80ms + .35s); }
   .sceneNav small { display: none; }
 
-  .navDot { position: relative; display: grid; place-items: center; width: var(--node); height: var(--node); border: 1px solid #ffffff2e; background: #160711e6; color: #ffffffb3; transition: transform .5s cubic-bezier(.34, 1.56, .64, 1), background .35s, color .35s, border-color .35s, box-shadow .35s; }
+  .navDot { position: relative; display: grid; place-items: center; width: var(--node); height: var(--node); border: 1px solid #ffffff2e; background: #160711; color: #ffffffb3; transition: transform .5s cubic-bezier(.34, 1.56, .64, 1), background .35s, color .35s, border-color .35s, box-shadow .35s; }
   .navDot svg { display: block; transition: transform .5s cubic-bezier(.34, 1.56, .64, 1); }
+  .navEmblem { display: block; width: 100%; height: 100%; background: currentColor; -webkit-mask: var(--emblem) center / contain no-repeat; mask: var(--emblem) center / contain no-repeat; transition: transform .6s cubic-bezier(.34, 1.56, .64, 1); }
+  .navDot[data-emblem] { border-color: transparent; padding: 1px; }
   .sceneNav button:hover .navDot, .sceneNav button:focus-visible .navDot { transform: scale(1.1); border-color: color-mix(in srgb, var(--scene-accent) 75%, transparent); color: #fff; }
-  .sceneNav button:hover .navDot svg { transform: rotate(-12deg); }
+  .sceneNav button:hover .navDot svg, .sceneNav button:hover .navEmblem { transform: rotate(-12deg); }
   .sceneNav button[aria-current] .navDot { transform: scale(1.2); border-color: transparent; background: var(--scene-accent); color: #29101f; box-shadow: 0 0 0 6px color-mix(in srgb, var(--scene-accent) 16%, transparent), 0 0 30px color-mix(in srgb, var(--scene-accent) 65%, transparent); }
   .sceneNav button[aria-current] .navDot::after { content: ""; position: absolute; inset: -1px; border: 1px solid var(--scene-accent); border-radius: 50%; animation: navPulse 2.8s cubic-bezier(.22, 1, .36, 1) infinite; }
 
