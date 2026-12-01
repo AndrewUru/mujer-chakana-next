@@ -6,7 +6,7 @@ import Image from "next/image";
 import dynamic from "next/dynamic";
 import { motion, useReducedMotion, useScroll } from "framer-motion";
 import { DURATION, enter } from "@/lib/motion";
-import { ArrowDown, ArrowLeft, ArrowUpRight, BookOpen, Pause, Play, RefreshCcw } from "lucide-react";
+import { ArrowDown, ArrowLeft, ArrowUpRight, BookOpen, RefreshCcw } from "lucide-react";
 import { supabase } from "@/lib/supabaseClient";
 import RecursosList from "@/components/RecursosList";
 import BrandLogo from "@/components/ui/BrandLogo";
@@ -21,7 +21,6 @@ export default function RecursosPage({ initialResources }: { initialResources: R
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(false);
   const [attempt, setAttempt] = useState(0);
-  const [paused, setPaused] = useState(false);
   const libraryRef = useRef<HTMLElement>(null);
   const reduced = useReducedMotion();
   const { scrollYProgress } = useScroll();
@@ -64,13 +63,12 @@ export default function RecursosPage({ initialResources }: { initialResources: R
     <div className={styles.stage} aria-hidden="true">
       <Image src="/tierra-ui.webp" alt="" fill sizes="100vw" priority className={styles.background} />
       <div className={styles.shade} />
-      <JourneyScene scene={5} color="#d9bd87" paused={Boolean(paused || reduced)} progress={scrollYProgress} />
+      <JourneyScene scene={5} color="#d9bd87" paused={Boolean(reduced)} progress={scrollYProgress} />
     </div>
     <motion.div className={styles.progress} style={{ scaleX: scrollYProgress }} />
     <header className={styles.topbar}>
       <Link href="/dashboard" className={styles.back}><ArrowLeft size={15} aria-hidden="true" /> Mi espacio</Link>
       <BrandLogo />
-      <button type="button" className={styles.motionButton} aria-label={paused ? "Activar movimiento ambiental" : "Pausar movimiento ambiental"} aria-pressed={paused} onClick={() => setPaused(value => !value)}>{paused ? <Play size={15} /> : <Pause size={15} />}</button>
     </header>
     <div className={styles.content}>
       <section className={styles.hero} aria-labelledby="library-title">
