@@ -8,6 +8,7 @@ import { Loader2, AlertCircle, Eye, EyeOff } from "lucide-react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { DURATION, enter } from "@/lib/motion";
 import Link from "next/link";
+import GoogleSignInButton from "./GoogleSignInButton";
 
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const passwordMinLength = 6;
@@ -75,6 +76,44 @@ export default function LoginForm() {
     checkSession().catch(() => setFeedback("No pudimos comprobar tu sesión. Comprueba tu conexión e inténtalo de nuevo."));
   }, [router]);
 
+  /** Lleva a la bienvenida o a configurar el perfil. Devuelve false si no pudo. */
+  const routeAfterSignIn = async () => {
+    const {
+      data: { user },
+    } = await supabase.auth.getUser();
+    if (!user) return false;
+
+    const { data: perfiles, error } = await supabase
+      .from("perfiles")
+      .select("perfil_completo")
+      .eq("user_id", user.id);
+
+    if (error || !perfiles || perfiles.length === 0) {
+      setFeedback("No encontramos un perfil asociado a este usuario.");
+      return false;
+    }
+
+    router.push(perfiles[0].perfil_completo ? "/bienvenida" : "/setup");
+    return true;
+  };
+
+  // Acceso principal con Google: el token llega aquí sin salir de la web.
+  const handleGoogleIdToken = async (token: string, nonce: string) => {
+    if (loading || googleLoading) return;
+    setGoogleLoading(true);
+    setFeedback("");
+    setCanResend(false);
+
+    const { error } = await supabase.auth.signInWithIdToken({ provider: "google", token, nonce });
+    if (error) {
+      setFeedback("No pudimos completar el acceso con Google. Inténtalo de nuevo o entra con tu correo.");
+      setGoogleLoading(false);
+      return;
+    }
+    if (!(await routeAfterSignIn())) setGoogleLoading(false);
+  };
+
+  // Alternativa por redirección, si Google Identity Services no llega a cargar.
   const handleGoogleSignIn = async () => {
     if (loading || googleLoading) return;
     setGoogleLoading(true);
@@ -147,26 +186,7 @@ export default function LoginForm() {
       return;
     }
 
-    const {
-      data: { user },
-    } = await supabase.auth.getUser();
-
-    if (user) {
-      const { data: perfiles, error: perfilError } = await supabase
-        .from("perfiles")
-        .select("perfil_completo")
-        .eq("user_id", user.id);
-
-      if (perfilError || !perfiles || perfiles.length === 0) {
-        setFeedback("No encontramos un perfil asociado a este usuario.");
-        setLoading(false);
-        return;
-      }
-
-      const perfil = perfiles[0];
-      router.push(perfil.perfil_completo ? "/bienvenida" : "/setup");
-    }
-
+    await routeAfterSignIn();
     setLoading(false);
   };
 
@@ -196,23 +216,35 @@ export default function LoginForm() {
       className="flex flex-col gap-5"
       aria-label="Formulario de inicio de sesión"
     >
-      <button
-        type="button"
-        onClick={handleGoogleSignIn}
+      <GoogleSignInButton
+        onIdToken={(token, nonce) => void handleGoogleIdToken(token, nonce)}
         disabled={loading || googleLoading}
-        data-google-sign-in
-        className="flex min-h-12 items-center justify-center gap-3 rounded-xl border border-stone-300 bg-white px-4 py-3 text-sm font-semibold text-stone-800 transition hover:bg-stone-50 disabled:cursor-not-allowed disabled:opacity-60"
-      >
-        {googleLoading ? <Loader2 className="h-5 w-5 animate-spin" aria-hidden="true" /> : (
-          <svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true">
-            <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5Z" />
-            <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6C44.4 38.03 46.98 31.87 46.98 24.55Z" />
-            <path fill="#FBBC05" d="M10.53 28.59A14.41 14.41 0 0 1 9.75 24c0-1.59.27-3.13.78-4.59l-7.98-6.19A23.87 23.87 0 0 0 0 24c0 3.87.93 7.53 2.56 10.78l7.97-6.19Z" />
-            <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.91-5.8l-7.73-6c-2.15 1.45-4.92 2.3-8.18 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48Z" />
-          </svg>
-        )}
-        <span aria-live="polite">{googleLoading ? "Abriendo Google…" : "Continuar con Google"}</span>
-      </button>
+        fallback={
+          <button
+            type="button"
+            onClick={handleGoogleSignIn}
+            disabled={loading || googleLoading}
+            data-google-sign-in
+            className="flex min-h-12 w-full items-center justify-center gap-3 rounded-xl border border-stone-300 bg-white px-4 py-3 text-sm font-semibold text-stone-800 transition hover:bg-stone-50 disabled:cursor-not-allowed disabled:opacity-60"
+          >
+            {googleLoading ? <Loader2 className="h-5 w-5 animate-spin" aria-hidden="true" /> : (
+              <svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true">
+                <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5Z" />
+                <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6C44.4 38.03 46.98 31.87 46.98 24.55Z" />
+                <path fill="#FBBC05" d="M10.53 28.59A14.41 14.41 0 0 1 9.75 24c0-1.59.27-3.13.78-4.59l-7.98-6.19A23.87 23.87 0 0 0 0 24c0 3.87.93 7.53 2.56 10.78l7.97-6.19Z" />
+                <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.91-5.8l-7.73-6c-2.15 1.45-4.92 2.3-8.18 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48Z" />
+              </svg>
+            )}
+            <span aria-live="polite">{googleLoading ? "Abriendo Google…" : "Continuar con Google"}</span>
+          </button>
+        }
+      />
+      {googleLoading && (
+        <p role="status" className="-mt-2 flex items-center justify-center gap-2 text-xs text-rose-500">
+          <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+          Entrando con Google…
+        </p>
+      )}
       <div data-auth-divider className="flex items-center gap-3 text-xs text-rose-500">
         <span className="h-px flex-1 bg-current opacity-20" aria-hidden="true" />
         <span>o con tu correo</span>
