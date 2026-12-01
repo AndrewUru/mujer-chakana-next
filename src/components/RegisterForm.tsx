@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 import { supabase } from "@/lib/supabaseClient";
 import { authErrorMessage } from "@/lib/authErrors";
 import { Loader2, AlertCircle, MailCheck } from "lucide-react";
@@ -309,6 +310,12 @@ export default function RegisterForm() {
           "Registrarme gratis"
         )}
       </motion.button>
+
+      <p className="text-center text-xs leading-relaxed opacity-75">
+        Al registrarte aceptas las{" "}
+        <Link href="/condiciones" className="underline underline-offset-2">condiciones del servicio</Link>{" "}
+        y la <Link href="/privacidad" className="underline underline-offset-2">política de privacidad</Link>.
+      </p>
 
       <AnimatePresence>
         {feedback && (

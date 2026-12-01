@@ -35,7 +35,7 @@ export default function LoginPage() {
             <p>Inicia sesión para continuar tu recorrido.</p>
           </div>
           <LoginForm />
-          <p className={styles.note}>Con Google puedes entrar o crear tu cuenta en un paso. Si te registraste con contraseña, confirma primero tu correo.</p>
+          <p className={styles.note}>Con Google puedes entrar o crear tu cuenta en un paso. Si te registraste con contraseña, confirma primero tu correo. Al crear tu cuenta aceptas las <Link href="/condiciones">condiciones del servicio</Link> y la <Link href="/privacidad">política de privacidad</Link>.</p>
         </section>
       </div>
 

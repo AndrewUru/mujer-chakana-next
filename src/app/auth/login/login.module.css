@@ -26,6 +26,7 @@
 .panelHeading h2 { margin: .8rem 0; font: 600 clamp(2.8rem,4vw,4rem)/.96 var(--font-display),Georgia,serif; letter-spacing: -.035em; }
 .panelHeading p,.note { color: #dcc4ce; font-size: .75rem; line-height: 1.7; }
 .note { margin: 1.7rem 0 0; padding-top: 1rem; border-top: 1px solid #eab6ca24; font-size: .66rem; }
+.note a { color: #f0c2d4; text-decoration: underline; text-underline-offset: 2px; }
 .panel form label { color: #e7b7ca; letter-spacing: .15em; font-size: .61rem; }
 .panel form input { min-height: 50px; border: 1px solid #edb5cd3d; border-radius: .7rem; background: #160b15a6; color: #fff5ee; box-shadow: none; }
 .panel form input[type=password],.panel form input#password { padding-right: 3.4rem; }

@@ -24,4 +24,4 @@ export const privateMetadata: Metadata = {
   alternates: { canonical: null },
 };
 
-export const publicPages = ["/", "/manual", "/recursos", "/suscripcion", "/privacidad"] as const;
+export const publicPages = ["/", "/manual", "/recursos", "/suscripcion", "/privacidad", "/condiciones"] as const;
