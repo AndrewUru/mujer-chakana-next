@@ -438,18 +438,39 @@
     radial-gradient(circle at center, color-mix(in srgb, var(--element-accent) 22%, #4b102b) 0%, #210711 44%, #110309 100%);
 }
 
-.departure > div {
+/* El cruce del umbral: lienzo WebGL a pantalla completa con un destello al atravesar. */
+.threshold {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.thresholdCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.thresholdFlash {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background: radial-gradient(circle at center, #fff8f0 0%, color-mix(in srgb, var(--element-accent) 70%, transparent) 22%, transparent 62%);
+}
+
+/* El mensaje queda bajo el emblema para no taparlo mientras se forma. */
+.departureCopy {
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  right: 0;
+  bottom: clamp(2.5rem, 11vh, 7rem);
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
-}
-
-.departure svg {
-  width: 2.1rem;
-  height: 2.1rem;
-  margin-bottom: 1rem;
-  color: var(--element-accent);
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.7);
 }
 
 .departure p {
@@ -574,4 +595,11 @@
 @media (prefers-reduced-motion: reduce) {
   .orbitOuter, .orbitInner, .loadingOrbit { animation: none; }
   .enterButton, .pauseButton, .stageList li { transition: none; }
+}
+
+/* Sin la escena (movimiento reducido), el mensaje vuelve al centro. */
+.departure:not(:has(.threshold)) .departureCopy {
+  top: 0;
+  bottom: 0;
+  justify-content: center;
 }

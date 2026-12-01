@@ -1,9 +1,10 @@
 "use client";
 
 import Image from "next/image";
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useCallback, useEffect, useMemo, useState, type CSSProperties } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
   ArrowRight,
@@ -23,9 +24,13 @@ import { supabase } from "@/lib/supabaseClient";
 import BrandLogo from "@/components/ui/BrandLogo";
 import { experienceAt } from "@/lib/experience";
 import { loadExperience } from "@/lib/experience-store";
+import { THRESHOLD_DURATION, THRESHOLD_EMBLEM } from "./threshold";
 import styles from "./bienvenida.module.css";
 
-const DEPARTURE_MS = 920;
+const ThresholdScene = dynamic(() => import("./ThresholdScene"), { ssr: false });
+
+// Margen sobre la duración del cruce: si la escena no avisa (pestaña oculta, GPU lenta), se entra igual.
+const DEPARTURE_SAFETY_MS = THRESHOLD_DURATION + 2500;
 
 interface WelcomeContext {
   name: string;
@@ -98,14 +103,26 @@ export default function BienvenidaPage() {
     );
   }, [context.startDate]);
 
+  const navigated = useRef(false);
+  const goToDashboard = useCallback(() => {
+    if (navigated.current) return;
+    navigated.current = true;
+    router.push("/dashboard");
+  }, [router]);
+
+  // Con movimiento, la escena del umbral avisa al terminar; el temporizador solo es una red.
   const enterDashboard = useCallback(() => {
     if (departing) return;
     setDeparting(true);
-    window.setTimeout(
-      () => router.push("/dashboard"),
-      reduceMotion ? 120 : DEPARTURE_MS,
-    );
-  }, [departing, reduceMotion, router]);
+    window.setTimeout(goToDashboard, reduceMotion ? 120 : DEPARTURE_SAFETY_MS);
+  }, [departing, goToDashboard, reduceMotion]);
+
+  // Deja listos la escena y su emblema mientras se lee la bienvenida.
+  useEffect(() => {
+    if (loading || reduceMotion) return;
+    void import("./ThresholdScene");
+    new window.Image().src = THRESHOLD_EMBLEM;
+  }, [loading, reduceMotion]);
 
   useEffect(() => {
     let active = true;
@@ -324,16 +341,22 @@ export default function BienvenidaPage() {
                 ? { opacity: 1 }
                 : { clipPath: "circle(150% at 50% 50%)" }
             }
-            transition={{ duration: reduceMotion ? 0.1 : 0.9, ease: [0.76, 0, 0.24, 1] }}
+            transition={{ duration: reduceMotion ? 0.1 : 0.7, ease: [0.76, 0, 0.24, 1] }}
           >
+            {!reduceMotion && <ThresholdScene accent={element.accent} onComplete={goToDashboard} />}
             <motion.div
-              initial={{ opacity: 0, scale: 0.92 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ delay: reduceMotion ? 0 : 0.34, duration: 0.35 }}
+              className={styles.departureCopy}
+              role="status"
+              initial={{ opacity: 0, y: 14 }}
+              animate={reduceMotion ? { opacity: 1, y: 0 } : { opacity: [0, 1, 1, 0], y: [14, 0, 0, -10] }}
+              transition={
+                reduceMotion
+                  ? { duration: 0.2 }
+                  : { duration: 1.6, delay: 0.55, times: [0, 0.25, 0.75, 1], ease: "easeInOut" }
+              }
             >
-              <Moon aria-hidden="true" />
               <p>Tu espacio está listo</p>
-              <span>Entrando a tu día cíclico</span>
+              <span>Cruzando tu umbral</span>
             </motion.div>
           </motion.div>
         ) : null}
