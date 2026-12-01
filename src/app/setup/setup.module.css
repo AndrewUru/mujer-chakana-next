@@ -4,24 +4,24 @@
 .nav { max-width: 80rem; margin: auto; display: flex; justify-content: space-between; gap: 1rem; }
 .nav a { display: inline-flex; align-items: center; gap: .5rem; font-size: .75rem; color: #f0d3de; text-decoration: none; }
 .nav span { color: #c5a0b2; }
-.layout { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,.95fr); align-items: start; gap: clamp(3rem,8vw,8rem); max-width: 76rem; margin: 4.5rem auto 0; }
+.layout { display: grid; grid-template-columns: minmax(0,.9fr) minmax(0,1.1fr); align-items: start; gap: clamp(2.5rem,6vw,6rem); max-width: 76rem; margin: 3.5rem auto 0; }
 .eyebrow { color: #dfa9bf; font-size: .62rem; font-weight: 800; letter-spacing: .19em; text-transform: uppercase; }
-.story h1 { margin: 1.5rem 0; font: 600 clamp(3.5rem,6vw,6.5rem)/.94 var(--font-display),Georgia,serif; letter-spacing: -.045em; }
+.story h1 { margin: 1.2rem 0; font: 600 clamp(3.2rem,5.2vw,5.4rem)/.94 var(--font-display),Georgia,serif; letter-spacing: -.045em; }
 .page em { color: #eab0c7; }
 .intro { max-width: 28rem; color: #dfc7d1; font-size: .88rem; line-height: 1.85; }
-.summary { margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid #f1bfd233; }
+.summary { margin-top: 2rem; padding-top: 1.3rem; border-top: 1px solid #f1bfd233; }
 .identity { display: flex; gap: 1rem; align-items: center; }
 .identity img { width: 64px; height: 64px; object-fit: cover; border-radius: 50%; }
 .identity div { min-width: 0; }
 .identity h2 { margin: .25rem 0; font: 600 1.8rem var(--font-display),Georgia,serif; overflow-wrap: anywhere; }
 .identity p { margin: 0; color: #d3b4c2; font-size: .75rem; overflow-wrap: anywhere; }
 .summary span { display: block; color: #cfa8bb; font-size: .57rem; letter-spacing: .13em; text-transform: uppercase; }
-.detail { display: flex; align-items: center; gap: 1rem; padding: 1.6rem 0; margin-top: .5rem; border-bottom: 1px solid #f1bfd22b; }
+.detail { display: flex; align-items: center; gap: 1rem; padding: 1.2rem 0; margin-top: .5rem; border-bottom: 1px solid #f1bfd22b; }
 .detail svg { color: #dfadbf; }
 .summary strong { display: block; margin-top: .4rem; font-size: .85rem; font-weight: 600; }
-.subscription { display: flex; justify-content: space-between; gap: 1rem; align-items: center; padding-top: 1.5rem; }
+.subscription { display: flex; justify-content: space-between; gap: 1rem; align-items: center; padding-top: 1.2rem; }
 .subscription a { display: inline-flex; gap: .3rem; align-items: center; color: #f1bdd3; font-size: .72rem; text-decoration: none; }
-.footnote { margin-top: 2.5rem; color: #c7a4b5; font: italic 1.1rem var(--font-display),Georgia,serif; }
+.footnote { margin-top: 1.8rem; color: #c7a4b5; font: italic 1.1rem var(--font-display),Georgia,serif; }
 .panel { min-width: 0; padding: clamp(1.4rem,3vw,2.8rem); border: 1px solid #e8b4ca3d; border-radius: 1.5rem; background: linear-gradient(145deg,#4d2b3cb3,#241420e8); backdrop-filter: blur(22px); box-shadow: 0 25px 80px #0003; }
 .panel h2 { margin: 1rem 0 .6rem; font: 600 clamp(2.5rem,4vw,3.8rem)/1 var(--font-display),Georgia,serif; letter-spacing: -.035em; }
 .panelIntro,.loading { color: #dfc7d1; font-size: .8rem; line-height: 1.7; }
@@ -36,3 +36,16 @@
 .session button:hover { background: #f1bfd214; }
 .session button:disabled { opacity: .6; cursor: progress; }
 .session button:focus-visible { outline: 2px solid #f5c3da; outline-offset: 3px; }
+
+/* La columna de la izquierda acompaña al formulario mientras se recorre. */
+@media (min-width: 801px) and (min-height: 760px) {
+  .story { position: sticky; top: 2rem; }
+}
+
+/* Accesos a las demás secciones del espacio personal. */
+.shortcuts { margin-top: 1.5rem; padding-top: 1.3rem; border-top: 1px solid #f1bfd22b; }
+.shortcuts > span { display: block; margin-bottom: .75rem; color: #cfa8bb; font-size: .57rem; letter-spacing: .13em; text-transform: uppercase; }
+.shortcuts div { display: flex; flex-wrap: wrap; gap: .45rem; }
+.shortcuts a { display: inline-flex; align-items: center; min-height: 36px; padding: 0 .85rem; border: 1px solid #f1bfd233; border-radius: 99px; color: #f0d3de; font-size: .72rem; text-decoration: none; transition: background .2s, border-color .2s; }
+.shortcuts a:hover { border-color: #f1bfd266; background: #f1bfd214; }
+@media (prefers-reduced-motion: reduce) { .shortcuts a { transition: none; } }
