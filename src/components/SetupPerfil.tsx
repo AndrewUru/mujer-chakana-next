@@ -5,7 +5,7 @@ import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { ArrowRight } from "lucide-react";
 import { supabase } from "@/lib/supabaseClient";
-import { defaultPreferences, LIFE_PATHS, REALMS, localDate, type ExperiencePreferences, type CycleMode, type LifePath, type Realm } from "@/lib/experience";
+import { defaultPreferences, getJourneyStart, LIFE_PATHS, REALMS, localDate, type ExperiencePreferences, type CycleMode, type LifePath, type Realm } from "@/lib/experience";
 import { loadExperience } from "@/lib/experience-store";
 import styles from "./SetupPerfil.module.css";
 import AvatarUploader from "./AvatarUploader";
@@ -101,13 +101,14 @@ export default function SetupPerfil() {
     if (!available) { fail("La configuración ampliada todavía no está disponible. Inténtalo después de la actualización."); return; }
     if (preferences.modalidad !== "lunar" && !preferences.consentimiento_corporal) { fail("Confirma que deseas guardar voluntariamente la información de tu ciclo.", 1); return; }
     if (preferences.inicio_menstrual && preferences.inicio_menstrual > today()) { fail("Elige hoy o un día anterior.", 1, "fecha"); return; }
-    if (preferences.recorrido_inicio && preferences.recorrido_inicio > today()) { fail("Elige hoy o un día anterior.", 2, "fecha"); return; }
+    const journeyStart = getJourneyStart(preferences);
+    if (journeyStart && journeyStart > today()) { fail("Elige hoy o un día anterior.", 2, "fecha"); return; }
     if (preferences.duracion_ciclo !== null && (!Number.isInteger(preferences.duracion_ciclo) || preferences.duracion_ciclo < 15 || preferences.duracion_ciclo > 120)) { fail("Introduce una duración entre 15 y 120 días, o deja el campo vacío.", 1); return; }
     setSaving(true);
     try {
       const { error } = await supabase.rpc("guardar_experiencia", {
         p_nombre: username, p_avatar: avatarUrl,
-        p_preferencias: { ...preferences, recorrido_inicio: preferences.recorrido_inicio || today() },
+        p_preferencias: { ...preferences, recorrido_inicio: journeyStart || today() },
       });
       if (error) { fail("No pudimos guardar tu experiencia. Comprueba la conexión e inténtalo de nuevo."); return; }
     } catch { fail("No pudimos conectar. Tus cambios aún no se han guardado."); return; }
@@ -239,7 +240,7 @@ export default function SetupPerfil() {
                 <input id="cycle-length" type="number" min="15" max="120" value={preferences.duracion_ciclo ?? ""} onChange={e => patch({ duracion_ciclo: e.target.value ? Number(e.target.value) : null })} className={styles.input} />
               </div>
             </div>
-            <p className={styles.help}>Puedes corregir la fecha si tu ciclo se adelanta o retrasa. Tu recorrido de 28 Lunas se conserva.</p>
+            <p className={styles.help}>Contamos desde la fecha que indiques: si empezaste el día 1 y hoy es día 4, verás el día 4. El recorrido de 28 Lunas se sincroniza con ese inicio.</p>
             <label className={styles.check}><input type="checkbox" checked={preferences.ciclo_irregular} onChange={e => patch({ ciclo_irregular: e.target.checked })} />Mi ciclo es irregular o prefiero no estimarlo</label>
             <label htmlFor="declared-phase">Tu momento de hoy <span>(opcional)</span></label>
             <select id="declared-phase" className={styles.input} value={preferences.fase_declarada_fecha === localDate() ? preferences.fase_declarada || "" : ""} onChange={e => patch({ fase_declarada: (e.target.value || null) as Realm | null, fase_declarada_fecha: e.target.value ? localDate() : null })}>
@@ -260,8 +261,8 @@ export default function SetupPerfil() {
         <label htmlFor="intention">Mi intención <span>(opcional)</span></label>
         <textarea id="intention" className={styles.input} maxLength={500} rows={3} value={preferences.intencion} onChange={e => patch({ intencion: e.target.value })} />
         <label htmlFor="journey-start">Inicio del recorrido de 28 Lunas</label>
-        <input id="journey-start" type="date" max={today()} className={styles.input} value={preferences.recorrido_inicio || ""} onChange={e => patch({ recorrido_inicio: e.target.value || null })} aria-invalid={notice?.field === "fecha" && step === 2} />
-        <p className={styles.help}>Un recorrido simbólico independiente de la Luna y de tu ciclo corporal. Si lo dejas vacío, comenzará hoy.</p>
+        <input id="journey-start" type="date" max={today()} className={styles.input} value={getJourneyStart(preferences) || ""} readOnly={bodyTracking && Boolean(preferences.inicio_menstrual)} onChange={e => patch({ recorrido_inicio: e.target.value || null })} aria-describedby="journey-start-help" aria-invalid={notice?.field === "fecha" && step === 2} />
+        <p id="journey-start-help" className={styles.help}>{bodyTracking && preferences.inicio_menstrual ? "Usamos el inicio que indicaste en Tu ciclo. Para corregirlo, cambia esa fecha; guardar el perfil no vuelve a empezar en el día 1." : "Elige cuándo comienza tu recorrido simbólico de 28 Lunas. Si lo dejas vacío, comenzará hoy."}</p>
       </section>
 
       <div className={styles.footer}>

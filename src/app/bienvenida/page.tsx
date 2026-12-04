@@ -22,7 +22,7 @@ import {
 import type { LucideIcon } from "lucide-react";
 import { supabase } from "@/lib/supabaseClient";
 import BrandLogo from "@/components/ui/BrandLogo";
-import { experienceAt } from "@/lib/experience";
+import { experienceAt, getJourneyStart } from "@/lib/experience";
 import { loadExperience } from "@/lib/experience-store";
 import { THRESHOLD_DURATION, THRESHOLD_EMBLEM } from "./threshold";
 import styles from "./bienvenida.module.css";
@@ -162,7 +162,7 @@ export default function BienvenidaPage() {
       if (active) {
         setContext({
           name: profile?.display_name || user.user_metadata?.display_name || "",
-          startDate: preferences.recorrido_inicio,
+          startDate: getJourneyStart(preferences),
           cycleDay,
           archetype: archetypeResult.data?.arquetipo ?? null,
           element: archetypeResult.data?.elemento ?? null,

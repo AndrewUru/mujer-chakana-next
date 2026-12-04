@@ -10,7 +10,7 @@ function load(file) {
   mod._compile(ts.transpileModule(fs.readFileSync(filename,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2020}}).outputText,filename);
   return mod.exports;
 }
-const { journeyAt, bodyAt, experienceAt, defaultPreferences, REALMS, LIFE_PATHS, lunarRealm, lunarPresenceDay, localDate, resourceMatchesRealm, dateOrdinal } = load('src/lib/experience.ts');
+const { journeyAt, bodyAt, experienceAt, getJourneyStart, defaultPreferences, REALMS, LIFE_PATHS, lunarRealm, lunarPresenceDay, localDate, resourceMatchesRealm, dateOrdinal } = load('src/lib/experience.ts');
 test('journey counts calendar days across DST, leap days and rollovers', () => {
   assert.equal(journeyAt('2026-03-28','2026-03-30').day,3);
   assert.equal(journeyAt('2024-02-28','2024-03-01').day,3);
@@ -28,12 +28,56 @@ test('local date uses the chosen timezone without changing the astronomical inst
   assert.equal(a.lunar.phase,b.lunar.phase);
   assert.notEqual(a.journey.day,b.journey.day);
 });
-test('changing period or mode never resets the independent journey', () => {
-  const base = {...defaultPreferences('2026-11-01'),recorrido_inicio:'2026-11-05'};
-  const now = new Date('2026-11-29T12:00:00Z');
-  for (const modalidad of ['lunar','menstrual','ambos']) {
-    assert.deepEqual(experienceAt({...base, modalidad, inicio_menstrual:'2026-11-27'},now).journey,experienceAt(base,now).journey);
+test('a cycle starting on the first shows day four on the fourth, even with a stale journey date', () => {
+  const now = new Date('2026-12-04T12:00:00Z');
+  for (const modalidad of ['menstrual','ambos']) {
+    for (const recorrido_inicio of [null, '2026-12-04', '2026-11-10']) {
+      const prefs = {...defaultPreferences('2026-12-01'), modalidad, recorrido_inicio};
+      const current = experienceAt(prefs,now);
+      assert.equal(getJourneyStart(prefs),'2026-12-01');
+      assert.equal(current.body.day,4);
+      assert.equal(current.journey.day,4);
+      assert.equal(current.activeDay,4);
+      assert.equal(experienceAt({...prefs,inicio_menstrual:'2026-12-02'},now).activeDay,3);
+      assert.equal(experienceAt(prefs,new Date('2026-12-05T12:00:00Z')).activeDay,5);
+    }
   }
+});
+test('lunar mode and profiles without a cycle date retain their chosen journey', () => {
+  const now = new Date('2026-12-04T12:00:00Z');
+  for (const modalidad of ['lunar','menstrual','ambos']) {
+    const prefs = {...defaultPreferences(),modalidad,recorrido_inicio:'2026-12-02'};
+    assert.equal(getJourneyStart(prefs),'2026-12-02');
+    assert.equal(experienceAt(prefs,now).journey.day,3);
+  }
+  const lunar = {...defaultPreferences('2026-12-01'),modalidad:'lunar',recorrido_inicio:'2026-12-02'};
+  const current = experienceAt(lunar,now);
+  assert.equal(getJourneyStart(lunar),'2026-12-02');
+  assert.equal(current.activeDay,current.lunarDay);
+  assert.equal(current.body.day,null);
+});
+test('cycle days count calendar dates across month boundaries and daylight saving time', () => {
+  for (const [start, now, expected] of [
+    ['2026-11-30','2026-12-04T12:00:00Z',5],
+    ['2026-03-28','2026-03-30T12:00:00Z',3],
+    ['2024-02-28','2024-03-01T12:00:00Z',3],
+  ]) {
+    const prefs = {...defaultPreferences(start),recorrido_inicio:null};
+    assert.equal(experienceAt(prefs,new Date(now)).activeDay,expected);
+  }
+  const prefs = {...defaultPreferences('2026-12-01'),zona_horaria:'America/Mexico_City'};
+  assert.equal(experienceAt(prefs,new Date('2026-12-04T00:30:00Z')).activeDay,3);
+});
+test('declaring a phase preserves elapsed days; symbolic rounds never reset the body count', () => {
+  const prefs = {...defaultPreferences('2026-12-01'),fase_declarada:'Agua',fase_declarada_fecha:'2026-12-04'};
+  const current = experienceAt(prefs,new Date('2026-12-04T12:00:00Z'));
+  assert.equal(current.body.day,4);
+  assert.equal(current.body.source,'declarado');
+  assert.equal(current.activeDay,4);
+  const later = experienceAt(prefs,new Date('2026-12-29T12:00:00Z'));
+  assert.equal(later.body.day,29);
+  assert.equal(later.journey.day,1);
+  assert.equal(later.journey.round,2);
 });
 test('no body phase is invented from missing dates, irregular cycles or elapsed periods', () => {
   const prefs = {...defaultPreferences('2026-11-01'),duracion_ciclo:30};

@@ -18,7 +18,7 @@ import QuickNav from "@/components/QuickNav";
 import { useToast } from "@/components/Toast";
 import WeeklyArchetypes from "@/components/WeeklyArchetypes";
 import ExperienceSummary from "@/components/ExperienceSummary";
-import { defaultPreferences, experienceAt, localDate, type ExperiencePreferences } from "@/lib/experience";
+import { defaultPreferences, experienceAt, getJourneyStart, localDate, type ExperiencePreferences } from "@/lib/experience";
 import { loadExperience } from "@/lib/experience-store";
 import { GlassCard, PrimaryAction } from "@/components/ui/AppPrimitives";
 import BrandLogo from "@/components/ui/BrandLogo";
@@ -154,7 +154,8 @@ export default function DashboardPage() {
     setPreferences(experience);
     const current = experienceAt(experience);
     const cycleDay = current.activeDay;
-    const startDate = experience.recorrido_inicio ? new Date(`${experience.recorrido_inicio}T00:00:00`) : null;
+    const journeyStart = getJourneyStart(experience);
+    const startDate = journeyStart ? new Date(`${journeyStart}T00:00:00`) : null;
     const endDate = startDate ? new Date(startDate) : null;
     if (endDate) endDate.setDate(endDate.getDate() + TOTAL_CYCLE_DAYS - 1);
     setDay(cycleDay ?? 1);

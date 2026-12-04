@@ -6,6 +6,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, BookOpen } from "lucide-react";
 import { loadExperience } from "@/lib/experience-store";
+import { getJourneyStart } from "@/lib/experience";
 import styles from "./registros.module.css";
 import DiaryDownload from "@/components/DiaryDownload";
 import RitmoPorFase from "@/components/RitmoPorFase";
@@ -83,7 +84,7 @@ export default function RegistroPage() {
       ]);
 
       const { preferences } = await loadExperience(supabase, user.id, perfil?.fecha_inicio ?? null);
-      setFechaInicio(preferences.recorrido_inicio);
+      setFechaInicio(getJourneyStart(preferences));
       setArquetipos(Object.fromEntries((dias ?? []).map((dia) => [dia.dia_ciclo, dia])));
 
       if (error) {

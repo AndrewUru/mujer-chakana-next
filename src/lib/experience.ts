@@ -57,13 +57,19 @@ export function defaultPreferences(legacyStart: string | null = null): Experienc
     duracion_ciclo: null, ciclo_irregular: false, fase_declarada: null, fase_declarada_fecha: null,
     recorrido_inicio: legacyStart, camino: null, intencion: "", zona_horaria: "Europe/Madrid", consentimiento_corporal: false };
 }
+/** El recorrido acompaña al ciclo indicado, también en perfiles guardados antes de esta regla. */
+export function getJourneyStart(preferences: ExperiencePreferences): string | null {
+  return preferences.modalidad !== "lunar" && preferences.inicio_menstrual
+    ? preferences.inicio_menstrual
+    : preferences.recorrido_inicio;
+}
 export function bodyAt(preferences: ExperiencePreferences, today: string) {
   if (preferences.modalidad === "lunar") return { day: null, realm: null, source: "desactivado" as const };
-  if (preferences.fase_declarada && preferences.fase_declarada_fecha === today)
-    return { day: null, realm: preferences.fase_declarada, source: "declarado" as const };
   const start = dateOrdinal(preferences.inicio_menstrual), date = dateOrdinal(today);
   const length = preferences.duracion_ciclo;
   const day = start !== null && date !== null && date >= start ? date - start + 1 : null;
+  if (preferences.fase_declarada && preferences.fase_declarada_fecha === today)
+    return { day, realm: preferences.fase_declarada, source: "declarado" as const };
   // Never roll over an unconfirmed period or estimate ovulation from a date.
   if (preferences.ciclo_irregular || !length || !day || day > length)
     return { day, realm: null, source: "desconocido" as const };
@@ -74,7 +80,7 @@ export function experienceAt(preferences: ExperiencePreferences, now = new Date(
   const lunar = phase(now);
   const moonRealm = lunarRealm(lunar.phase);
   const body = bodyAt(preferences, today);
-  const journey = journeyAt(preferences.recorrido_inicio, today);
+  const journey = journeyAt(getJourneyStart(preferences), today);
   const lunarDay = lunarPresenceDay(lunar.phase);
   return { today, lunar, moonRealm, lunarDay, body, journey, activeDay: preferences.modalidad === "lunar" ? lunarDay : journey?.day ?? null, recommendedRealm: body.realm ?? moonRealm };
 }
