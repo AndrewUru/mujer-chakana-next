@@ -2,6 +2,68 @@
 import { useEffect, useRef } from "react";
 import * as THREE from "three";
 
+const vertexShader = `
+  varying vec2 vUv;
+  void main() {
+    vUv = uv;
+    gl_Position = vec4(position.xy, 0.0, 1.0);
+  }
+`;
+
+const fragmentShader = `
+  uniform float uTime;
+  uniform float uAspect;
+  uniform vec2 uPointer;
+  uniform vec3 uTint;
+  varying vec2 vUv;
+
+  float hash(vec2 p) {
+    return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453);
+  }
+
+  float noise(vec2 p) {
+    vec2 cell = floor(p);
+    vec2 f = fract(p);
+    f = f * f * (3.0 - 2.0 * f);
+    return mix(mix(hash(cell), hash(cell + vec2(1.0, 0.0)), f.x),
+               mix(hash(cell + vec2(0.0, 1.0)), hash(cell + vec2(1.0)), f.x), f.y);
+  }
+
+  float cloudNoise(vec2 p) {
+    float value = 0.0;
+    float weight = 0.55;
+    mat2 turn = mat2(0.8, -0.6, 0.6, 0.8);
+    for (int i = 0; i < 4; i++) {
+      value += noise(p) * weight;
+      p = turn * p * 2.03 + vec2(3.1, 1.7);
+      weight *= 0.5;
+    }
+    return value;
+  }
+
+  void main() {
+    vec2 uv = vUv;
+    vec2 p = (uv - 0.5) * vec2(uAspect, 1.0);
+    p += uPointer * 0.015;
+    // Two drifting layers give soft cloud banks depth without particles or textures.
+    vec2 drift = vec2(uTime * 0.022, uTime * 0.006);
+    float broad = cloudNoise(p * 3.2 - drift + vec2(2.4, 7.1));
+    float detail = cloudNoise(p * 7.0 - drift * 1.4 + broad * 1.6);
+    float density = smoothstep(0.38, 0.78, broad * 0.7 + detail * 0.3);
+    float upperDistance = (uv.y - 0.72 - sin(uv.x * 5.0 + uTime * 0.018) * 0.07) / 0.17;
+    float lowerDistance = (uv.y - 0.27 - cos(uv.x * 4.0 - uTime * 0.015) * 0.06) / 0.14;
+    float upper = exp(-upperDistance * upperDistance);
+    float lower = exp(-lowerDistance * lowerDistance);
+    float banks = max(upper, lower * 0.85);
+    float rim = 1.0 - smoothstep(0.37, 0.69, length((uv - 0.5) * vec2(1.0, 0.95)));
+    float moonClearance = mix(0.2, 1.0, smoothstep(0.13, 0.30, length(uv - 0.5)));
+    float alpha = density * banks * rim * moonClearance * 0.76;
+    vec3 shade = mix(uTint * 0.48, mix(uTint, vec3(1.0), 0.38), smoothstep(0.35, 0.72, detail));
+    gl_FragColor = vec4(shade, alpha);
+    #include <colorspace_fragment>
+  }
+`;
+
 export default function MoonboardScene({ week, paused }: { week: number; paused: boolean }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const settings = useRef({ week, paused });
@@ -14,31 +76,28 @@ export default function MoonboardScene({ week, paused }: { week: number; paused:
     try { renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: false, powerPreference: "low-power" }); }
     catch { canvas.hidden = true; return; }
     canvas.hidden = false;
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
     const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(40, 1, .1, 40);
-    camera.position.z = 8;
-    const field = new THREE.Group(); scene.add(field);
-    const geometry = new THREE.BufferGeometry();
-    const count = window.innerWidth < 700 ? 260 : 600;
-    const positions = new Float32Array(count * 3);
-    for (let i = 0; i < count; i++) {
-      const angle = i * 2.399963;
-      const radius = .9 + Math.sqrt(i / count) * 3.8;
-      positions.set([Math.cos(angle) * radius, Math.sin(angle) * radius, Math.sin(i * 17.7) * 1.5], i * 3);
-    }
-    geometry.setAttribute("position", new THREE.BufferAttribute(positions, 3));
-    const material = new THREE.PointsMaterial({ color: "#c1cddb", size: .018, transparent: true, opacity: .6, depthWrite: false });
-    field.add(new THREE.Points(geometry, material));
-    const rings = Array.from({ length: 3 }, (_, index) => {
-      const geometry = new THREE.BufferGeometry().setFromPoints(Array.from({ length: 160 }, (_, i) => {
-        const angle = i / 160 * Math.PI * 2;
-        return new THREE.Vector3(Math.cos(angle) * (1.7 + index * .3), Math.sin(angle) * (1.7 + index * .3), 0);
-      }));
-      const material = new THREE.LineBasicMaterial({ color: "#c5b8db", transparent: true, opacity: .13, depthWrite: false });
-      const line = new THREE.LineLoop(geometry, material); field.add(line);
-      return { line, geometry, material };
+    const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+    const colors = ["#c6c2e8", "#c7dacb", "#e6cda3", "#dfb9ca"].map(color => new THREE.Color(color));
+    const geometry = new THREE.PlaneGeometry(2, 2);
+    const material = new THREE.ShaderMaterial({
+      uniforms: {
+        uTime: { value: 0 },
+        uAspect: { value: 1 },
+        uPointer: { value: new THREE.Vector2() },
+        uTint: { value: (colors[settings.current.week] ?? colors[0]).clone() },
+      },
+      vertexShader,
+      fragmentShader,
+      transparent: true,
+      depthWrite: false,
+      depthTest: false,
     });
-    let frame = 0, last = 0, time = 0, blendWeek = settings.current.week;
+    const clouds = new THREE.Mesh(geometry, material);
+    clouds.frustumCulled = false;
+    scene.add(clouds);
+    let frame = 0, last = 0, time = 0;
     let visible = true, lost = false;
     const pointer = new THREE.Vector2();
     function render(now: number) {
@@ -49,11 +108,9 @@ export default function MoonboardScene({ week, paused }: { week: number; paused:
       const { paused, week } = settings.current;
       if (!paused) time += dt;
       const blend = paused ? 1 : 1 - Math.exp(-dt * 3);
-      blendWeek = THREE.MathUtils.lerp(blendWeek, week, blend);
-      field.rotation.z = time * .018 + blendWeek * .12;
-      field.rotation.y = THREE.MathUtils.lerp(field.rotation.y, paused ? 0 : pointer.x * .1, blend);
-      field.rotation.x = THREE.MathUtils.lerp(field.rotation.x, paused ? 0 : pointer.y * .08, blend);
-      rings.forEach(({ line }, index) => { line.rotation.x = .45 + index * .45 + Math.sin(time * .15 + blendWeek) * .16; line.rotation.y = blendWeek * .2 + index * .25; });
+      material.uniforms.uTime.value = time;
+      material.uniforms.uTint.value.lerp(colors[week] ?? colors[0], blend);
+      if (!paused) material.uniforms.uPointer.value.lerp(pointer, blend);
       renderer.render(scene, camera);
       if (!paused) frame = requestAnimationFrame(render);
     }
@@ -62,8 +119,8 @@ export default function MoonboardScene({ week, paused }: { week: number; paused:
     const resize = new ResizeObserver(entries => {
       const { width, height } = entries[0].contentRect;
       if (!width || !height) return;
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio, width < 600 ? 1.25 : 1.5));
-      renderer.setSize(width, height, false); camera.aspect = width / height; camera.updateProjectionMatrix(); schedule();
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, width < 600 ? 1 : 1.25));
+      renderer.setSize(width, height, false); material.uniforms.uAspect.value = width / height; schedule();
     });
     resize.observe(canvas);
     const observer = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; cancelAnimationFrame(frame); frame = 0; if (visible) schedule(); });
@@ -81,8 +138,8 @@ export default function MoonboardScene({ week, paused }: { week: number; paused:
     return () => {
       wake.current = null; cancelAnimationFrame(frame); resize.disconnect(); observer.disconnect();
       surface?.removeEventListener("pointermove", move); document.removeEventListener("visibilitychange", visibility); canvas.removeEventListener("webglcontextlost", lostContext);
-      geometry.dispose(); material.dispose(); rings.forEach(ring => { ring.geometry.dispose(); ring.material.dispose(); }); renderer.dispose();
+      geometry.dispose(); material.dispose(); renderer.dispose();
     };
   }, []);
-  return <canvas ref={canvasRef} aria-hidden="true" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", pointerEvents: "none" }} />;
+  return <canvas ref={canvasRef} data-cloud-scene aria-hidden="true" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", pointerEvents: "none" }} />;
 }

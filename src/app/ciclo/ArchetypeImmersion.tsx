@@ -89,6 +89,8 @@ type Props = {
 export default function ArchetypeImmersion({ days, day, today, onChange, onClose }: Props) {
   const dialog = useRef<HTMLDialogElement>(null);
   const stage = useRef<HTMLDivElement>(null);
+  const scene = useRef<HTMLDivElement>(null);
+  const daysRow = useRef<HTMLDivElement>(null);
   const reduceMotion = useReducedMotion();
   const still = Boolean(reduceMotion);
   const [ritualOpen, setRitualOpen] = useState(false);
@@ -107,6 +109,16 @@ export default function ArchetypeImmersion({ days, day, today, onChange, onClose
     const node = dialog.current;
     if (node && !node.open) node.showModal();
   }, []);
+
+  // Al cambiar de día: la escena vuelve arriba y el día actual queda centrado en el recorrido (móvil).
+  useEffect(() => {
+    scene.current?.scrollTo({ top: 0 });
+    const row = daysRow.current;
+    const active = row?.querySelector<HTMLElement>('[aria-current="true"]');
+    if (!row || !active || row.scrollWidth <= row.clientWidth) return;
+    const rowBox = row.getBoundingClientRect(), activeBox = active.getBoundingClientRect();
+    row.scrollTo({ left: row.scrollLeft + activeBox.left - rowBox.left - (rowBox.width - activeBox.width) / 2, behavior: still ? "auto" : "smooth" });
+  }, [current.dia_ciclo, still]);
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
@@ -144,7 +156,7 @@ export default function ArchetypeImmersion({ days, day, today, onChange, onClose
         <button type="button" className={styles.close} onClick={onClose}><X aria-hidden="true" /> Volver al atlas</button>
       </header>
 
-      <div className={styles.scene}>
+      <div className={styles.scene} ref={scene}>
         <div className={styles.stage} ref={stage} onPointerMove={onPointerMove}>
           <span className={styles.bigNumber} aria-hidden="true">{String(current.dia_ciclo).padStart(2, "0")}</span>
           <AnimatePresence mode="wait" initial={false}>
@@ -193,7 +205,7 @@ export default function ArchetypeImmersion({ days, day, today, onChange, onClose
 
       <footer className={styles.rail}>
         <button type="button" className={styles.step} onClick={() => go(-1)} aria-label="Día anterior"><ArrowLeft aria-hidden="true" /></button>
-        <div className={styles.days} role="group" aria-label="Días del ciclo">
+        <div className={styles.days} ref={daysRow} role="group" aria-label="Días del ciclo">
           {days.map(item => (
             <button key={item.id} type="button" aria-label={`Día ${item.dia_ciclo}: ${item.arquetipo}${item.dia_ciclo === today ? " (hoy)" : ""}`}
               aria-current={item.dia_ciclo === current.dia_ciclo ? "true" : undefined} data-today={item.dia_ciclo === today}

@@ -1,6 +1,6 @@
 .dialog {
   position: fixed; inset: 0; z-index: 100;
-  display: none; grid-template-rows: auto minmax(0, 1fr) auto;
+  display: none; grid-template-rows: auto minmax(0, 1fr) auto; grid-template-columns: minmax(0, 1fr);
   width: 100%; max-width: none; height: 100dvh; max-height: none;
   margin: 0; padding: 0; border: 0; overflow: hidden;
   color: #fff7ef; background: #0f0509;
@@ -133,14 +133,25 @@
 .dialog :is(button, a, input):focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
 @media (max-width: 900px) {
-  .dialog { overflow-y: auto; grid-template-rows: auto auto auto; }
-  .landscape, .shade, .atmosphere { position: fixed; }
-  .scene { grid-template-columns: 1fr; gap: 0; }
+  /* Solo se desplaza la escena: el recorrido queda fijo abajo y nunca tapa el texto. */
+  .scene { grid-template-columns: 1fr; gap: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; }
+  .scene::-webkit-scrollbar { display: none; }
   .stage { height: 46dvh; }
   .portrait { height: 100%; width: auto; max-width: 100%; }
   .bigNumber { font-size: 6.5rem; }
   .panel { overflow: visible; padding: 1rem 0 1.5rem; }
-  .rail { position: sticky; bottom: 0; background: linear-gradient(transparent, rgba(15, 5, 9, .94) 38%); }
+  .rail {
+    gap: .5rem; padding-top: .55rem; border-top: 1px solid rgba(255, 255, 255, .1);
+    background: rgba(15, 5, 9, .92); backdrop-filter: blur(12px);
+  }
+  /* Los 28 días se desplazan en horizontal, con zonas táctiles de 28 × 44 px. */
+  .days {
+    justify-content: flex-start; overflow-x: auto; padding-inline: .9rem; scroll-padding-inline: .9rem; scrollbar-width: none;
+    mask-image: linear-gradient(90deg, transparent, #000 .9rem, #000 calc(100% - .9rem), transparent);
+  }
+  .days::-webkit-scrollbar { display: none; }
+  .days button { flex: 1 0 1.75rem; }
+  .dialog .days button:focus-visible { outline-offset: -4px; }
   .topbar p span, .topbar p { letter-spacing: .12em; }
   .close { padding: 0 .8rem; }
 }
