@@ -6,3 +6,7 @@
 .summary p { font-size:.85rem; line-height:1.6; margin:0; }
 .note { grid-column:1/-1; color:#cfbfc7; }
 @media(max-width:600px) { .summary { grid-template-columns:1fr 1fr; gap:1rem; } }
+.summary p.alert { padding:.5rem .65rem; border-left:2px solid #ffc37a; background:#ffc37a14; color:#ffe7c2; font-size:.78rem; }
+/* Enlaces con una zona táctil suficiente en móvil. */
+.summary a { display:inline-flex; align-items:center; min-height:44px; }
+@media(max-width:420px) { .summary { grid-template-columns:1fr; } }

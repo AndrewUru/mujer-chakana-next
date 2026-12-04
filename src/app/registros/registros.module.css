@@ -5,3 +5,5 @@
 
 /* Diario sin registros: la ilustración se funde con el fondo. */
 .emptyArt{display:block;width:min(420px,100%);height:auto;margin:0 auto 1.5rem;border-radius:1rem;-webkit-mask-image:radial-gradient(ellipse at center,#000 50%,transparent 78%);mask-image:radial-gradient(ellipse at center,#000 50%,transparent 78%)}
+
+.retry{display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin-top:1rem;padding:.6rem 1.2rem;border:1px solid #efb8cd80;border-radius:999px;background:transparent;color:#f6d4e2;font-size:.75rem;font-weight:700;cursor:pointer}.retry:hover{background:#ffffff12}.retry:focus-visible{outline:2px solid #efb8cf;outline-offset:3px}

@@ -1,7 +1,8 @@
 ﻿"use client";
 
 import Link from "next/link";
-import { ArrowUpRight, Droplets, Flame, Mountain, Wind, Sparkles, Music2, ScrollText, BookOpen } from "lucide-react";
+import Image from "next/image";
+import { ArrowUpRight, Sparkles, Music2, ScrollText, BookOpen } from "lucide-react";
 import { resourceHref, type RealmResource } from "./RealmResourceLinks";
 import { REALMS, realmHref, type Realm } from "@/lib/experience";
 import styles from "./CicloResumen.module.css";
@@ -15,10 +16,10 @@ interface ArquetipoDia {
   tip_extra?: string;
 }
 const elements = {
-  Agua: { Icon: Droplets, phrase: "Haz espacio para lo que sientes.", description: "Regálate un momento de presencia para escuchar lo que sientes." },
-  Fuego: { Icon: Flame, phrase: "Dale espacio a tu chispa.", description: "Explora tu creatividad y encuentra una forma de expresar lo que llevas dentro." },
-  Tierra: { Icon: Mountain, phrase: "Vuelve a lo que te sostiene.", description: "Baja el ritmo, conecta con tu cuerpo y cuida los pequeños gestos de cada día." },
-  Aire: { Icon: Wind, phrase: "Abre una ventana a lo nuevo.", description: "Respira, ordena tus pensamientos y encuentra palabras para tu propia voz." },
+  Agua: { image: "/avatares/agua.webp", phrase: "Haz espacio para lo que sientes.", description: "Regálate un momento de presencia para escuchar lo que sientes." },
+  Fuego: { image: "/avatares/fuego.webp", phrase: "Dale espacio a tu chispa.", description: "Explora tu creatividad y encuentra una forma de expresar lo que llevas dentro." },
+  Tierra: { image: "/avatares/tierra.webp", phrase: "Vuelve a lo que te sostiene.", description: "Baja el ritmo, conecta con tu cuerpo y cuida los pequeños gestos de cada día." },
+  Aire: { image: "/avatares/aire.webp", phrase: "Abre una ventana a lo nuevo.", description: "Respira, ordena tus pensamientos y encuentra palabras para tu propia voz." },
 };
 
 export default function CicloResumen({ arquetipoDia, day, realm, resources: catalogue = [], round = 1, journeyDay, reason, immersive = false }: {
@@ -29,15 +30,12 @@ export default function CicloResumen({ arquetipoDia, day, realm, resources: cata
   journeyDay?: number;
   reason?: string;
   day: number;
-  fechaInicioCiclo: Date;
-  fechaFinCiclo: Date;
   userName?: string;
   arquetipoDia: ArquetipoDia;
   isSubscriber: boolean;
 }) {
   const key = realm ?? REALMS[Math.floor((day - 1) / 7)];
-  const element = elements[key as keyof typeof elements] || { Icon: Sparkles, phrase: "Encuentra tu propia forma de estar.", description: "Escucha lo que necesitas hoy y deja espacio para descubrirlo sin prisa." };
-  const { Icon } = element;
+  const element = elements[key as keyof typeof elements] || { image: "/mujer-elementos.webp", phrase: "Encuentra tu propia forma de estar.", description: "Escucha lo que necesitas hoy y deja espacio para descubrirlo sin prisa." };
   const resources = [
     { id: "audio", label: "Escuchar audio guía para esta semana", description: `Audios del Reino ${key}`, Icon: Music2, href: resourceHref(catalogue, key, "audio") },
     { id: "ritual", label: "Explorar el ritual de la semana", description: "Lleva tu intención a un pequeño gesto", Icon: ScrollText, href: realmHref(key) },
@@ -45,8 +43,8 @@ export default function CicloResumen({ arquetipoDia, day, realm, resources: cata
   ];
   return <div className={`${styles.summary} ${immersive ? styles.immersive : ""}`}>
     <section className={styles.elementCard}>
-      <div className={styles.elementTop}><span><Icon size={15} /> Tu reino · {key}</span><small>{journeyDay ? `28 LUNAS · VUELTA ${round} · DÍA ${journeyDay}` : "A TU RITMO"}</small></div>
-      <Icon className={styles.elementArt} aria-hidden="true" strokeWidth={.7} />
+      <div className={styles.elementTop}><span><Image src={element.image} alt="" width={32} height={32} className={styles.elementThumbnail} /> Tu reino · {key}</span><small>{journeyDay ? `28 LUNAS · VUELTA ${round} · DÍA ${journeyDay}` : "A TU RITMO"}</small></div>
+      <Image src={element.image} alt="" width={256} height={256} sizes="(max-width: 720px) 160px, 224px" className={styles.elementArt} />
       <div className={styles.elementCopy}><p>UNA INVITACIÓN PARA HOY</p><h3>{element.phrase}</h3><span>{element.description}</span></div>
       <small className={styles.week}>{reason ?? `Semana ${Math.ceil(day / 7)} · recorrido de 28 Lunas`}</small>
     </section>

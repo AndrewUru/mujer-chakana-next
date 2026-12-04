@@ -11,6 +11,7 @@ import styles from "./registros.module.css";
 import DiaryDownload from "@/components/DiaryDownload";
 import RitmoPorFase from "@/components/RitmoPorFase";
 import RegistrosDiario, { type DiaArquetipo, type RegistroDiario } from "@/components/RegistrosDiario";
+import { isAuthRetryableFetchError } from "@supabase/supabase-js";
 import { supabase } from "@/lib/supabaseClient";
 
 // La fecha se guarda como AAAA-MM-DD (UTC): agruparla en UTC evita que el día 1
@@ -62,18 +63,28 @@ export default function RegistroPage() {
   const [fechaInicio, setFechaInicio] = useState<string | null>(null);
   const [arquetipos, setArquetipos] = useState<Record<number, DiaArquetipo>>({});
 
+  const [attempt, setAttempt] = useState(0);
+  const [contextWarning, setContextWarning] = useState(false);
+  const [deleteError, setDeleteError] = useState("");
+
   useEffect(() => {
+    let active = true;
     async function fetchRegistros() {
+      setLoading(true);
+      setErrorMessage("");
       const {
         data: { user },
+        error: authError,
       } = await supabase.auth.getUser();
 
+      // Un fallo de red no es una sesión cerrada: se ofrece reintentar.
+      if (authError && isAuthRetryableFetchError(authError)) throw authError;
       if (!user) {
         router.push("/");
         return;
       }
 
-      const [{ data, error }, { data: perfil }, { data: dias }] = await Promise.all([
+      const [{ data, error }, { data: perfil, error: perfilError }, { data: dias, error: diasError }] = await Promise.all([
         supabase
           .from("registros")
           .select("*")
@@ -82,23 +93,30 @@ export default function RegistroPage() {
         supabase.from("perfiles").select("fecha_inicio").eq("user_id", user.id).maybeSingle(),
         supabase.from("mujer_chakana").select("dia_ciclo, arquetipo, elemento"),
       ]);
+      if (error) throw error;
 
-      const { preferences } = await loadExperience(supabase, user.id, perfil?.fecha_inicio ?? null);
-      setFechaInicio(getJourneyStart(preferences));
+      // El contexto es secundario: sin él, los registros se muestran igualmente.
+      let inicio: string | null = null;
+      let contextFailed = Boolean(perfilError || diasError);
+      try {
+        const { preferences } = await loadExperience(supabase, user.id, perfil?.fecha_inicio ?? null);
+        inicio = getJourneyStart(preferences);
+      } catch { contextFailed = true; }
+
+      if (!active) return;
+      setRegistros(data || []);
+      setFechaInicio(inicio);
       setArquetipos(Object.fromEntries((dias ?? []).map((dia) => [dia.dia_ciclo, dia])));
-
-      if (error) {
-        console.error("Error cargando registros", error.message);
-        setErrorMessage("No pudimos cargar tus registros. Intenta recargar la página.");
-      } else {
-        setRegistros(data || []);
-      }
-
+      setContextWarning(contextFailed);
       setLoading(false);
     }
 
-    void fetchRegistros().catch(() => { setErrorMessage("No pudimos cargar tus registros. Intenta recargar la página."); setLoading(false); });
-  }, [router]);
+    void fetchRegistros().catch((error) => {
+      console.error("Error cargando registros", error);
+      if (active) { setErrorMessage("No pudimos cargar tus registros. Comprueba la conexión: tus registros siguen guardados."); setLoading(false); }
+    });
+    return () => { active = false; };
+  }, [router, attempt]);
 
   // Agrupa meses disponibles
   const mesesDisponibles = Array.from(new Set(registros.map((r) => mesDe(r.fecha))));
@@ -124,12 +142,13 @@ export default function RegistroPage() {
 
   // ----- Eliminar registro -----
   async function eliminarRegistro(id: string) {
+    setDeleteError("");
     const { error } = await supabase.from("registros").delete().eq("id", id);
 
     if (error) {
       console.error("Error eliminando el registro:", error.message);
       setMostrandoConfirmacion(false);
-      setErrorMessage("No se pudo eliminar el registro. Inténtalo de nuevo.");
+      setDeleteError("No se pudo eliminar el registro. Sigue guardado; inténtalo de nuevo.");
       return;
     }
 
@@ -138,7 +157,7 @@ export default function RegistroPage() {
   }
 
   return (
-    <main className={styles.page}>
+    <main className={styles.page} data-field-surface="dark">
       <Image src="/agua-ui.webp" alt="" fill priority sizes="100vw" className={styles.backdrop} />
       <div className={styles.veil} aria-hidden="true" />
       <div className={styles.content}>
@@ -149,12 +168,15 @@ export default function RegistroPage() {
         </header>
         <div className={styles.toolbar}>
           <p aria-live="polite"><strong>{loading ? "—" : registrosFiltrados.length}</strong> {registrosFiltrados.length === 1 ? "momento guardado" : "momentos guardados"}</p>
-          <label>Explorar por mes<select onChange={(e) => setMesSeleccionado(e.target.value)} value={mesSeleccionado}><option value="todos">Todos los meses</option>{mesesDisponibles.map(mes => <option key={mes} value={mes}>{mes}</option>)}</select></label>
+          <label htmlFor="registros-mes">Explorar por mes<select id="registros-mes" onChange={(e) => setMesSeleccionado(e.target.value)} value={mesSeleccionado} disabled={loading || Boolean(errorMessage)}><option value="todos">Todos los meses</option>{mesesDisponibles.map(mes => <option key={mes} value={mes}>{mes}</option>)}</select></label>
         </div>
         {!loading && !errorMessage && <><div className="py-5 underline"><DiaryDownload /></div>
         <RitmoPorFase registros={registrosFiltrados} periodo={mesSeleccionado} fechaInicio={fechaInicio} /></>}
-        {errorMessage && <p className={styles.error} role="alert">{errorMessage}</p>}
-        {loading ? <div className={styles.empty} role="status">Abriendo tu diario...</div> : registrosFiltrados.length === 0 ? (
+        {deleteError && <p className={styles.error} role="alert">{deleteError}</p>}
+        {contextWarning && !errorMessage && <p className={styles.error} role="status">No pudimos cargar el contexto de tu ciclo. Tus registros se muestran con su fecha; los días guardados se mantienen.</p>}
+        {errorMessage ? (
+          <div className={styles.empty} role="alert"><h2>Tu diario no se pudo abrir.</h2><p>{errorMessage}</p><button type="button" className={styles.retry} onClick={() => setAttempt((value) => value + 1)}>Volver a intentarlo</button></div>
+        ) : loading ? <div className={styles.empty} role="status">Abriendo tu diario...</div> : registrosFiltrados.length === 0 ? (
           <div className={styles.empty}>{registros.length ? <BookOpen size={32} /> : <Image src="/estados/diario-vacio.webp" alt="" width={1200} height={800} sizes="(max-width: 520px) 90vw, 420px" className={styles.emptyArt} />}<h2>{registros.length ? "Este mes espera tus palabras." : "Tu historia empieza con un día."}</h2><p>{registros.length ? "Prueba otro mes para volver a tus registros." : "Registra cómo te sientes desde tu espacio personal."}</p><Link href="/dashboard">Ir a mi espacio <ArrowUpRight size={16} /></Link></div>
         ) : <RegistrosDiario registros={registrosFiltrados} fechaInicio={fechaInicio} arquetipos={arquetipos} onDelete={pedirConfirmacion} />}
         <aside className={styles.support}><Link href="/guias">Acompañar tu recorrido ↗</Link><p>Puedes explorar los acompañamientos publicados cuando quieras profundizar en tu camino.</p></aside>

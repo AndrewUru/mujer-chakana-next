@@ -18,7 +18,7 @@ import QuickNav from "@/components/QuickNav";
 import { useToast } from "@/components/Toast";
 import WeeklyArchetypes from "@/components/WeeklyArchetypes";
 import ExperienceSummary from "@/components/ExperienceSummary";
-import { defaultPreferences, experienceAt, getJourneyStart, localDate, type ExperiencePreferences } from "@/lib/experience";
+import { defaultPreferences, experienceAt, localDate, SYMBOLIC_DAYS, type ExperiencePreferences } from "@/lib/experience";
 import { loadExperience } from "@/lib/experience-store";
 import { GlassCard, PrimaryAction } from "@/components/ui/AppPrimitives";
 import BrandLogo from "@/components/ui/BrandLogo";
@@ -27,7 +27,6 @@ import { EstadoCiclo, Recurso } from "@/types/index";
 import styles from "./dashboard.module.css";
 import { DURATION, enter } from "@/lib/motion";
 
-const TOTAL_CYCLE_DAYS = 28;
 // PostgREST: .single() sin filas. Es un estado válido, no un error de carga.
 const NO_ROWS = "PGRST116";
 const DashboardJourneyScene = dynamic(() => import("@/components/DashboardJourneyScene"), { ssr: false });
@@ -61,12 +60,13 @@ export default function DashboardPage() {
  const [activeScene,setActiveScene]=useState<SceneId>("inicio");
  const [userName,setUserName]=useState<string|null>(null);
  const [fechaActual]=useState(()=>new Date().toLocaleDateString("es-ES",{weekday:"long",day:"2-digit",month:"long"}));
- const [day,setDay]=useState(1);
+ // Null cuando faltan datos: nunca se muestra un día 1 ficticio.
+ const [day,setDay]=useState<number|null>(null);
  const [preferences,setPreferences]=useState<ExperiencePreferences>(defaultPreferences());
  const [estadoCiclo,setEstadoCiclo]=useState<EstadoCiclo|null>(null);
  const [recursosData,setRecursosData]=useState<Recurso[]>([]);
- const [fechaInicioCiclo,setFechaInicioCiclo]=useState<Date|null>(null);
- const [fechaFinCiclo,setFechaFinCiclo]=useState<Date|null>(null);
+ const [journeyStart,setJourneyStart]=useState<string|null>(null);
+ const [recursosError,setRecursosError]=useState(false);
  const [userId,setUserId]=useState<string|null>(null);
  const [perfil,setPerfil]=useState<Perfil|null>(null);
  const [loading,setLoading]=useState(true);
@@ -137,7 +137,7 @@ export default function DashboardPage() {
       .eq("fecha", localDate())
       .limit(1);
 
-    const [{ data: perfilData, error: perfilError }, { data: recursos }, { data: registroHoy }] = await Promise.all([
+    const [{ data: perfilData, error: perfilError }, { data: recursos, error: recursosLoadError }, { data: registroHoy }] = await Promise.all([
       perfilPromise,
       recursosPromise,
       registroHoyPromise,
@@ -150,17 +150,14 @@ export default function DashboardPage() {
     setUserName(perfilData?.display_name || "");
     setPerfil(perfilData ?? null);
     setRecursosData(recursos || []);
+    // Sin recursos se puede seguir: se avisa en su capítulo con opción de reintentar.
+    setRecursosError(Boolean(recursosLoadError));
     const { preferences: experience } = await loadExperience(supabase, user.id, perfilData?.fecha_inicio ?? null);
     setPreferences(experience);
     const current = experienceAt(experience);
     const cycleDay = current.activeDay;
-    const journeyStart = getJourneyStart(experience);
-    const startDate = journeyStart ? new Date(`${journeyStart}T00:00:00`) : null;
-    const endDate = startDate ? new Date(startDate) : null;
-    if (endDate) endDate.setDate(endDate.getDate() + TOTAL_CYCLE_DAYS - 1);
-    setDay(cycleDay ?? 1);
-    setFechaInicioCiclo(startDate);
-    setFechaFinCiclo(endDate);
+    setDay(cycleDay);
+    setJourneyStart(current.journeyStart);
     if (!cycleDay) { setEstadoCiclo(null); setLoading(false); return; }
     const { data: arquetipoDia, error: arquetipoError } = await supabase
       .from("mujer_chakana")
@@ -178,6 +175,13 @@ export default function DashboardPage() {
   useEffect(() => {
     loadData();
   }, [loadData]);
+
+  const reloadRecursos = async () => {
+    setRecursosError(false);
+    const { data, error } = await supabase.from("recursos").select("*").eq("activo", true);
+    if (error) { setRecursosError(true); return; }
+    setRecursosData(data || []);
+  };
 
   const isSubscriber = Boolean(perfil?.suscripcion_activa);
   const currentExperience = experienceAt(preferences);
@@ -218,23 +222,21 @@ export default function DashboardPage() {
       {
         id: "recursos",
         label: "Recursos",
-        description: `${recursosData.length} disponibles`,
+        description: recursosError ? "No disponibles ahora" : `${recursosData.length} disponibles`,
         Icon: BookOpen,
       },
     ],
-    [estadoCiclo, isSubscriber, recursosData.length, userId]
+    [estadoCiclo, isSubscriber, recursosData.length, recursosError, userId]
   );
 
   const renderContent = (panel: DashboardPanel) => {
     switch (panel) {
       case "ciclo":
-        return estadoCiclo ? (
+        return estadoCiclo && day ? (
           <div className={styles.cycleContent}>
               <CicloResumen
                 immersive
                 day={day}
-                fechaInicioCiclo={fechaInicioCiclo ?? new Date()}
-                fechaFinCiclo={fechaFinCiclo ?? new Date()}
                 userName={userName ?? undefined}
                 arquetipoDia={estadoCiclo}
                 isSubscriber={isSubscriber}
@@ -248,6 +250,19 @@ export default function DashboardPage() {
                 round={cicloActual}
               />
           </div>
+        ) : day ? (
+          <GlassCard className="text-center" role="status">
+            <Sparkles className="mx-auto h-10 w-10 text-blush" />
+            <h2 className="mt-4 text-2xl font-semibold text-ink">
+              La presencia del día {day} no está disponible ahora
+            </h2>
+            <p className="mx-auto mt-2 max-w-xl text-sm leading-6 text-ink/75">
+              Tu conteo está guardado. Puede ser un problema de conexión o que esa presencia aún no esté publicada.
+            </p>
+            <button type="button" className={`${styles.primaryAction} mt-6`} onClick={() => void loadData()}>
+              Volver a intentar
+            </button>
+          </GlassCard>
         ) : (
           <GlassCard className="text-center">
             <Sparkles className="mx-auto h-10 w-10 text-blush" />
@@ -263,13 +278,13 @@ export default function DashboardPage() {
           </GlassCard>
         );
       case "moonboard":
-        return <Moonboard startDate={fechaInicioCiclo} immersive motionPaused={still} />;
+        return <Moonboard startDate={journeyStart} today={currentExperience.today} immersive motionPaused={still} />;
       case "registro":
         return userId ? (
           <div className={styles.registroInvite}>
             <div>
               <p className={styles.inviteStatus}>
-                {registeredToday ? <><CheckCircle2 size={15} aria-hidden="true"/> Hoy ya dejaste tu huella</> : <>Día {String(day).padStart(2, "0")} · aún sin registrar</>}
+                {registeredToday ? <><CheckCircle2 size={15} aria-hidden="true"/> Hoy ya dejaste tu huella</> : <>{day ? `Día ${String(day).padStart(2, "0")} · ` : ""}Aún sin registrar hoy</>}
               </p>
               <h3>Reconocer, expresar y registrar.</h3>
               <p>Registra tus emociones y tu energía. Si lo deseas, el asistente virtual Samari te ofrece una reflexión. Puedes volver cuando quieras.</p>
@@ -320,7 +335,12 @@ export default function DashboardPage() {
                 Ver todos
               </Link>
             </div>
-            <RecursosList recursos={recursosData} isSubscriber={isSubscriber} />
+            {recursosError ? (
+              <div role="alert" className="rounded-2xl border border-white/15 p-5 text-sm text-ink/85">
+                <p>No pudimos cargar la biblioteca. Tus favoritos y accesos no han cambiado.</p>
+                <button type="button" className={`${styles.secondaryAction} mt-4`} onClick={() => void reloadRecursos()}>Reintentar</button>
+              </div>
+            ) : <RecursosList recursos={recursosData} isSubscriber={isSubscriber} />}
           </GlassCard>
         );
       default:
@@ -359,16 +379,16 @@ export default function DashboardPage() {
    <div className={styles.sceneCounter} aria-hidden="true"><strong>0{sceneIndex}</strong><span>/ 05</span><i/>{navigation[sceneIndex].label}</div>
    <section id="journey-inicio" data-scene-id="inicio" className={styles.intro} tabIndex={-1} aria-labelledby="journey-title">
      <motion.div className={styles.introCopy} initial={still?false:{opacity:0,y:35}} animate={{opacity:1,y:0}} transition={enter(DURATION.reveal)}><p className={styles.eyebrow}>{fechaActual} · TU UMBRAL</p><h1 id="journey-title">Vuelve a ti,<br/><em>{firstName}.</em></h1><p className={styles.introDescription}>{estadoCiclo?<>Hoy eres <strong>{estadoCiclo.arquetipo}</strong>.<br/>{descripcionCorta}</>:"Cada recorrido comienza por escucharte. Configura tu ciclo y abre tu espacio personal."}</p><ExperienceSummary preferences={preferences}/><div className={styles.introActions}>{userId?<button className={styles.primaryAction} onClick={openSheet}>{registeredToday?<CheckCircle2 size={16}/>:<PenLine size={16}/>} {registeredToday?"Volver a mi Diario":"Registrar cómo estoy"} <ArrowRight size={16}/></button>:<Link className={styles.primaryAction} href="/setup">Configurar mi experiencia <ArrowRight size={16}/></Link>}<JourneyLink className={styles.secondaryAction} href="/moonboard" label="Moonboard">Explorar mi Moonboard <ArrowRight size={16}/></JourneyLink></div></motion.div>
-     {estadoCiclo&&<Link className={styles.cyclePortal} href={`/ciclo?dia=${day}`} aria-label={"Abre tu constelación · "+estadoCiclo.arquetipo}><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="97" className={styles.portalTrack}/><motion.circle cx="100" cy="100" r="97" className={styles.portalProgress} initial={still?false:{pathLength:0}} animate={{pathLength:day/28}} transition={{duration:still?0:2,delay:.3}}/></svg><small>ABRE TU CONSTELACIÓN</small><strong>{day}</strong><span>{preferences.modalidad === "lunar" ? "Presencia lunar de hoy" : "Día del recorrido · 28 Lunas"}</span><em>{estadoCiclo.arquetipo} <ArrowRight size={13}/></em></Link>}
-     <div className={styles.introFooter}><span><Leaf size={14}/>{estadoCiclo?.elemento||"Tu propio ritmo"}{fechaInicioCiclo?" · Ciclo "+cicloActual:""}</span><button onClick={()=>goToScene("ciclo")}>Desliza y entra en tu recorrido <ArrowDown size={16}/></button><small>01 — 05 · A TU RITMO</small></div>
+     {estadoCiclo&&day&&<Link className={styles.cyclePortal} href={`/ciclo?dia=${day}`} aria-label={"Abre tu constelación · "+estadoCiclo.arquetipo}><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="97" className={styles.portalTrack}/><motion.circle cx="100" cy="100" r="97" className={styles.portalProgress} initial={still?false:{pathLength:0}} animate={{pathLength:day/SYMBOLIC_DAYS}} transition={{duration:still?0:2,delay:.3}}/></svg><small>ABRE TU CONSTELACIÓN</small><strong>{day}</strong><span>{preferences.modalidad === "lunar" ? "Presencia lunar de hoy" : "Día del recorrido · 28 Lunas"}</span><em>{estadoCiclo.arquetipo} <ArrowRight size={13}/></em></Link>}
+     <div className={styles.introFooter}><span><Leaf size={14}/>{estadoCiclo?.elemento||"Tu propio ritmo"}{currentExperience.journey?" · Vuelta "+cicloActual:""}</span><button onClick={()=>goToScene("ciclo")}>Desliza y entra en tu recorrido <ArrowDown size={16}/></button><small>01 — 05 · A TU RITMO</small></div>
    </section>
    {dashboardPanels.map(({id,label},index)=><section key={id} id={"journey-"+id} data-scene-id={id} className={styles.chapter} tabIndex={-1} aria-labelledby={"chapter-title-"+id}>
      <motion.header className={styles.chapterHeading} initial={still?false:{opacity:0,y:40}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.3}} transition={enter(DURATION.reveal)}><p className={styles.eyebrow}>0{index+1} / {label}</p><h2 id={"chapter-title-"+id}>{CHAPTERS[id].title}<br/><em>{CHAPTERS[id].line}</em></h2><p className={styles.chapterNote}>{CHAPTERS[id].note}</p></motion.header>
      <motion.div className={styles.chapterContent} initial={still?false:{opacity:0,y:30}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.08}} transition={{...enter(DURATION.reveal),delay:.1}}>{renderContent(id)}</motion.div>
      <div className={styles.chapterFooter}><Link href="/manual"><BookOpen size={14}/> Abrir guía</Link>{index<dashboardPanels.length-1?<button onClick={()=>goToScene(dashboardPanels[index+1].id)}>Siguiente · {dashboardPanels[index+1].label}<ArrowDown size={15}/></button>:<button onClick={()=>goToScene("inicio")}>Volver a mi umbral <ArrowRight size={15}/></button>}</div>
    </section>)}
-   {sheet.mounted&&userId&&<RegistroSheet key={sheet.key} open={sheet.open} accent={elementScene.accent} onClose={closeSheet} onSaved={()=>{setRegisteredToday(true);setSheet(current=>({...current,saved:true}));}} userId={userId} nombre={userName||"Exploradora"} dia_ciclo={day} ciclo_actual={cicloActual} arquetipo={estadoCiclo?.arquetipo ?? "Tu propio ritmo"}/>}
-   <QuickNav currentDay={day} userName={userName||""}/><ToastContainer/>
+   {sheet.mounted&&userId&&<RegistroSheet key={sheet.key} open={sheet.open} accent={elementScene.accent} onClose={closeSheet} onSaved={()=>{setRegisteredToday(true);setSheet(current=>({...current,saved:true}));}} userId={userId} nombre={userName||"Exploradora"} dia_ciclo={day} ciclo_actual={cicloActual} arquetipo={estadoCiclo?.arquetipo ?? "Tu propio ritmo"} arquetipoDia={day && estadoCiclo ? estadoCiclo.arquetipo : null} preferences={preferences}/>}
+   <QuickNav currentDay={day ?? undefined} userName={userName||""}/><ToastContainer/>
  </div>;
 }
 

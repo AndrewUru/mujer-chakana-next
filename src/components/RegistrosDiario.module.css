@@ -97,6 +97,13 @@
   font-weight: 700;
 }
 
+/* Contexto que no se guardó con el registro: se calcula y se dice. */
+.derived {
+  color: #c9a8b8;
+  font-size: .72rem;
+  font-style: italic;
+}
+
 .menu {
   position: relative;
   flex-shrink: 0;

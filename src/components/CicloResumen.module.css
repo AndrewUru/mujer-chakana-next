@@ -1,11 +1,12 @@
 ﻿.summary { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 1.5rem; color: #3e3038; }
 .elementCard { position: relative; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; min-height: 22rem; padding: 1.6rem; border-radius: .9rem; background: #e6ecdf; }
-.elementTop { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 1rem; color: #55664c; }
+.elementTop { position: relative; z-index: 1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem 1rem; color: #55664c; }
 .elementTop span { display: inline-flex; align-items: center; gap: .45rem; font-size: .75rem; font-weight: 800; }
 .elementTop small { font-size: .5rem; font-weight: 800; letter-spacing: .1em; }
-.elementArt { position: absolute; width: 14rem; height: 14rem; right: -2rem; top: 1rem; color: #a7b79a; opacity: .48; transform: rotate(-12deg); transition: transform .6s; }
-.elementCard:hover .elementArt { transform: rotate(-5deg) translateY(-5px); }
-.elementCopy { position: relative; margin-top: 6rem; }
+.elementThumbnail { flex-shrink: 0; width: 2rem; height: 2rem; border-radius: 50%; object-fit: cover; }
+.elementArt { display: block; flex-shrink: 0; align-self: center; width: 14rem; max-width: 100%; height: auto; margin: 1.25rem 0 .25rem; border-radius: 50%; object-fit: contain; transition: transform .6s; }
+.elementCard:hover .elementArt { transform: scale(1.025); }
+.elementCopy { position: relative; margin-top: 1rem; }
 .elementCopy > p, .eyebrow { font-size: .5rem; font-weight: 850; letter-spacing: .14em; color: #64755c; }
 .elementCopy h3 { max-width: 21rem; font-family: var(--font-display), Georgia, serif; font-size: clamp(2rem, 3vw, 2.8rem); font-weight: 500; line-height: 1; margin: .7rem 0 .9rem; }
 .elementCopy > span { display: block; max-width: 22rem; font-size: .78rem; line-height: 1.7; color: #5e6c55; }
@@ -30,12 +31,11 @@
 .access p { margin-bottom: .8rem; line-height: 1.6; }
 .access a { display: inline-flex; align-items: center; gap: .35rem; font-weight: 800; }
 .access button { border: 0; background: transparent; margin-left: 1rem; text-decoration: underline; cursor: pointer; }
-@media(max-width:720px) { .summary { grid-template-columns: 1fr; gap: 1.25rem; } .elementCard { min-height: 19rem; padding: 1.3rem; } .elementCopy { margin-top: 4rem; } .practices > h3 { font-size: 2.1rem; } .dailyTip { padding: 1.1rem; } }
-@media(prefers-reduced-motion:reduce) { .elementArt, .resource { transition: none; } }
+@media(max-width:720px) { .summary { grid-template-columns: 1fr; gap: 1.25rem; } .elementCard { min-height: 19rem; padding: 1.3rem; } .elementArt { width: 10rem; } .practices > h3 { font-size: 2.1rem; } .dailyTip { padding: 1.1rem; } }
+@media(prefers-reduced-motion:reduce) { .elementArt, .resource { transition: none; } .elementCard:hover .elementArt { transform: none; } }
 .immersive { color: #fff8f3; }
 .immersive .elementCard { background: #ffffff09; border: 1px solid #ffffff24; backdrop-filter: blur(16px); }
 .immersive .elementTop, .immersive .elementCopy>p, .immersive .eyebrow, .immersive .week { color: var(--scene-accent,#e6c07a); }
-.immersive .elementArt { color: var(--scene-accent,#e6c07a); opacity: .2; }
 .immersive .elementCopy>span, .immersive .resource small, .immersive .empty { color: #fff8f3a8; }
 .immersive .practices>h3 em { color: var(--scene-accent,#e6c07a); }
 .immersive .resource { color: #fff8f3; border-color: #ffffff24; }

@@ -8,7 +8,8 @@ import { Loader2, AlertCircle, Eye, EyeOff } from "lucide-react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { DURATION, enter } from "@/lib/motion";
 import Link from "next/link";
-import GoogleSignInButton from "./GoogleSignInButton";
+import GoogleSignInButton, { GoogleRedirectButton } from "./GoogleSignInButton";
+import { destinationProblem, profileDestination, signInWithGoogleToken, startGoogleRedirect } from "@/lib/authFlow";
 
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const passwordMinLength = 6;
@@ -51,49 +52,23 @@ export default function LoginForm() {
       return;
     }
 
-    async function checkSession() {
-      const {
-        data: { user },
-      } = await supabase.auth.getUser();
-
-      if (!user) return;
-
-      const { data: perfiles, error } = await supabase
-        .from("perfiles")
-        .select("perfil_completo")
-        .eq("user_id", user.id);
-
-      if (perfiles && perfiles.length > 0) {
-        const perfil = perfiles[0];
-        router.replace(perfil.perfil_completo ? "/bienvenida" : "/setup");
-      } else {
-        setFeedback(error
-          ? "No pudimos cargar tu perfil. Recarga la página para intentarlo de nuevo."
-          : "Tu cuenta todavía no tiene un perfil. Contacta con asistencia para completar el acceso.");
-      }
-    }
-
-    checkSession().catch(() => setFeedback("No pudimos comprobar tu sesión. Comprueba tu conexión e inténtalo de nuevo."));
+    // Al volver de Google por redirección (o con una sesión abierta) se decide el destino.
+    profileDestination(supabase)
+      .then((destination) => {
+        if (destination.ok) router.replace(destination.path);
+        else if (destination.reason !== "sin-sesion") setFeedback(destinationProblem(destination.reason));
+      })
+      .catch(() => setFeedback("No pudimos comprobar tu sesión. Comprueba tu conexión e inténtalo de nuevo."));
   }, [router]);
 
   /** Lleva a la bienvenida o a configurar el perfil. Devuelve false si no pudo. */
   const routeAfterSignIn = async () => {
-    const {
-      data: { user },
-    } = await supabase.auth.getUser();
-    if (!user) return false;
-
-    const { data: perfiles, error } = await supabase
-      .from("perfiles")
-      .select("perfil_completo")
-      .eq("user_id", user.id);
-
-    if (error || !perfiles || perfiles.length === 0) {
-      setFeedback("No encontramos un perfil asociado a este usuario.");
+    const destination = await profileDestination(supabase);
+    if (!destination.ok) {
+      setFeedback(destinationProblem(destination.reason));
       return false;
     }
-
-    router.push(perfiles[0].perfil_completo ? "/bienvenida" : "/setup");
+    router.push(destination.path);
     return true;
   };
 
@@ -104,13 +79,16 @@ export default function LoginForm() {
     setFeedback("");
     setCanResend(false);
 
-    const { error } = await supabase.auth.signInWithIdToken({ provider: "google", token, nonce });
-    if (error) {
-      setFeedback("No pudimos completar el acceso con Google. Inténtalo de nuevo o entra con tu correo.");
-      setGoogleLoading(false);
-      return;
+    try {
+      const destination = await signInWithGoogleToken(supabase, token, nonce);
+      if (destination.ok) { router.push(destination.path); return; }
+      setFeedback(destination.reason === "google"
+        ? "No pudimos completar el acceso con Google. Inténtalo de nuevo o entra con tu correo."
+        : destinationProblem(destination.reason));
+    } catch {
+      setFeedback("No pudimos conectar con el servicio de acceso. Comprueba tu conexión e inténtalo de nuevo.");
     }
-    if (!(await routeAfterSignIn())) setGoogleLoading(false);
+    setGoogleLoading(false);
   };
 
   // Alternativa por redirección, si Google Identity Services no llega a cargar.
@@ -119,18 +97,9 @@ export default function LoginForm() {
     setGoogleLoading(true);
     setFeedback("");
     setCanResend(false);
-
-    try {
-      const { error } = await supabase.auth.signInWithOAuth({
-        provider: "google",
-        options: {
-          redirectTo: `${window.location.origin}/auth/login`,
-          queryParams: { prompt: "select_account" },
-        },
-      });
-      if (error) throw error;
-      // Se mantiene el estado de carga hasta salir hacia Google.
-    } catch {
+    // Si sale bien, se mantiene el estado de carga hasta salir hacia Google.
+    const started = await startGoogleRedirect(supabase).catch(() => false);
+    if (!started) {
       setFeedback("No pudimos abrir el acceso con Google. Inténtalo de nuevo o entra con tu correo.");
       setGoogleLoading(false);
     }
@@ -173,20 +142,24 @@ export default function LoginForm() {
     setCanResend(false);
     setLoading(true);
 
-    const { error } = await supabase.auth.signInWithPassword({
-      email: form.email.trim(),
-      password: form.password,
-    });
+    try {
+      const { error } = await supabase.auth.signInWithPassword({
+        email: form.email.trim(),
+        password: form.password,
+      });
 
-    if (error) {
-      setFeedback(authErrorMessage(error));
-      setCanResend(isEmailNotConfirmed(error));
-      setLoading(false);
-      passwordRef.current?.focus();
-      return;
+      if (error) {
+        setFeedback(authErrorMessage(error));
+        setCanResend(isEmailNotConfirmed(error));
+        passwordRef.current?.focus();
+        return;
+      }
+
+      // Con éxito, el botón sigue en espera hasta que llega la nueva página.
+      if (await routeAfterSignIn()) return;
+    } catch {
+      setFeedback("No pudimos conectar con el servicio de acceso. Comprueba tu conexión e inténtalo de nuevo.");
     }
-
-    await routeAfterSignIn();
     setLoading(false);
   };
 
@@ -219,25 +192,7 @@ export default function LoginForm() {
       <GoogleSignInButton
         onIdToken={(token, nonce) => void handleGoogleIdToken(token, nonce)}
         disabled={loading || googleLoading}
-        fallback={
-          <button
-            type="button"
-            onClick={handleGoogleSignIn}
-            disabled={loading || googleLoading}
-            data-google-sign-in
-            className="flex min-h-12 w-full items-center justify-center gap-3 rounded-xl border border-stone-300 bg-white px-4 py-3 text-sm font-semibold text-stone-800 transition hover:bg-stone-50 disabled:cursor-not-allowed disabled:opacity-60"
-          >
-            {googleLoading ? <Loader2 className="h-5 w-5 animate-spin" aria-hidden="true" /> : (
-              <svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true">
-                <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5Z" />
-                <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6C44.4 38.03 46.98 31.87 46.98 24.55Z" />
-                <path fill="#FBBC05" d="M10.53 28.59A14.41 14.41 0 0 1 9.75 24c0-1.59.27-3.13.78-4.59l-7.98-6.19A23.87 23.87 0 0 0 0 24c0 3.87.93 7.53 2.56 10.78l7.97-6.19Z" />
-                <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.91-5.8l-7.73-6c-2.15 1.45-4.92 2.3-8.18 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48Z" />
-              </svg>
-            )}
-            <span aria-live="polite">{googleLoading ? "Abriendo Google…" : "Continuar con Google"}</span>
-          </button>
-        }
+        fallback={<GoogleRedirectButton onClick={() => void handleGoogleSignIn()} disabled={loading || googleLoading} loading={googleLoading} />}
       />
       {googleLoading && (
         <p role="status" className="-mt-2 flex items-center justify-center gap-2 text-xs text-rose-500">

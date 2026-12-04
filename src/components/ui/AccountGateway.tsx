@@ -30,7 +30,7 @@ export default function AccountGateway({ eyebrow, title, accent, description, fo
           <p className={styles.description}>{description}</p>
           <div className={styles.moon} aria-hidden="true"><Image src="/Luna-creciente.webp" alt="" width={180} height={180} sizes="180px" /><span>Un nuevo comienzo, a tu ritmo.</span></div>
         </section>
-        <section className={styles.panel} aria-labelledby="account-form-title">
+        <section className={styles.panel} aria-labelledby="account-form-title" data-field-surface="dark">
           <p className={styles.eyebrow}>Tu espacio personal</p>
           <h2 id="account-form-title">{formTitle}</h2>
           {children}

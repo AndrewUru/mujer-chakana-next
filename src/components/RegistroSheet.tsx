@@ -68,7 +68,7 @@ export default function RegistroSheet({ open, accent, onClose, onSaved, ...regis
     >
       <header className={styles.bar}>
         <span className={styles.handle} aria-hidden="true" />
-        <p id="registro-sheet-title">Bitácora · Día {String(registro.dia_ciclo).padStart(2, "0")}</p>
+        <p id="registro-sheet-title">Bitácora{registro.dia_ciclo ? ` · Día ${String(registro.dia_ciclo).padStart(2, "0")}` : ""}</p>
         <button type="button" onClick={requestClose} aria-label="Cerrar bitácora">
           <X size={19} aria-hidden="true" />
         </button>
@@ -100,7 +100,7 @@ export default function RegistroSheet({ open, accent, onClose, onSaved, ...regis
 }
 
 function Ritual({ day, accent, reflection, titleRef, onDone }: {
-  day: number;
+  day: number | null;
   accent: string;
   reflection: string | null;
   titleRef: React.RefObject<HTMLHeadingElement | null>;
@@ -119,14 +119,14 @@ function Ritual({ day, accent, reflection, titleRef, onDone }: {
           <motion.circle
             cx="60" cy="60" r="54"
             className={styles.progress}
-            initial={reduceMotion ? false : { pathLength: (day - 1) / TOTAL_DAYS }}
-            animate={{ pathLength: day / TOTAL_DAYS }}
+            initial={reduceMotion ? false : { pathLength: Math.max(0, (day ?? 0) - 1) / TOTAL_DAYS }}
+            animate={{ pathLength: (day ?? 0) / TOTAL_DAYS }}
             transition={{ ...enter(DURATION.reveal * 2), delay: 0.2 }}
           />
         </svg>
         <div className={styles.ringCenter}>
-          <strong>{day}</strong>
-          <span>de {TOTAL_DAYS}</span>
+          <strong>{day ?? "—"}</strong>
+          <span>{day ? `de ${TOTAL_DAYS}` : "sin día"}</span>
         </div>
       </div>
 
@@ -136,7 +136,7 @@ function Ritual({ day, accent, reflection, titleRef, onDone }: {
         animate={{ opacity: 1, y: 0 }}
         transition={{ ...enter(DURATION.reveal), delay: 0.5 }}
       >
-        <p className={styles.eyebrow}>Huella guardada · Día {day}</p>
+        <p className={styles.eyebrow}>Huella guardada{day ? ` · Día ${day}` : ""}</p>
         <h2 id="ritual-title" ref={titleRef} tabIndex={-1}>
           Lo que nombras, <em>se transforma.</em>
         </h2>

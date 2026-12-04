@@ -28,7 +28,7 @@ export default function LoginPage() {
           <div className={styles.chapters}><span>01 / Observar</span><span>02 / Sentir</span><span>03 / Habitar</span></div>
         </section>
 
-        <section className={styles.panel} aria-labelledby="login-title">
+        <section className={styles.panel} aria-labelledby="login-title" data-field-surface="dark">
           <div className={styles.panelHeading}>
             <span className={styles.eyebrow}>Tu espacio personal</span>
             <h2 id="login-title">Bienvenida<br />{" "}<em>de vuelta.</em></h2>

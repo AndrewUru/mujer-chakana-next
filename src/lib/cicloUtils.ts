@@ -1,23 +1,20 @@
-import { localDate, journeyAt } from "./experience";
+import { journeyAt, SYMBOLIC_DAYS, type Realm } from "./experience";
 
-export const calcularDiaCiclo = (startDate: string): number => journeyAt(startDate, localDate())?.day ?? 1;
+export const DIAS_CICLO = SYMBOLIC_DAYS;
 
-export const DIAS_CICLO = 28;
-const DIA_MS = 86_400_000;
-
-export type FaseCiclo = "Agua" | "Tierra" | "Fuego" | "Aire";
+export type FaseCiclo = Realm;
 
 export const faseDelDia = (dia: number): FaseCiclo =>
   dia <= 7 ? "Agua" : dia <= 14 ? "Tierra" : dia <= 21 ? "Fuego" : "Aire";
 
 /**
- * Día, vuelta y fase del ciclo en una fecha (AAAA-MM-DD), según la fecha de
- * inicio actual del perfil. Devuelve null si la fecha es anterior al inicio:
- * el modelo de 28 días no define días previos.
+ * Día, vuelta y fase del recorrido simbólico en una fecha (AAAA-MM-DD), contando
+ * días de calendario desde `inicio`. Devuelve null si falta o no es válida alguna
+ * fecha, o si la fecha es anterior al inicio: el recorrido no define días previos
+ * y nunca se sustituye por un día 1 ficticio.
  */
-export function cicloEnFecha(inicio: string, fecha: string) {
-  const dias = Math.floor((Date.parse(fecha.slice(0, 10)) - Date.parse(inicio.slice(0, 10))) / DIA_MS);
-  if (!Number.isFinite(dias) || dias < 0) return null;
-  const dia = (dias % DIAS_CICLO) + 1;
-  return { dia, vuelta: Math.floor(dias / DIAS_CICLO) + 1, fase: faseDelDia(dia) };
+export function cicloEnFecha(inicio: string | null | undefined, fecha: string | null | undefined) {
+  if (!inicio || !fecha) return null;
+  const journey = journeyAt(inicio.slice(0, 10), fecha.slice(0, 10));
+  return journey ? { dia: journey.day, vuelta: journey.round, fase: journey.realm } : null;
 }

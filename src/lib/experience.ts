@@ -63,26 +63,78 @@ export function getJourneyStart(preferences: ExperiencePreferences): string | nu
     ? preferences.inicio_menstrual
     : preferences.recorrido_inicio;
 }
+/** Duración del recorrido simbólico de 28 Lunas (no es la duración de un ciclo corporal). */
+export const SYMBOLIC_DAYS = 28;
+/** Días de calendario entre dos fechas AAAA-MM-DD (b - a), o null si alguna no es válida. */
+export function daysBetween(a: string | null | undefined, b: string | null | undefined): number | null {
+  const start = dateOrdinal(a), end = dateOrdinal(b);
+  return start === null || end === null ? null : end - start;
+}
+/** Suma días de calendario a una fecha AAAA-MM-DD sin pasar por la hora local. */
+export function addDays(value: string, days: number): string | null {
+  const ordinal = dateOrdinal(value);
+  return ordinal === null ? null : new Date((ordinal + days) * 86400000).toISOString().slice(0, 10);
+}
+/** Mediodía local de una fecha AAAA-MM-DD: estable frente a cambios de horario al formatearla o pedir su fase lunar. */
+export function dateAtNoon(value: string): Date | null {
+  return dateOrdinal(value) === null ? null : new Date(`${value}T12:00:00`);
+}
+/** La zona horaria del dispositivo, o la de respaldo si el navegador no la expone. */
+export function deviceTimeZone(fallback = "Europe/Madrid") {
+  try { return Intl.DateTimeFormat().resolvedOptions().timeZone || fallback; } catch { return fallback; }
+}
 export function bodyAt(preferences: ExperiencePreferences, today: string) {
-  if (preferences.modalidad === "lunar") return { day: null, realm: null, source: "desactivado" as const };
-  const start = dateOrdinal(preferences.inicio_menstrual), date = dateOrdinal(today);
-  const length = preferences.duracion_ciclo;
-  const day = start !== null && date !== null && date >= start ? date - start + 1 : null;
+  if (preferences.modalidad === "lunar") return { day: null, realm: null, source: "desactivado" as const, beyondSymbolic: false };
+  const elapsed = daysBetween(preferences.inicio_menstrual, today);
+  // Conteo corporal: días desde el inicio indicado. No se reinicia a los 28 días,
+  // porque solo la persona puede confirmar que ha empezado una nueva menstruación.
+  const day = elapsed !== null && elapsed >= 0 ? elapsed + 1 : null;
+  const beyondSymbolic = day !== null && day > SYMBOLIC_DAYS;
   if (preferences.fase_declarada && preferences.fase_declarada_fecha === today)
-    return { day, realm: preferences.fase_declarada, source: "declarado" as const };
-  // Never roll over an unconfirmed period or estimate ovulation from a date.
-  if (preferences.ciclo_irregular || !length || !day || day > length)
-    return { day, realm: null, source: "desconocido" as const };
-  return { day, realm: null, source: "desconocido" as const };
+    return { day, realm: preferences.fase_declarada, source: "declarado" as const, beyondSymbolic };
+  // Nunca se deduce una fase fisiológica (ovulación, lútea…) a partir de una fecha.
+  return { day, realm: null, source: "desconocido" as const, beyondSymbolic };
 }
 export function experienceAt(preferences: ExperiencePreferences, now = new Date()) {
   const today = localDate(now, preferences.zona_horaria);
   const lunar = phase(now);
   const moonRealm = lunarRealm(lunar.phase);
   const body = bodyAt(preferences, today);
-  const journey = journeyAt(getJourneyStart(preferences), today);
+  const journeyStart = getJourneyStart(preferences);
+  const journey = journeyAt(journeyStart, today);
   const lunarDay = lunarPresenceDay(lunar.phase);
-  return { today, lunar, moonRealm, lunarDay, body, journey, activeDay: preferences.modalidad === "lunar" ? lunarDay : journey?.day ?? null, recommendedRealm: body.realm ?? moonRealm };
+  return { today, lunar, moonRealm, lunarDay, body, journey, journeyStart,
+    /** Día que guía la presencia del día: lunar en modo lunar; el del recorrido en los demás. Null si faltan datos. */
+    activeDay: preferences.modalidad === "lunar" ? lunarDay : journey?.day ?? null,
+    activeSource: preferences.modalidad === "lunar" ? "lunar" as const : journey ? "recorrido" as const : null,
+    recommendedRealm: body.realm ?? moonRealm };
+}
+export type CycleStartPreview =
+  | { status: "empty" | "invalid" | "future"; message: string }
+  | { status: "ok"; message: string; bodyDay: number; journeyDay: number; round: number };
+/**
+ * Vista previa de una fecha de inicio antes de guardarla. Usa las mismas reglas que
+ * el dashboard (experienceAt), así lo que se ve al configurar es lo que se verá después.
+ */
+export function previewCycleStart(preferences: ExperiencePreferences, value: string | null, now = new Date()): CycleStartPreview {
+  if (!value) return { status: "empty", message: "Sin fecha de inicio, no mostraremos un día corporal ni inventaremos un día 1." };
+  if (dateOrdinal(value) === null) return { status: "invalid", message: "Esa fecha no es válida. Usa el formato día, mes y año." };
+  const modalidad = preferences.modalidad === "lunar" ? "ambos" : preferences.modalidad;
+  const current = experienceAt({ ...preferences, modalidad, inicio_menstrual: value }, now);
+  const bodyDay = current.body.day, journey = current.journey;
+  if (bodyDay === null || !journey) return { status: "future", message: "Elige hoy o un día anterior: aún no podemos contar desde una fecha futura." };
+  const message = bodyDay > SYMBOLIC_DAYS
+    ? `Hoy sería el día ${bodyDay} desde ese inicio. El recorrido simbólico va por el día ${journey.day} (vuelta ${journey.round}); eso no indica que haya empezado una nueva menstruación.`
+    : `Hoy sería el día ${bodyDay} desde ese inicio, y el día ${journey.day} de tu recorrido de 28 Lunas.`;
+  return { status: "ok", message, bodyDay, journeyDay: journey.day, round: journey.round };
+}
+/** Vista previa del inicio del recorrido simbólico (modo lunar o sin fecha corporal). */
+export function previewJourneyStart(value: string | null, timeZone: string, now = new Date()): { status: "empty" | "invalid" | "future" | "ok"; message: string } {
+  if (!value) return { status: "empty", message: "Si lo dejas vacío, tu recorrido empezará hoy, en el día 1." };
+  if (dateOrdinal(value) === null) return { status: "invalid", message: "Esa fecha no es válida. Usa el formato día, mes y año." };
+  const journey = journeyAt(value, localDate(now, timeZone));
+  if (!journey) return { status: "future", message: "Elige hoy o un día anterior." };
+  return { status: "ok", message: `Hoy sería el día ${journey.day} de tu recorrido de 28 Lunas (vuelta ${journey.round}).` };
 }
 export function realmHref(realm: Realm, format?: "audio" | "pdf") {
   return `/recursos?reino=${encodeURIComponent(realm)}${format ? `&formato=${format}` : ""}`;

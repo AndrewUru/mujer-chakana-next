@@ -2,9 +2,10 @@ import { localDate } from "@/lib/experience";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { cicloEnFecha, type FaseCiclo } from "@/lib/cicloUtils";
+import { faseDeRegistro } from "@/lib/registroContexto";
 import styles from "./RitmoPorFase.module.css";
 
-type Entry = { id: string; fecha: string; energia?: number | null; creatividad?: number | null; espiritualidad?: number | null };
+type Entry = { id: string; fecha: string; energia?: number | null; creatividad?: number | null; espiritualidad?: number | null; contexto_ciclo?: unknown };
 type MetricKey = "energia" | "creatividad" | "espiritualidad";
 
 // "corta" se muestra en pantallas estrechas; el nombre completo sigue disponible para lectores de pantalla.
@@ -29,7 +30,12 @@ const format = (value: number) => value.toLocaleString("es-ES", { maximumFractio
 const conArticulo = (fase: FaseCiclo) => `el Reino ${fase}`;
 
 export default function RitmoPorFase({ registros, periodo, fechaInicio }: { registros: Entry[]; periodo: string; fechaInicio: string | null }) {
-  if (!fechaInicio) {
+  const conFase = registros.flatMap((registro) => {
+    const fase = faseDeRegistro(registro, fechaInicio);
+    return fase ? [{ ...registro, fase: fase.fase, origen: fase.origen }] : [];
+  });
+
+  if (!fechaInicio && conFase.length === 0) {
     return (
       <section className={styles.section} aria-labelledby="ritmo-title">
         <p className={styles.eyebrow}>Tu recorrido, reino a reino</p>
@@ -42,11 +48,8 @@ export default function RitmoPorFase({ registros, periodo, fechaInicio }: { regi
     );
   }
 
-  const conFase = registros.flatMap((registro) => {
-    const ciclo = cicloEnFecha(fechaInicio, registro.fecha);
-    return ciclo ? [{ ...registro, fase: ciclo.fase }] : [];
-  });
   const fueraDelCiclo = registros.length - conFase.length;
+  const calculados = conFase.filter((registro) => registro.origen === "calculado").length;
 
   // Media y número de registros por métrica y fase.
   const tabla = METRICS.map(({ key, label }) => ({
@@ -69,7 +72,7 @@ export default function RitmoPorFase({ registros, periodo, fechaInicio }: { regi
     return [`Tu ${label.toLowerCase()} es más alta en estos registros en ${conArticulo(alta.fase)} (${format(alta.media)}) y más baja en ${conArticulo(baja.fase)} (${format(baja.media)}).`];
   });
 
-  const hoy = cicloEnFecha(fechaInicio, localDate());
+  const hoy = fechaInicio ? cicloEnFecha(fechaInicio, localDate()) : null;
 
   return (
     <section className={styles.section} aria-labelledby="ritmo-title">
@@ -141,8 +144,9 @@ export default function RitmoPorFase({ registros, periodo, fechaInicio }: { regi
 
       <p className={styles.note}>
         Media de 1 a 5. Las fases con un solo registro aparecen atenuadas: todavía no son una tendencia.
-        {" "}Calculado con tu fecha de inicio actual
-        {fueraDelCiclo > 0 ? `; ${fueraDelCiclo} ${fueraDelCiclo === 1 ? "registro anterior" : "registros anteriores"} a esa fecha no ${fueraDelCiclo === 1 ? "entra" : "entran"} en este mapa.` : "."}
+        {" "}Los registros nuevos usan el reino guardado el día en que se escribieron
+        {calculados > 0 ? `; ${calculados} ${calculados === 1 ? "registro anterior se ubica" : "registros anteriores se ubican"} con tu fecha de inicio actual, porque no ${calculados === 1 ? "guardó" : "guardaron"} ese dato` : ""}
+        {fueraDelCiclo > 0 ? `; ${fueraDelCiclo} ${fueraDelCiclo === 1 ? "registro queda" : "registros quedan"} fuera de este mapa por no tener un reino guardado ni calculable.` : "."}
       </p>
     </section>
   );

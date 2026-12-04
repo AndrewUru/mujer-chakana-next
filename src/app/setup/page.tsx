@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+import { isAuthRetryableFetchError } from "@supabase/supabase-js";
 import { supabase } from "@/lib/supabaseClient";
 import SetupPerfil from "@/components/SetupPerfil";
 import { defaultAvatar } from "@/lib/avatars";
@@ -34,13 +35,17 @@ export default function SetupPage() {
     fecha_inicio: string | null;
   } | null>(null);
   const [loading, setLoading] = useState(true);
+  const [summaryError, setSummaryError] = useState(false);
 
   useEffect(() => {
     async function fetchUserAndPerfil() {
       const {
         data: { user },
+        error: authError,
       } = await supabase.auth.getUser();
 
+      // Un fallo de red no es una sesión cerrada: el formulario ofrece reintentar.
+      if (authError && isAuthRetryableFetchError(authError)) throw authError;
       if (!user) {
         router.push("/");
         return;
@@ -54,17 +59,12 @@ export default function SetupPage() {
         .eq("user_id", user.id)
         .single();
 
-      if (!error && data) {
-        setPerfil(data);
-      } else {
-        console.warn("No se encontró perfil o hubo un error", error);
-        setPerfil(null);
-      }
-
+      if (error && error.code !== "PGRST116") throw error;
+      setPerfil(data ?? null);
       setLoading(false);
     }
 
-    fetchUserAndPerfil();
+    fetchUserAndPerfil().catch(() => { setSummaryError(true); setLoading(false); });
   }, [router]);
 
   const [signingOut, setSigningOut] = useState(false);
@@ -93,13 +93,13 @@ export default function SetupPage() {
                 <Image src={perfil.avatar_url || defaultAvatar(perfil.email)} alt="" width={64} height={64} />
                 <div><span>Tu identidad</span><h2>{perfil.display_name || "Tu nuevo comienzo"}</h2><p>{perfil.email}</p></div>
               </div>
-              <div className={styles.detail}><CalendarDays size={19} /><div><span>Inicio de ciclo</span><strong>{perfil.fecha_inicio ? new Date(`${perfil.fecha_inicio.slice(0, 10)}T12:00:00`).toLocaleDateString("es-ES", { day: "numeric", month: "long", year: "numeric" }) : "Por definir"}</strong></div></div>
+              <div className={styles.detail}><CalendarDays size={19} /><div><span>Inicio de tu último ciclo</span><strong>{perfil.fecha_inicio ? new Date(`${perfil.fecha_inicio.slice(0, 10)}T12:00:00`).toLocaleDateString("es-ES", { day: "numeric", month: "long", year: "numeric" }) : "Por definir"}</strong></div></div>
               <div className={styles.subscription}>
                 <div><span>Tu membresía</span><strong>{perfil.suscripcion_activa ? `Plan ${perfil.tipo_plan || "activo"}` : "Acceso gratuito"}</strong></div>
                 <Link href={perfil.suscripcion_activa ? "/suscripcion/gestionar" : "/suscripcion"}>{perfil.suscripcion_activa ? "Gestionar plan" : "Explorar planes"}<ArrowUpRight size={16} /></Link>
               </div>
             </div>
-          ) : <p className={styles.intro}>Completa tus datos para preparar tu espacio personal.</p>}
+          ) : summaryError ? <p className={styles.intro} role="status">No pudimos cargar el resumen de tu cuenta. Tus datos guardados no han cambiado.</p> : <p className={styles.intro}>Completa tus datos para preparar tu espacio personal.</p>}
           <nav aria-label="Mi espacio" className={styles.shortcuts}>
             <span>Tu espacio</span>
             <div>

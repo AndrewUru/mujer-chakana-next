@@ -26,3 +26,7 @@
 .immersive .submit { background: #9ee3e9; color: #042833; }
 .immersive .response { background: #03222dbb; border-color: #88e6ef44; color: #fff8f3; }
 .immersive .response div { color: #88e6ef; }
+
+/* Error de guardado junto al botón: el borrador se conserva para reintentar. */
+.saveError { margin: .75rem 0 0; padding: .6rem .8rem; border: 1px solid #be123c55; border-radius: .7rem; background: #be123c12; color: #881337; font-size: .78rem; line-height: 1.5; }
+.immersive .saveError { border-color: #f5a3b566; background: #f5a3b51a; color: #ffd9e2; }

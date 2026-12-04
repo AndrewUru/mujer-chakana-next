@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState, type CSSProperties, type FormEvent } from "react";
+import { useMemo, useRef, useState, type CSSProperties, type FormEvent } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { DURATION, enter } from "@/lib/motion";
 import {
@@ -9,16 +9,23 @@ import {
 } from "lucide-react";
 import { supabase } from "@/lib/supabaseClient";
 import { useToast } from "./Toast";
-import { localDate } from "@/lib/experience";
+import { localDate, type ExperiencePreferences } from "@/lib/experience";
+import { crearContexto, insertarRegistro } from "@/lib/registroContexto";
 import styles from "./NuevoRegistro.module.css";
 
 interface Props {
   immersive?: boolean;
   userId: string;
   nombre: string;
-  dia_ciclo: number;
+  /** Día mostrado hoy; null si aún no hay datos para contarlo. */
+  dia_ciclo: number | null;
   ciclo_actual: number;
+  /** Texto para la cabecera (puede ser un respaldo como «Tu propio ritmo»). */
   arquetipo: string;
+  /** Arquetipo real del día, si se cargó; se guarda con el registro. */
+  arquetipoDia?: string | null;
+  /** Configuración con la que se calcula el contexto guardado con el registro. */
+  preferences?: ExperiencePreferences;
   /** El registro ya está guardado; la reflexión de Samari llega después. */
   onSaved?: () => void;
   /** Reflexión final (o el texto de respaldo). Si se usa, no se muestra en línea. */
@@ -48,7 +55,7 @@ function describeLevel(label: string, value: number) {
   return `${label} expansiva: canalízala con intención.`;
 }
 
-export default function NuevoRegistro({ userId, nombre, dia_ciclo, ciclo_actual, arquetipo, immersive = false, onSaved, onReflection }: Props) {
+export default function NuevoRegistro({ userId, nombre, dia_ciclo, ciclo_actual, arquetipo, arquetipoDia = null, preferences, immersive = false, onSaved, onReflection }: Props) {
   const reduceMotion = useReducedMotion();
   const { addToast, removeToast } = useToast();
   const [emociones, setEmociones] = useState("");
@@ -61,6 +68,9 @@ export default function NuevoRegistro({ userId, nombre, dia_ciclo, ciclo_actual,
   const [cargando, setCargando] = useState(false);
   const [success, setSuccess] = useState(false);
   const [reflectionEnabled, setReflectionEnabled] = useState(false);
+  const [saveError, setSaveError] = useState("");
+  // Evita un segundo envío antes de que React vuelva a pintar el botón deshabilitado.
+  const sending = useRef(false);
 
   const today = useMemo(() => new Date().toLocaleDateString("es-ES", {
     weekday: "long", day: "2-digit", month: "long",
@@ -88,11 +98,14 @@ export default function NuevoRegistro({ userId, nombre, dia_ciclo, ciclo_actual,
 
   async function handleGuardar(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (sending.current) return;
     if (!combinedEmotions) {
-      addToast("error", "Describe una emoción o elige al menos una palabra");
+      setSaveError("Describe una emoción o elige al menos una palabra.");
       return;
     }
 
+    sending.current = true;
+    setSaveError("");
     setCargando(true);
     const loadingToast = addToast("loading", "Guardando tu huella y preparando la reflexión...");
     const fecha = localDate();
@@ -101,10 +114,14 @@ export default function NuevoRegistro({ userId, nombre, dia_ciclo, ciclo_actual,
       const { data: { session } } = await supabase.auth.getSession();
       if (!session?.access_token) throw new Error("La sesión ha caducado.");
 
-      const { data: registro, error } = await supabase.from("registros").insert([{
+      // El contexto se calcula al guardar. Si el día mostrado ya no coincide (la página
+      // quedó abierta de un día para otro), no se atribuye un arquetipo que no corresponde.
+      const contexto = preferences ? crearContexto(preferences, arquetipoDia) : null;
+      if (contexto && contexto.dia_presencia !== dia_ciclo) contexto.arquetipo = null;
+      const { data: registro, error } = await insertarRegistro(supabase, {
         fecha, emociones: combinedEmotions, energia, creatividad, espiritualidad, notas, user_id: userId,
-      }]).select("id").single();
-      if (error || !registro) throw new Error("No se pudo guardar el registro.");
+      }, contexto);
+      if (error || !registro) throw new Error("No se pudo guardar el registro. Tu texto sigue aquí: vuelve a intentarlo.");
       onSaved?.();
 
       let finalMessage = reflectionEnabled ? "Tu registro quedó guardado. La reflexión no está disponible ahora." : "Tu registro quedó guardado en tu Diario.";
@@ -133,14 +150,16 @@ export default function NuevoRegistro({ userId, nombre, dia_ciclo, ciclo_actual,
       window.setTimeout(() => setSuccess(false), 3000);
     } catch (error) {
       console.error("Error en handleGuardar:", error);
-      addToast("error", error instanceof Error ? error.message : "Ocurrió un error inesperado.");
-    } finally { removeToast(loadingToast); setCargando(false); }
+      const message = error instanceof Error ? error.message : "Ocurrió un error inesperado. Tu texto sigue aquí.";
+      setSaveError(message);
+      addToast("error", message);
+    } finally { removeToast(loadingToast); setCargando(false); sending.current = false; }
   }
 
   return (
     <motion.form className={`${styles.journal} ${immersive ? styles.immersive : ""}`} onSubmit={handleGuardar} initial={reduceMotion ? false : { opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={enter(DURATION.slow)}>
       <header className={styles.header}>
-        <div><p>Bitácora ritual · Día {String(dia_ciclo).padStart(2, "0")}</p><h2>Deja una huella de cómo estás.</h2><span>Hola, {nombre}. No hace falta explicarlo todo; basta con nombrar lo verdadero.</span></div>
+        <div><p>Bitácora ritual{dia_ciclo ? ` · Día ${String(dia_ciclo).padStart(2, "0")}` : ""}</p><h2>Deja una huella de cómo estás.</h2><span>Hola, {nombre}. No hace falta explicarlo todo; basta con nombrar lo verdadero.</span></div>
         <div className={styles.context}><small>{today}</small><strong>{arquetipo}</strong><span>Vuelta {ciclo_actual}</span></div>
       </header>
 
@@ -193,6 +212,7 @@ export default function NuevoRegistro({ userId, nombre, dia_ciclo, ciclo_actual,
           <button className={styles.submit} type="submit" disabled={cargando || success} aria-busy={cargando}>
             {cargando ? <><i /> Escuchando tu registro...</> : success ? <><CheckCircle /> Huella guardada</> : <><Send /> {reflectionEnabled ? "Guardar y escuchar a Samari" : "Guardar en mi Diario"}</>}
           </button>
+          {saveError && <p className={styles.saveError} role="alert">{saveError}</p>}
           <small className={styles.privacy}>Tu registro es privado y se guarda en tu cuenta.</small>
         </aside>
       </div>

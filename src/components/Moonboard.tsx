@@ -5,33 +5,38 @@ import { ArrowUpRight, CalendarRange, Lock, Moon } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { getLunarImageForDate } from "@/lib/lunarImages";
+import { addDays, dateAtNoon, journeyAt, localDate, SYMBOLIC_DAYS } from "@/lib/experience";
 import LunarModal from "./LunarModal";
 import MoonboardObservatory from "./moonboard/MoonboardObservatory";
 import JourneyLink from "./JourneyLink";
 import styles from "./Moonboard.module.css";
 
-const TOTAL_DAYS = 28;
-const DAY_MS = 86_400_000;
+const TOTAL_DAYS = SYMBOLIC_DAYS;
 const WEEK_NAMES = ["Conexión", "Impulso", "Expansión", "Integración"];
 
-interface MoonboardProps { startDate: Date | null; immersive?: boolean; standalone?: boolean; motionPaused?: boolean; }
+interface MoonboardProps {
+  /** Inicio del recorrido (AAAA-MM-DD), el mismo que usa el dashboard. */
+  startDate: string | null;
+  /** Hoy (AAAA-MM-DD) en la zona horaria del perfil; por defecto, la del dispositivo. */
+  today?: string;
+  immersive?: boolean; standalone?: boolean; motionPaused?: boolean;
+}
 
-export default function Moonboard({ startDate, immersive = false, standalone = false, motionPaused = false }: MoonboardProps) {
+/** Fecha de un día de la vuelta actual, a mediodía local para que el horario de verano no la desplace. */
+const dayDate = (currentStart: string, day: number) => dateAtNoon(addDays(currentStart, day - 1) ?? currentStart) ?? new Date();
+
+export default function Moonboard({ startDate, today, immersive = false, standalone = false, motionPaused = false }: MoonboardProps) {
   const [selectedDay, setSelectedDay] = useState<number | null>(null);
-  const today = useMemo(() => new Date(), []);
+  const [deviceToday] = useState(() => localDate());
+  const todayIso = today ?? deviceToday;
 
+  // Mismo cálculo que el dashboard (journeyAt): días de calendario, sin depender de la hora.
   const cycle = useMemo(() => {
-    if (!startDate || !Number.isFinite(startDate.getTime())) return null;
-    const normalizedStart = new Date(startDate.getFullYear(), startDate.getMonth(), startDate.getDate());
-    // Count calendar days, not 24-hour intervals: daylight-saving changes are not cycle days.
-    const elapsed = Math.floor((Date.UTC(today.getFullYear(), today.getMonth(), today.getDate()) - Date.UTC(startDate.getFullYear(), startDate.getMonth(), startDate.getDate())) / DAY_MS);
-    if (elapsed < 0) return null;
-    const completed = Math.floor(elapsed / TOTAL_DAYS);
-    const currentDay = ((elapsed % TOTAL_DAYS) + TOTAL_DAYS) % TOTAL_DAYS + 1;
-    const currentStart = new Date(normalizedStart);
-    currentStart.setDate(currentStart.getDate() + completed * TOTAL_DAYS);
-    return { currentDay, completed: Math.max(0, completed), currentStart };
-  }, [startDate, today]);
+    const journey = startDate ? journeyAt(startDate, todayIso) : null;
+    const currentStartIso = journey && startDate ? addDays(startDate, (journey.round - 1) * TOTAL_DAYS) : null;
+    if (!journey || !currentStartIso) return null;
+    return { currentDay: journey.day, completed: journey.round - 1, currentStartIso, currentStart: dayDate(currentStartIso, 1) };
+  }, [startDate, todayIso]);
 
   const weeks = useMemo(() => Array.from({ length: 4 }, (_, week) =>
     Array.from({ length: 7 }, (_, index) => {
@@ -45,12 +50,7 @@ export default function Moonboard({ startDate, immersive = false, standalone = f
     setSelectedDay(day);
   }
 
-  const selectedDate = useMemo(() => {
-    if (!cycle || selectedDay === null) return null;
-    const date = new Date(cycle.currentStart);
-    date.setDate(date.getDate() + selectedDay - 1);
-    return date;
-  }, [cycle, selectedDay]);
+  const selectedDate = useMemo(() => cycle && selectedDay !== null ? dayDate(cycle.currentStartIso, selectedDay) : null, [cycle, selectedDay]);
 
 
   return (
@@ -72,7 +72,7 @@ export default function Moonboard({ startDate, immersive = false, standalone = f
           </div>
         ) : (
           <>
-          <MoonboardObservatory key={cycle.currentStart.getTime()} currentDay={cycle.currentDay} currentStart={cycle.currentStart} onOpen={openDay} motionPaused={motionPaused || selectedDay !== null} />
+          <MoonboardObservatory key={cycle.currentStartIso} currentDay={cycle.currentDay} currentStart={cycle.currentStart} onOpen={openDay} motionPaused={motionPaused || selectedDay !== null} />
           <details className={styles.fullMap}><summary>Explorar el mapa completo de 28 días</summary>
           <div className={styles.map}>
             <div className={styles.mapMeta}>
@@ -87,9 +87,7 @@ export default function Moonboard({ startDate, immersive = false, standalone = f
                   <div className={styles.dayPath}>
                     {days.map(({ day, isToday, isPast, isFuture }) => {
                       const available = !isFuture;
-                      const date = new Date(cycle.currentStart);
-                      date.setDate(date.getDate() + day - 1);
-                      const lunarImage = getLunarImageForDate(date);
+                      const lunarImage = getLunarImageForDate(dayDate(cycle.currentStartIso, day));
                       const label = `Día ${day}${isToday ? ", hoy" : isPast ? ", disponible" : ", próximo"}`;
                       return (
                         <button type="button" key={day} disabled={!available} onClick={() => openDay(day)} className={`${styles.day} ${isToday ? styles.today : isPast ? styles.past : styles.future}`} aria-label={`${available ? "Abrir " : ""}${label}, ${lunarImage.name}`} aria-haspopup={available ? "dialog" : undefined} aria-current={isToday ? "date" : undefined} title={`${label}, ${lunarImage.name}`}>

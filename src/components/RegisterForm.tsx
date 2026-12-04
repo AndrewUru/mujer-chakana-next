@@ -3,13 +3,13 @@
 import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import Image from "next/image";
 import { supabase } from "@/lib/supabaseClient";
 import { authErrorMessage } from "@/lib/authErrors";
 import { Loader2, AlertCircle, MailCheck } from "lucide-react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { DURATION, enter } from "@/lib/motion";
-import GoogleSignInButton from "./GoogleSignInButton";
+import GoogleSignInButton, { GoogleRedirectButton } from "./GoogleSignInButton";
+import { destinationProblem, profileDestination, signInWithGoogleToken, startGoogleRedirect } from "@/lib/authFlow";
 
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const passwordMinLength = 6;
@@ -48,48 +48,25 @@ export default function RegisterForm() {
 
     try {
       // Supabase crea la cuenta si es nueva; el trigger crea su perfil gratuito.
-      const { data, error } = await supabase.auth.signInWithIdToken({
-        provider: "google",
-        token,
-        nonce,
-      });
-      if (error || !data.user) throw error ?? new Error("Missing user");
-
-      const { data: perfiles, error: profileError } = await supabase
-        .from("perfiles")
-        .select("perfil_completo")
-        .eq("user_id", data.user.id);
-
-      if (profileError || !perfiles?.length) {
-        setFeedback("Tu sesión con Google está iniciada, pero no pudimos cargar tu perfil. Intenta acceder desde Iniciar sesión.");
-        setGoogleLoading(false);
-        return;
-      }
-
-      router.replace(perfiles[0].perfil_completo ? "/bienvenida" : "/setup");
+      const destination = await signInWithGoogleToken(supabase, token, nonce);
+      if (destination.ok) { router.replace(destination.path); return; }
+      setFeedback(destination.reason === "google"
+        ? "No pudimos completar el registro con Google. Inténtalo de nuevo o regístrate con tu correo."
+        : destinationProblem(destination.reason));
     } catch {
-      setFeedback("No pudimos completar el registro con Google. Inténtalo de nuevo o regístrate con tu correo.");
-      setGoogleLoading(false);
+      setFeedback("No pudimos conectar con el servicio de acceso. Comprueba tu conexión e inténtalo de nuevo.");
     }
+    setGoogleLoading(false);
   };
 
+  // Reutiliza el retorno autorizado y la comprobación de perfil del login.
   const handleGoogleSignUp = async () => {
     if (loading || googleLoading) return;
     setGoogleLoading(true);
     setFeedback("");
     setSuccess(false);
-
-    try {
-      const { error } = await supabase.auth.signInWithOAuth({
-        provider: "google",
-        options: {
-          // Reutiliza el retorno autorizado y la comprobación de perfil del login.
-          redirectTo: `${window.location.origin}/auth/login`,
-          queryParams: { prompt: "select_account" },
-        },
-      });
-      if (error) throw error;
-    } catch {
+    const started = await startGoogleRedirect(supabase).catch(() => false);
+    if (!started) {
       setFeedback("No pudimos abrir Google. Inténtalo de nuevo o regístrate con tu correo.");
       setGoogleLoading(false);
     }
@@ -196,35 +173,21 @@ export default function RegisterForm() {
         ]);
 
         if (insertError) {
-          setFeedback(`Error al crear el perfil: ${insertError.message}`);
+          setFeedback("Tu cuenta se creó, pero no pudimos preparar tu perfil. Inicia sesión para volver a intentarlo.");
           setLoading(false);
           return;
         }
       }
 
-      const today = new Date().toISOString().split("T")[0];
-      const arquetipoInicial = "La Visionaria";
-      const descripcionInicial =
-        "En su cueva interior, La Visionaria recibe imagenes, suenos y revelaciones. Dia para descansar y visionar el ciclo que comienza.";
-
-      const { error: cicloError } = await supabase
-        .from("mujer_chakana")
-        .insert([
-          {
-            user_id: user.id,
-            dia_ciclo: 1,
-            semana: 1,
-            fecha: today,
-            arquetipo: arquetipoInicial,
-            descripcion: descripcionInicial,
-          },
-        ]);
-
-      if (cicloError) {
-        console.error("Error al asignar dia 1 del ciclo:", cicloError.message);
+      // Sin fecha de inicio no se crea ningún día del ciclo: se configura en /setup.
+      const destination = await profileDestination(supabase, user.id);
+      if (!destination.ok) {
+        setFeedback(destinationProblem(destination.reason));
+        setLoading(false);
+        return;
       }
-
-      router.push("/bienvenida");
+      router.push(destination.path);
+      return;
     }
 
     setLoading(false);
@@ -242,22 +205,7 @@ export default function RegisterForm() {
       <GoogleSignInButton
         onIdToken={(token, nonce) => void handleGoogleIdToken(token, nonce)}
         disabled={loading || googleLoading}
-        fallback={
-          <button
-            type="button"
-            onClick={handleGoogleSignUp}
-            disabled={loading || googleLoading}
-            data-google-sign-in
-            className="flex min-h-12 w-full items-center justify-center gap-3 rounded-xl border border-stone-300 bg-white px-4 py-3 text-sm font-semibold text-stone-800 transition hover:bg-stone-50 disabled:cursor-not-allowed disabled:opacity-60"
-          >
-            {googleLoading ? (
-              <Loader2 className="h-5 w-5 animate-spin" aria-hidden="true" />
-            ) : (
-              <Image src="/google-icon.svg" alt="" width={20} height={20} />
-            )}
-            <span>{googleLoading ? "Abriendo Google…" : "Continuar con Google"}</span>
-          </button>
-        }
+        fallback={<GoogleRedirectButton onClick={() => void handleGoogleSignUp()} disabled={loading || googleLoading} loading={googleLoading} />}
       />
       {googleLoading && (
         <p role="status" className="-mt-2 flex items-center justify-center gap-2 text-xs text-rose-500">
@@ -383,8 +331,8 @@ export default function RegisterForm() {
       </div>
 
       <div data-account-note className="rounded-3xl border border-amber-200/60 bg-amber-50/70 px-5 py-4 text-xs text-amber-700">
-        <strong>Importante:</strong> al registrarte con correo configuraremos tu ciclo en
-        el día 1. Podrás ajustarlo desde el dashboard cuando lo necesites.
+        <strong>Después del registro</strong> elegirás cómo acompañarte: con la Luna, con
+        tu ciclo corporal o con ambos. No contamos ningún día hasta que lo configures.
       </div>
 
       <motion.button
