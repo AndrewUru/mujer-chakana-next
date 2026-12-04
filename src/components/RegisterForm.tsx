@@ -3,11 +3,13 @@
 import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
+import Image from "next/image";
 import { supabase } from "@/lib/supabaseClient";
 import { authErrorMessage } from "@/lib/authErrors";
 import { Loader2, AlertCircle, MailCheck } from "lucide-react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { DURATION, enter } from "@/lib/motion";
+import GoogleSignInButton from "./GoogleSignInButton";
 
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const passwordMinLength = 6;
@@ -33,9 +35,65 @@ export default function RegisterForm() {
     username: false,
   });
   const [loading, setLoading] = useState(false);
+  const [googleLoading, setGoogleLoading] = useState(false);
   const [feedback, setFeedback] = useState("");
   const [success, setSuccess] = useState(false);
   const tipoPlan = "gratuito";
+
+  const handleGoogleIdToken = async (token: string, nonce: string) => {
+    if (loading || googleLoading) return;
+    setGoogleLoading(true);
+    setFeedback("");
+    setSuccess(false);
+
+    try {
+      // Supabase crea la cuenta si es nueva; el trigger crea su perfil gratuito.
+      const { data, error } = await supabase.auth.signInWithIdToken({
+        provider: "google",
+        token,
+        nonce,
+      });
+      if (error || !data.user) throw error ?? new Error("Missing user");
+
+      const { data: perfiles, error: profileError } = await supabase
+        .from("perfiles")
+        .select("perfil_completo")
+        .eq("user_id", data.user.id);
+
+      if (profileError || !perfiles?.length) {
+        setFeedback("Tu sesión con Google está iniciada, pero no pudimos cargar tu perfil. Intenta acceder desde Iniciar sesión.");
+        setGoogleLoading(false);
+        return;
+      }
+
+      router.replace(perfiles[0].perfil_completo ? "/bienvenida" : "/setup");
+    } catch {
+      setFeedback("No pudimos completar el registro con Google. Inténtalo de nuevo o regístrate con tu correo.");
+      setGoogleLoading(false);
+    }
+  };
+
+  const handleGoogleSignUp = async () => {
+    if (loading || googleLoading) return;
+    setGoogleLoading(true);
+    setFeedback("");
+    setSuccess(false);
+
+    try {
+      const { error } = await supabase.auth.signInWithOAuth({
+        provider: "google",
+        options: {
+          // Reutiliza el retorno autorizado y la comprobación de perfil del login.
+          redirectTo: `${window.location.origin}/auth/login`,
+          queryParams: { prompt: "select_account" },
+        },
+      });
+      if (error) throw error;
+    } catch {
+      setFeedback("No pudimos abrir Google. Inténtalo de nuevo o regístrate con tu correo.");
+      setGoogleLoading(false);
+    }
+  };
 
   const isEmailInvalid = useMemo(
     () => touched.email && !emailPattern.test(form.email.trim()),
@@ -61,6 +119,7 @@ export default function RegisterForm() {
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    if (loading || googleLoading) return;
 
     setTouched({
       email: true,
@@ -180,6 +239,40 @@ export default function RegisterForm() {
       className="flex flex-col gap-5 text-left"
       aria-label="Formulario de registro"
     >
+      <GoogleSignInButton
+        onIdToken={(token, nonce) => void handleGoogleIdToken(token, nonce)}
+        disabled={loading || googleLoading}
+        fallback={
+          <button
+            type="button"
+            onClick={handleGoogleSignUp}
+            disabled={loading || googleLoading}
+            data-google-sign-in
+            className="flex min-h-12 w-full items-center justify-center gap-3 rounded-xl border border-stone-300 bg-white px-4 py-3 text-sm font-semibold text-stone-800 transition hover:bg-stone-50 disabled:cursor-not-allowed disabled:opacity-60"
+          >
+            {googleLoading ? (
+              <Loader2 className="h-5 w-5 animate-spin" aria-hidden="true" />
+            ) : (
+              <Image src="/google-icon.svg" alt="" width={20} height={20} />
+            )}
+            <span>{googleLoading ? "Abriendo Google…" : "Continuar con Google"}</span>
+          </button>
+        }
+      />
+      {googleLoading && (
+        <p role="status" className="-mt-2 flex items-center justify-center gap-2 text-xs text-rose-500">
+          <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+          Completando el registro con Google…
+        </p>
+      )}
+      <p className="text-center text-xs leading-relaxed opacity-75">
+        Crea tu cuenta con Google sin contraseña. Si ya tienes una cuenta con Google, entrarás directamente.
+      </p>
+      <div data-auth-divider className="flex items-center gap-3 text-xs text-rose-500">
+        <span className="h-px flex-1 bg-current opacity-20" aria-hidden="true" />
+        <span>o regístrate con tu correo</span>
+        <span className="h-px flex-1 bg-current opacity-20" aria-hidden="true" />
+      </div>
       <div className="space-y-2">
         <label
           htmlFor="username"
@@ -195,7 +288,7 @@ export default function RegisterForm() {
           onChange={handleChange("username")}
           onBlur={() => setTouched((prev) => ({ ...prev, username: true }))}
           required
-          disabled={loading}
+          disabled={loading || googleLoading}
           whileFocus={reduceMotion ? undefined : { scale: 1.01 }}
           className="w-full rounded-xl border border-rose-100 bg-white/70 px-4 py-3 text-sm text-rose-900 shadow-inner placeholder:text-rose-400 focus:border-rose-300 focus:outline-none focus:ring-2 focus:ring-rose-200 transition disabled:opacity-60"
           aria-invalid={isUsernameInvalid}
@@ -230,7 +323,7 @@ export default function RegisterForm() {
             onChange={handleChange("email")}
             onBlur={() => setTouched((prev) => ({ ...prev, email: true }))}
             required
-            disabled={loading}
+            disabled={loading || googleLoading}
             whileFocus={reduceMotion ? undefined : { scale: 1.01 }}
             className="w-full rounded-xl border border-rose-100 bg-white/70 px-4 py-3 text-sm text-rose-900 shadow-inner placeholder:text-rose-400 focus:border-rose-300 focus:outline-none focus:ring-2 focus:ring-rose-200 transition disabled:opacity-60"
             autoComplete="email"
@@ -269,7 +362,7 @@ export default function RegisterForm() {
           onChange={handleChange("password")}
           onBlur={() => setTouched((prev) => ({ ...prev, password: true }))}
           required
-          disabled={loading}
+          disabled={loading || googleLoading}
           whileFocus={reduceMotion ? undefined : { scale: 1.01 }}
           className="w-full rounded-xl border border-rose-100 bg-white/70 px-4 py-3 text-sm text-rose-900 shadow-inner placeholder:text-rose-400 focus:border-rose-300 focus:outline-none focus:ring-2 focus:ring-rose-200 transition disabled:opacity-60"
           autoComplete="new-password"
@@ -290,13 +383,13 @@ export default function RegisterForm() {
       </div>
 
       <div data-account-note className="rounded-3xl border border-amber-200/60 bg-amber-50/70 px-5 py-4 text-xs text-amber-700">
-        <strong>Importante:</strong> al crear tu cuenta configuraremos tu ciclo en
+        <strong>Importante:</strong> al registrarte con correo configuraremos tu ciclo en
         el día 1. Podrás ajustarlo desde el dashboard cuando lo necesites.
       </div>
 
       <motion.button
         type="submit"
-        disabled={loading}
+        disabled={loading || googleLoading}
         whileHover={reduceMotion ? undefined : { scale: loading ? 1 : 1.02 }}
         whileTap={reduceMotion ? undefined : { scale: loading ? 1 : 0.96 }}
         className="flex min-h-11 items-center justify-center gap-2 rounded-xl bg-gradient-to-br from-rose-600 via-rose-700 to-rose-800 px-4 py-3 text-sm font-semibold text-white shadow-lg transition hover:shadow-xl disabled:cursor-not-allowed disabled:opacity-60"
