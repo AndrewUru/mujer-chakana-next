@@ -2,6 +2,7 @@
 
 import { useRef, useState, type CSSProperties } from "react";
 import { ArrowUpRight, BookOpen, Headphones, LoaderCircle, Pause, Play, RefreshCcw, RotateCcw, RotateCw, Volume2, VolumeX, X } from "lucide-react";
+import { usePlayableMedia } from "@/lib/protectedMedia";
 import styles from "./resource.module.css";
 
 function safeResourceUrl(value: string) {
@@ -112,7 +113,10 @@ function VideoPlayer({ url, title, poster }: { url: string; title: string; poste
 }
 
 export default function ResourceContent({ type, url, title, poster }: { type: string; url: string; title: string; poster?: string }) {
-  const safeUrl = safeResourceUrl(url);
+  // Los archivos subidos al panel están en un bucket privado: se abren con un enlace firmado.
+  const checkedUrl = safeResourceUrl(url);
+  const safeUrl = usePlayableMedia(checkedUrl);
+  if (checkedUrl && !safeUrl) return <p role="status">Preparando tu acceso al contenido…</p>;
   if (!safeUrl) return <p className={styles.mediaError} role="status">El archivo todavía no está disponible. Vuelve a la biblioteca para explorar otros recursos.</p>;
   if (type === "audio") return <AudioPlayer url={safeUrl} title={title} />;
   if (type === "pdf") return <PdfReader url={safeUrl} title={title} />;

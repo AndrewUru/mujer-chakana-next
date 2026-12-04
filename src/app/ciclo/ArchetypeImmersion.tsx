@@ -5,6 +5,7 @@ import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowLeft, ArrowRight, ArrowUpRight, AudioLines, BookOpen, Pause, Play, Sparkles, X } from "lucide-react";
 import { DURATION, enter } from "@/lib/motion";
+import { usePlayableMedia } from "@/lib/protectedMedia";
 import ElementAtmosphere, { type Mood } from "./ElementAtmosphere";
 import styles from "./immersion.module.css";
 
@@ -98,8 +99,11 @@ export default function ArchetypeImmersion({ days, day, today, onChange, onClose
   const current = days[index];
   const mood = MOODS[moodOf(current.elemento)];
   const week = WEEK_META[current.semana];
+  // Audio y ritual están en buckets privados: hace falta un enlace firmado.
+  const audioSrc = usePlayableMedia(current.audio_url);
+  const ritualSrc = usePlayableMedia(current.ritual_pdf);
 
-  const go = useCallback((offset: number) => {
+  const go =useCallback((offset: number) => {
     const next = days[(index + offset + days.length) % days.length];
     setRitualOpen(false);
     onChange(next.dia_ciclo);
@@ -184,7 +188,9 @@ export default function ArchetypeImmersion({ days, day, today, onChange, onClose
             <p className={styles.description}>{current.descripcion}</p>
             {current.tip_extra && <p className={styles.tip}><Sparkles aria-hidden="true" /><span>{current.tip_extra}</span></p>}
 
-            {current.audio_url && <AudioPlayer key={current.audio_url} src={current.audio_url} title={current.arquetipo} />}
+            {current.audio_url && (audioSrc
+              ? <AudioPlayer key={audioSrc} src={audioSrc} title={current.arquetipo} />
+              : <p className={styles.player} role="status">Preparando el audio…</p>)}
 
             {current.ritual_pdf && (
               <section className={styles.ritual} aria-label="Ritual del día">
@@ -192,10 +198,10 @@ export default function ArchetypeImmersion({ days, day, today, onChange, onClose
                   <button type="button" aria-expanded={ritualOpen} aria-controls="immersion-ritual" onClick={() => setRitualOpen(open => !open)}>
                     <BookOpen aria-hidden="true" /> {ritualOpen ? "Cerrar el ritual" : "Leer el ritual aquí"}
                   </button>
-                  <a href={current.ritual_pdf} target="_blank" rel="noopener noreferrer">Abrir PDF <ArrowUpRight aria-hidden="true" /></a>
+                  {ritualSrc && <a href={ritualSrc} target="_blank" rel="noopener noreferrer">Abrir PDF <ArrowUpRight aria-hidden="true" /></a>}
                 </div>
                 <div id="immersion-ritual" hidden={!ritualOpen}>
-                  {ritualOpen && <iframe src={current.ritual_pdf} title={`Ritual de ${current.arquetipo}`} />}
+                  {ritualOpen && (ritualSrc ? <iframe src={ritualSrc} title={`Ritual de ${current.arquetipo}`} /> : <p role="status">Preparando el ritual…</p>)}
                 </div>
               </section>
             )}

@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useRef, useState } from "react";
 import { resourceOptions, validateArchetypeResource, type ResourceKind } from "@/lib/archetypeResources";
+import { usePlayableMedia } from "@/lib/protectedMedia";
 import styles from "./ArchetypeImagePicker.module.css";
 
 type Props = {
@@ -25,7 +26,9 @@ export default function ArchetypeResourcePicker({ kind, title, currentUrl, file,
     setPreview(url);
     return () => URL.revokeObjectURL(url);
   }, [file]);
-  const url = preview || currentUrl;
+  // El archivo ya guardado está en un bucket privado: se previsualiza con un enlace firmado.
+  const currentSrc = usePlayableMedia(file ? null : currentUrl);
+  const url = preview || currentSrc;
 
   return <section className={styles.picker} aria-labelledby={`${id}-title`}>
     <h2 id={`${id}-title`}>{title ?? options.label}</h2>
