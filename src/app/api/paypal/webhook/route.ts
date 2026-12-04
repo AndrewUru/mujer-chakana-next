@@ -2,12 +2,14 @@ import { NextResponse } from "next/server";
 import { serviceClient } from "@/lib/supabaseAdmin";
 import { isSubscriptionId, nextBillingDate, verifyWebhook, type PayPalSubscription } from "@/lib/paypal";
 import { planTypeFromId } from "@/lib/paypalPlans";
+import { INACTIVE, paidUntil, today } from "@/lib/subscriptionAccess";
 
 export const dynamic = "force-dynamic";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const ACTIVATED = ["BILLING.SUBSCRIPTION.ACTIVATED", "BILLING.SUBSCRIPTION.RE-ACTIVATED"];
-const ENDED = ["BILLING.SUBSCRIPTION.CANCELLED", "BILLING.SUBSCRIPTION.SUSPENDED", "BILLING.SUBSCRIPTION.EXPIRED"];
+const CANCELLED = "BILLING.SUBSCRIPTION.CANCELLED";
+const ENDED = ["BILLING.SUBSCRIPTION.SUSPENDED", "BILLING.SUBSCRIPTION.EXPIRED"];
 
 // PayPal avisa aquí de altas, cancelaciones, impagos y vencimientos, de modo
 // que el acceso sigue al estado real del cobro aunque la usuaria no vuelva a la app.
@@ -39,11 +41,27 @@ export async function POST(request: Request) {
           .eq("user_id", subscription.custom_id);
         if (error) throw error;
       }
-    } else if (ENDED.includes(event.event_type)) {
-      const { error } = await admin
+    } else if (event.event_type === CANCELLED) {
+      // Cancelada desde PayPal: conserva el acceso hasta el final de lo pagado.
+      // Si se canceló desde la app, el perfil ya no guarda este id y no se toca.
+      const { data: profile, error: profileError } = await admin
         .from("perfiles")
-        .update({ suscripcion_activa: false, tipo_plan: "gratuito", fecha_expiracion: null })
-        .eq("paypal_subscription_id", subscription.id);
+        .select("user_id, fecha_expiracion")
+        .eq("paypal_subscription_id", subscription.id)
+        .maybeSingle();
+      if (profileError) throw profileError;
+      if (profile) {
+        const accessUntil = paidUntil(subscription, planTypeFromId(subscription.plan_id), profile.fecha_expiracion);
+        const keepsAccess = Boolean(accessUntil && accessUntil >= today());
+        const { error } = await admin
+          .from("perfiles")
+          .update(keepsAccess ? { paypal_subscription_id: null, fecha_expiracion: accessUntil } : INACTIVE)
+          .eq("user_id", profile.user_id);
+        if (error) throw error;
+      }
+    } else if (ENDED.includes(event.event_type)) {
+      // Impago (suspendida) o vencida: el periodo no está pagado, se cierra ya.
+      const { error } = await admin.from("perfiles").update(INACTIVE).eq("paypal_subscription_id", subscription.id);
       if (error) throw error;
     }
 

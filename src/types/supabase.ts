@@ -14,6 +14,8 @@ export interface Database {
           rol: string;
           tipo_plan: string;
           email: string;
+          fecha_expiracion: string | null;
+          paypal_subscription_id: string | null;
         };
         Insert: {
           id?: string;

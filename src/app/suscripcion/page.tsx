@@ -44,9 +44,9 @@ export default function SuscripcionPage() {
         .eq("user_id", user.id)
         .single();
 
+      // Ya tiene acceso (también si canceló y aún le queda periodo): ver su estado.
       if (perfil?.suscripcion_activa) {
-        alert(`Ya tienes una suscripción ${perfil.tipo_plan}.`);
-        router.push("/dashboard");
+        router.replace("/suscripcion/gestionar");
         return;
       }
 

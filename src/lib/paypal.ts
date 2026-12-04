@@ -15,7 +15,7 @@ export interface PayPalSubscription {
   status: string;
   plan_id: string;
   custom_id?: string;
-  billing_info?: { next_billing_time?: string };
+  billing_info?: { next_billing_time?: string; last_payment?: { time?: string } };
 }
 
 export function isPayPalConfigured() {

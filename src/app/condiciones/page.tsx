@@ -12,7 +12,7 @@ export const metadata = publicMetadata(
 );
 
 const CONTACT_EMAIL = "samariluz@uantak.com";
-const LAST_UPDATED = "1 de diciembre de 2026";
+const LAST_UPDATED = "5 de diciembre de 2026";
 
 const SECTIONS = [
   { id: "aceptacion", title: "Quiénes somos y qué aceptas" },
@@ -197,8 +197,9 @@ export default function CondicionesServicio() {
               <strong>Puedes cancelar cuando quieras</strong> desde{" "}
               <Link href="/suscripcion/gestionar">Gestionar mi suscripción</Link> o
               desde tu cuenta de PayPal. Al cancelar, PayPal deja de realizar cobros y
-              el acceso a los contenidos de la membresía termina en ese momento. Tu
-              cuenta, tu diario y el acceso gratuito se mantienen.
+              conservas el acceso a los contenidos de la membresía hasta el final del
+              periodo que ya has pagado. Después, tu cuenta, tu diario y el acceso
+              gratuito se mantienen.
             </p>
             <p>
               <strong>Derecho de desistimiento:</strong> como consumidora, dispones de
