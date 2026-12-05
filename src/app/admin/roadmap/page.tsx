@@ -42,6 +42,12 @@ const today = () => new Date().toISOString().slice(0, 10);
 const shortDate = (value: string) => new Date(value.length === 10 ? `${value}T12:00:00` : value).toLocaleDateString("es-ES", { day: "numeric", month: "short" });
 const initials = (name: string) => name.split(/[\s@._-]+/).filter(Boolean).slice(0, 2).map(part => part[0]!.toUpperCase()).join("");
 
+// Las notas que vienen de la pizarra repiten el título en la primera línea del texto.
+function noteBody(note: Item) {
+  const text = note.descripcion.trim();
+  return text.startsWith(note.titulo) ? text.slice(note.titulo.length).trim() : text;
+}
+
 function byPriority(a: Item, b: Item) {
   return PRIORIDADES[b.prioridad].rank - PRIORIDADES[a.prioridad].rank
     || (a.fecha_objetivo ?? "9999").localeCompare(b.fecha_objetivo ?? "9999")
@@ -246,7 +252,7 @@ export default function RoadmapPage() {
             <header><div><h2 id="notes-title">Notas</h2><small>Acuerdos, recordatorios y contexto</small></div><button type="button" className="admin-button" onClick={() => setDraft(emptyDraft("nota"))}><Plus size={14} aria-hidden="true" /> Nota</button></header>
             {notes.length ? notes.map(note => <article key={note.id} className="roadmap-note">
               <h3><button type="button" onClick={() => open(note)}>{note.titulo}</button></h3>
-              {note.descripcion && note.descripcion !== note.titulo && <p>{note.descripcion}</p>}
+              {noteBody(note) && <p>{noteBody(note)}</p>}
               <small>{adminName(note.responsable) ? `${adminName(note.responsable)} · ` : ""}{shortDate(note.updated_at)}</small>
             </article>) : <p className="roadmap-empty">Todavía no hay notas.</p>}
           </aside>
