@@ -20,6 +20,7 @@ import WeeklyArchetypes from "@/components/WeeklyArchetypes";
 import ExperienceSummary from "@/components/ExperienceSummary";
 import { defaultPreferences, experienceAt, localDate, SYMBOLIC_DAYS, type ExperiencePreferences } from "@/lib/experience";
 import { loadExperience } from "@/lib/experience-store";
+import { getVerifiedUser } from "@/lib/authFlow";
 import { GlassCard, PrimaryAction } from "@/components/ui/AppPrimitives";
 import BrandLogo from "@/components/ui/BrandLogo";
 import { EstadoCiclo, Recurso } from "@/types/index";
@@ -103,10 +104,9 @@ export default function DashboardPage() {
     try {
     setLoadingMessage("Conectando con tu perfil...");
 
-    const {
-      data: { user },
-      error: authError,
-    } = await supabase.auth.getUser();
+    // Renueva un token caducado y, si no se puede, cierra la sesión local: así no
+    // hay bucle entre /dashboard y la portada.
+    const { user, error: authError } = await getVerifiedUser(supabase);
 
     // Un fallo de red no es una sesión cerrada.
     if (authError && isAuthRetryableFetchError(authError)) throw authError;

@@ -1,4 +1,30 @@
-import type { SupabaseClient } from "@supabase/supabase-js";
+import { isAuthRetryableFetchError, type AuthError, type SupabaseClient, type User } from "@supabase/supabase-js";
+
+/**
+ * Usuaria verificada por el servidor. Si el token guardado ya no vale (caducó sin
+ * renovarse, p. ej. con el reloj del dispositivo atrasado), renueva la sesión una
+ * vez; si tampoco se puede, cierra la sesión en este navegador. Sin ese cierre, la
+ * portada (que solo mira la sesión guardada) devolvería a /dashboard en bucle.
+ * Un fallo de red se devuelve tal cual: no es una sesión cerrada.
+ */
+export async function getVerifiedUser(client: SupabaseClient): Promise<{ user: User | null; error: AuthError | null }> {
+  const first = await client.auth.getUser();
+  if (first.data.user) return { user: first.data.user, error: null };
+  if (!first.error || first.error.name === "AuthSessionMissingError" || isAuthRetryableFetchError(first.error)) {
+    return { user: null, error: first.error };
+  }
+
+  const { error: refreshError } = await client.auth.refreshSession();
+  if (!refreshError) {
+    const second = await client.auth.getUser();
+    if (second.data.user) return { user: second.data.user, error: null };
+  } else if (isAuthRetryableFetchError(refreshError)) {
+    return { user: null, error: refreshError };
+  }
+
+  await client.auth.signOut({ scope: "local" });
+  return { user: null, error: null };
+}
 
 /** Adónde va una persona con sesión iniciada: a configurar su perfil o a la bienvenida. */
 export type ProfileDestination =
