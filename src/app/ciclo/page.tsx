@@ -6,7 +6,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { motion, useReducedMotion } from "framer-motion";
 import { DURATION, enter } from "@/lib/motion";
-import { AlertTriangle, ArrowDown, ArrowUpRight, AudioLines, FileText, Sparkles } from "lucide-react";
+import { AlertTriangle, ArrowDown, ArrowUpRight, AudioLines, FileText, LockKeyhole, Sparkles } from "lucide-react";
 import ArchetypeImmersion, { WEEK_META, type ArquetipoDia } from "./ArchetypeImmersion";
 import { supabase } from "@/lib/supabaseClient";
 import { experienceAt, REALMS, realmHref } from "@/lib/experience";
@@ -22,6 +22,10 @@ export default function CicloPage() {
   // Día del ciclo de la usuaria (1–28) y arquetipo abierto en la vista inmersiva.
   const [today, setToday] = useState<number | null>(null);
   const [openDay, setOpenDay] = useState<number | null>(null);
+  // Sin suscripción el atlas se ve entero, pero solo el arquetipo del día está abierto.
+  const [isSubscriber, setIsSubscriber] = useState(false);
+  const isOpen = (dia: number) => isSubscriber || dia === today;
+  const enterDay = (dia: number) => (isOpen(dia) ? setOpenDay(dia) : router.push("/suscripcion"));
 
   useEffect(() => {
     let active = true;
@@ -33,16 +37,33 @@ export default function CicloPage() {
         .from("perfiles").select("suscripcion_activa, fecha_inicio")
         .eq("user_id", session.user.id).maybeSingle();
       if (perfilError) throw perfilError;
-      if (!perfil?.suscripcion_activa) return router.replace("/suscripcion");
+      const subscriber = Boolean(perfil?.suscripcion_activa);
+
+      const { preferences } = await loadExperience(supabase, session.user.id, perfil?.fecha_inicio ?? null);
+      const current = experienceAt(preferences);
+      // Sin suscripción solo se abre el arquetipo del día; sin día calculable no hay nada gratuito que mostrar.
+      if (!subscriber && !current.activeDay) return router.replace("/suscripcion");
 
       const { data, error } = await supabase.from("mujer_chakana")
         .select("id, dia_ciclo, semana, arquetipo, descripcion, imagen_url, elemento, audio_url, ritual_pdf, tip_extra")
         .order("dia_ciclo", { ascending: true });
       if (error) throw error;
-      const { preferences } = await loadExperience(supabase, session.user.id, perfil.fecha_inicio);
-      const current = experienceAt(preferences);
+      let days = (data ?? []) as ArquetipoDia[];
+      if (!subscriber) {
+        // Solo el servidor puede firmar los archivos del día para quien no está suscrita.
+        const todayMedia = await fetch("/api/ciclo/hoy", { headers: { Authorization: `Bearer ${session.access_token}` } })
+          .then(response => (response.ok ? response.json() : null)).catch(() => null);
+        days = days.map(item => item.dia_ciclo !== current.activeDay
+          ? { ...item, audio_url: undefined, ritual_pdf: undefined }
+          : todayMedia?.day === item.dia_ciclo ? { ...item, audio_url: todayMedia.audio_url ?? undefined, ritual_pdf: todayMedia.ritual_pdf ?? undefined } : item);
+      }
       const requested = Number(new URLSearchParams(window.location.search).get("dia"));
-      if (active) { setCiclo(data ?? []); setToday(current.activeDay); if (Number.isInteger(requested) && requested >= 1 && requested <= 28) setOpenDay(requested); setLoading(false); }
+      const validRequest = Number.isInteger(requested) && requested >= 1 && requested <= 28;
+      if (active) {
+        setCiclo(days); setToday(current.activeDay); setIsSubscriber(subscriber);
+        if (validRequest) setOpenDay(subscriber ? requested : current.activeDay);
+        setLoading(false);
+      }
 
     }
     void loadAtlas().catch(() => { if (active) { setLoadError(true); setLoading(false); } });
@@ -58,6 +79,7 @@ export default function CicloPage() {
   }, [ciclo]);
 
   const todayItem = today ? ciclo.find(item => item.dia_ciclo === today) : undefined;
+  const immersionDays = isSubscriber ? ciclo : todayItem ? [todayItem] : [];
 
   if (loading) return (
     <main className={styles.loading} role="status" aria-live="polite">
@@ -86,6 +108,7 @@ export default function CicloPage() {
             <p>Atlas cíclico</p><h1>Veintiocho voces.<em>Una sola vuelta.</em></h1>
             <div className={styles.heroIntro}><span>01</span><p>Explora las 28 presencias originales y sus enseñanzas. Este recorrido simbólico es independiente de la duración de tu ciclo menstrual.</p></div>
             {todayItem && <button type="button" className={styles.todayCue} onClick={() => setOpenDay(todayItem.dia_ciclo)}><span>Hoy · Día {String(todayItem.dia_ciclo).padStart(2, "0")}</span><strong>{todayItem.arquetipo}</strong><ArrowUpRight aria-hidden="true" /></button>}
+            {!isSubscriber && <p className={styles.memberNote}>Tu arquetipo de hoy está abierto para ti, con su audio y su ritual. <Link href="/suscripcion">La membresía abre las 28 presencias</Link>.</p>}
           </motion.div>
           <motion.div className={styles.orbit} initial={reduceMotion ? false : { opacity: 0, scale: .82 }} animate={{ opacity: 1, scale: 1 }} transition={{ ...enter(DURATION.reveal), delay: .15 }} aria-hidden="true">
             <div className={styles.orbitRing}>{Array.from({ length: 28 }, (_, index) => <i key={index} style={{ "--index": index } as CSSProperties} />)}</div>
@@ -123,20 +146,27 @@ export default function CicloPage() {
                           <Sparkles aria-hidden="true" />
                         </div>
                       )}
-                      <button type="button" className={styles.cardEnter} tabIndex={-1} aria-hidden="true" onClick={() => setOpenDay(day.dia_ciclo)} />
+                      <button type="button" className={styles.cardEnter} tabIndex={-1} aria-hidden="true" onClick={() => enterDay(day.dia_ciclo)} />
                       {day.dia_ciclo === today && <span className={styles.todayBadge}>Tu día de hoy</span>}
                       <div className={styles.cardVeil} /><span className={styles.dayIndex}>{String(day.dia_ciclo).padStart(2, "0")}</span>
                       <span className={styles.element}>{day.elemento === "Cielo" ? "Aire · Cielo" : day.elemento}</span>
                     </div>
                     <div className={styles.cardBody}>
                       <p>Día {day.dia_ciclo} · Semana {day.semana}</p><h3>{day.arquetipo}</h3><div className={styles.divider} />
-                      <p className={styles.description}>{day.descripcion}</p>
-                      {day.tip_extra && <p className={styles.tip}><Sparkles aria-hidden="true" />{day.tip_extra}</p>}
-                      <div className={styles.resources}>
-                        <button type="button" className={styles.enter} onClick={() => setOpenDay(day.dia_ciclo)} aria-label={`Entrar en ${day.arquetipo}, día ${day.dia_ciclo}`}>Entrar <ArrowUpRight aria-hidden="true" /></button>
-                        {day.audio_url && <span className={styles.inside}><AudioLines aria-hidden="true" /> Audio</span>}
-                        {day.ritual_pdf && <span className={styles.inside}><FileText aria-hidden="true" /> Ritual</span>}
-                      </div>
+                      {isOpen(day.dia_ciclo) ? <>
+                        <p className={styles.description}>{day.descripcion}</p>
+                        {day.tip_extra && <p className={styles.tip}><Sparkles aria-hidden="true" />{day.tip_extra}</p>}
+                        <div className={styles.resources}>
+                          <button type="button" className={styles.enter} onClick={() => setOpenDay(day.dia_ciclo)} aria-label={`Entrar en ${day.arquetipo}, día ${day.dia_ciclo}`}>Entrar <ArrowUpRight aria-hidden="true" /></button>
+                          {day.audio_url && <span className={styles.inside}><AudioLines aria-hidden="true" /> Audio</span>}
+                          {day.ritual_pdf && <span className={styles.inside}><FileText aria-hidden="true" /> Ritual</span>}
+                        </div>
+                      </> : (
+                        <div className={styles.resources}>
+                          <Link className={styles.enter} href="/suscripcion" aria-label={`${day.arquetipo}, día ${day.dia_ciclo}: disponible con la membresía`}><LockKeyhole aria-hidden="true" /> Con la membresía</Link>
+                          <span className={styles.inside}>Enseñanza · Audio · Ritual</span>
+                        </div>
+                      )}
                     </div>
                   </article>
                 ))}
@@ -146,7 +176,7 @@ export default function CicloPage() {
         })}
       </div>
 
-      {openDay !== null && <ArchetypeImmersion days={ciclo} day={openDay} today={today} onChange={setOpenDay} onClose={() => setOpenDay(null)} />}
+      {openDay !== null && immersionDays.length > 0 && <ArchetypeImmersion days={immersionDays} day={openDay} today={today} onChange={setOpenDay} onClose={() => setOpenDay(null)} />}
 
       <footer className={styles.footer}><span>Fin del atlas / Inicio de otra vuelta</span><h2>La observación continúa en ti.</h2><Link href="/dashboard">Volver a mi día <ArrowUpRight /></Link></footer>
     </main>

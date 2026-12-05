@@ -2,20 +2,11 @@
 
 import { useEffect, useState } from "react";
 import { supabase } from "@/lib/supabaseClient";
+import { protectedMediaPath, SIGNED_URL_SECONDS } from "@/lib/protectedMediaPath";
 
-// Buckets privados (supabase/migrations/202612040002_paid_media_private.sql).
 // Guardamos la URL pública como referencia; para reproducir el archivo hace falta
 // un enlace firmado, y Storage solo lo firma si la usuaria tiene acceso.
-const PROTECTED_BUCKETS = ["arquetipo-recursos", "recursos-archivos"];
-const SIGNED_URL_SECONDS = 60 * 60;
-
-/** Extrae bucket y ruta de una URL de Storage de un bucket protegido; null si no lo es. */
-export function protectedMediaPath(url: string | null | undefined): { bucket: string; path: string } | null {
-  if (!url) return null;
-  const match = url.match(/\/storage\/v1\/object\/(?:public|sign)\/([^/?#]+)\/([^?#]+)/);
-  if (!match || !PROTECTED_BUCKETS.includes(match[1])) return null;
-  return { bucket: match[1], path: decodeURIComponent(match[2]) };
-}
+export { protectedMediaPath };
 
 /**
  * URL lista para reproducir: firmada si el archivo está en un bucket protegido.
