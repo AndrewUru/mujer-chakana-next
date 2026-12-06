@@ -611,6 +611,7 @@ export default function Home() {
             <footer className={styles.storyFooter}>
               <span>Ginergética · 2026</span>
               <nav aria-label="Explorar Ginergética" className={styles.footerLinks}>
+                <Link href="/aprende">Aprende</Link>
                 <Link href="/recursos">Biblioteca</Link>
                 <Link href="/manual">Cómo funciona</Link>
                 <Link href="/suscripcion">Planes</Link>
