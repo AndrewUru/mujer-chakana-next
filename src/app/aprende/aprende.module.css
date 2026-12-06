@@ -14,7 +14,7 @@
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); gap: 1.4rem; max-width: 72rem; margin: 0 auto; padding: 0; list-style: none; }
 .card { display: flex; flex-direction: column; height: 100%; border: 1px solid #e2b0c538; border-radius: 1.4rem; padding: 1.8rem; background: linear-gradient(150deg, #442639c9, #22141feb); text-decoration: none; transition: border-color .2s, transform .2s; }
 .card:hover { border-color: #ebacc580; transform: translateY(-2px); }
-.card h2 { font: 600 1.7rem/1.12 var(--font-display), Georgia, serif; letter-spacing: -.015em; color: #fff4ed; margin: .9rem 0 .8rem; }
+.card :is(h2, h3) { font: 600 1.7rem/1.12 var(--font-display), Georgia, serif; letter-spacing: -.015em; color: #fff4ed; margin: .9rem 0 .8rem; }
 .card p { color: #ddbdce; font-size: .85rem; line-height: 1.75; margin: 0 0 1.4rem; }
 .card small { margin-top: auto; color: #caa4b8; font-size: .72rem; }
 .empty { max-width: 34rem; margin: 0 auto; text-align: center; color: #ddc0cf; line-height: 1.8; }
@@ -31,7 +31,7 @@
 .byline strong { color: #f3dbe6; font-weight: 700; }
 .cover { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 1.2rem; margin-bottom: 2.4rem; }
 .toc { margin: 0 0 2.6rem; padding: 1.3rem 1.5rem; border: 1px solid #e2b0c530; border-radius: 1rem; background: #ffffff08; }
-.toc ol { margin: .8rem 0 0; padding-left: 1.2rem; display: grid; gap: .45rem; font-size: .86rem; }
+.toc ol { margin: .8rem 0 0; padding: 0; list-style: none; display: grid; gap: .45rem; font-size: .86rem; }
 .toc a { text-decoration: none; }
 .body { font-size: 1.06rem; line-height: 1.85; color: #f1e2e9; }
 .body h2 { font: 600 clamp(1.7rem, 3.2vw, 2.2rem)/1.15 var(--font-display), Georgia, serif; letter-spacing: -.015em; color: #fff4ed; margin: 3rem 0 1rem; scroll-margin-top: 1.5rem; }
@@ -40,7 +40,6 @@
 .body :is(ul, ol) { margin: 0 0 1.4rem; padding-left: 1.4rem; display: grid; gap: .55rem; }
 .body ul { list-style: disc; }
 .body ol { list-style: decimal; }
-.toc ol { list-style: decimal; }
 .body li::marker { color: #eab1c8; }
 .body strong { color: #fff4ed; }
 .body a { text-decoration: underline; text-underline-offset: 3px; }
