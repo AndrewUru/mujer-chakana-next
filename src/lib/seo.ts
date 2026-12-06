@@ -24,4 +24,19 @@ export const privateMetadata: Metadata = {
   alternates: { canonical: null },
 };
 
-export const publicPages = ["/", "/manual", "/recursos", "/suscripcion", "/privacidad", "/condiciones"] as const;
+export const publicPages = [
+  "/", "/manual", "/recursos", "/suscripcion",
+  "/maiku", "/maiku/agua", "/maiku/tierra", "/maiku/fuego", "/maiku/aire", "/red-rubi", "/guias",
+  "/privacidad", "/condiciones",
+] as const;
+
+export const organizationJsonLd = {
+  "@type": "Organization",
+  "@id": `${SITE_URL}/#organization`,
+  name: SITE_NAME,
+  url: `${SITE_URL}/`,
+  logo: { "@type": "ImageObject", url: `${SITE_URL}/logo.png`, width: 1024, height: 1024 },
+};
+
+// Serializa datos estructurados sin permitir que un "<" cierre la etiqueta <script>.
+export const jsonLd = (data: object) => ({ __html: JSON.stringify({ "@context": "https://schema.org", ...data }).replace(/</g, "\\u003c") });

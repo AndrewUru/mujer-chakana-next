@@ -73,7 +73,7 @@ try {
   });
   console.log("Local Next server ready; checking rendered HTML and HTTP responses.");
   const titles = new Set();
-  for (const path of ["/", "/manual", "/recursos", "/suscripcion"]) {
+  for (const path of ["/", "/manual", "/recursos", "/suscripcion", "/maiku", "/maiku/agua", "/red-rubi", "/guias"]) {
     await check(`public metadata: ${path}`, async () => {
       const { status, body } = await html(path);
       assert.equal(status, 200);
@@ -89,12 +89,14 @@ try {
         for (const link of ["/recursos", "/manual", "/suscripcion"]) assert.ok(body.includes(`href="${link}"`));
         const structured = JSON.parse(body.match(/<script type="application\/ld\+json">(.*?)<\/script>/)?.[1]);
         assert.equal(structured["@type"], "WebSite");
+        assert.equal(structured.publisher?.["@type"], "Organization");
+        assert.match(title, /^Ginergética/);
       }
       if (path === "/recursos") assert.ok(body.includes(resources[0].titulo));
       if (path === "/suscripcion") { assert.ok(body.includes("2,99")); assert.ok(body.includes("29,99")); }
     });
   }
-  for (const path of ["/auth/login", "/admin", "/registros", "/setup", "/suscripcion/gestionar"]) {
+  for (const path of ["/auth/login", "/admin", "/registros", "/setup", "/suscripcion/gestionar", "/mi-camino"]) {
     await check(`noindex: ${path}`, async () => {
       const { body } = await html(path);
       assert.match(body, /name="robots" content="noindex, nofollow"/);
@@ -130,6 +132,7 @@ try {
   }
   await check("invalid IDs return HTTP 404", async () => {
     const response = await html("/recursos/no-disponible"); assert.equal(response.status, 404);
+    assert.equal((await html("/maiku/noexiste")).status, 404);
     assert.ok(response.body.includes('content="noindex"'));
   });
   for (const id of [privateId, missingId]) await check(`non-public resource is not indexed: ${id}`, async () => {

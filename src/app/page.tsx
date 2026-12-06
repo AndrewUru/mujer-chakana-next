@@ -1,19 +1,20 @@
 import HomeContent from "./home-content";
-import { publicMetadata, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/seo";
+import { jsonLd, organizationJsonLd, publicMetadata, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/seo";
 
-export const metadata = publicMetadata("Ciclo lunar y autoconocimiento femenino", SITE_DESCRIPTION, "/");
+// La plantilla "%s | Ginergética" del layout no se aplica a la portada: el título lleva la marca explícita.
+export const metadata = { ...publicMetadata("Ciclo lunar y autoconocimiento femenino", SITE_DESCRIPTION, "/"), title: { absolute: `${SITE_NAME}: ciclo lunar y autoconocimiento femenino` } };
 
 export default function HomePage() {
   return <>
-    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
-      "@context": "https://schema.org",
+    <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd({
       "@type": "WebSite",
       "@id": `${SITE_URL}/#website`,
       url: `${SITE_URL}/`,
       name: SITE_NAME,
       description: SITE_DESCRIPTION,
       inLanguage: "es",
-    }).replace(/</g, "\\u003c") }} />
+      publisher: organizationJsonLd,
+    })} />
     <HomeContent />
   </>;
 }

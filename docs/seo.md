@@ -4,8 +4,12 @@
 
 El dominio canónico es `https://www.ginergetica.com`. `src/lib/seo.ts` centraliza
 la identidad y la creación de títulos, descripciones, canónicas y tarjetas sociales.
-La portada, `/manual`, `/recursos` y `/suscripcion` tienen metadatos propios.
-La portada contiene datos estructurados `WebSite` y enlaces HTML a estas páginas.
+La portada, `/manual`, `/recursos`, `/suscripcion`, `/maiku`, los cuatro reinos
+(`/maiku/agua`, `/tierra`, `/fuego`, `/aire`), `/red-rubi` y `/guias` tienen metadatos
+propios y están en el sitemap. Los reinos se generan en el build y cualquier otro
+devuelve 404. `/mi-camino` muestra la selección de cada cuenta y lleva `noindex`.
+La portada usa un título absoluto con la marca (la plantilla del layout no se aplica
+a ella) y contiene datos estructurados `WebSite` con su `Organization` como `publisher`.
 
 `next.config.ts` redirige permanentemente `/register` a `/auth/register` y las
 peticiones al dominio sin `www` a su equivalente con `www`, conservando ruta y consulta.
@@ -35,8 +39,8 @@ no puede cambiar una respuesta emitida antes por el proveedor.
 - Los errores de conexión con Supabase no se convierten en falsos 404 ni en sitemaps vacíos.
 
 La biblioteca carga también sus tarjetas públicas desde el servidor. Los planes
-pueden consultarse sin sesión; los botones de PayPal se cargan después de comprobar
-la cuenta. No se han cambiado los importes ni la lógica de aprobación del pago.
+pueden consultarse sin sesión; el pago es por Bizum y los botones de PayPal solo se
+cargan, tras comprobar la cuenta, si `NEXT_PUBLIC_PAYPAL_ENABLED` es `true`. No se han cambiado los importes ni la lógica de aprobación del pago.
 
 ## Verificación local
 

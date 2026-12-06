@@ -1,4 +1,6 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { publicMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { REALMS, realmHref } from "@/lib/experience";
 import MaikuCatalogue from "@/components/MaikuCatalogue";
@@ -9,6 +11,18 @@ const content = [
   { description: "Pensamiento, creación y transformación.", moon: "Luna llena", season: "Verano", center: "Ovarios · Casa de las Estrellas" },
   { description: "Expresión, inspiración y liberación.", moon: "Luna menguante", season: "Otoño", center: "Canal del parto, vulva y piel" },
 ];
+// Solo existen los cuatro reinos: se generan en el build y cualquier otro devuelve 404.
+export const dynamicParams = false;
+export function generateStaticParams() { return REALMS.map(realm => ({ reino: realm.toLowerCase() })); }
+
+export async function generateMetadata({ params }: { params: Promise<{ reino: string }> }): Promise<Metadata> {
+  const { reino } = await params;
+  const index = REALMS.findIndex(item => item.toLowerCase() === reino);
+  if (index === -1) return {};
+  const realm = REALMS[index], info = content[index];
+  return publicMetadata(`Reino ${realm} · Maikú`, `${info.description} Correspondencias simbólicas del Reino ${realm} (${info.moon.toLowerCase()}, ${info.season.toLowerCase()}) y sus guías, audios y prácticas en Maikú.`, `/maiku/${reino}`);
+}
+
 export default async function RealmPage({ params }: { params: Promise<{ reino: string }> }) {
   const { reino } = await params;
   const index = REALMS.findIndex(item => item.toLowerCase() === reino);
