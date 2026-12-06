@@ -42,6 +42,25 @@ La biblioteca carga también sus tarjetas públicas desde el servidor. Los plane
 pueden consultarse sin sesión; el pago es por Bizum y los botones de PayPal solo se
 cargan, tras comprobar la cuenta, si `NEXT_PUBLIC_PAYPAL_ENABLED` es `true`. No se han cambiado los importes ni la lógica de aprobación del pago.
 
+## Artículos (/aprende)
+
+Los artículos viven en la tabla `articulos` (migración `202612060001_articulos.sql`) y
+se editan en `/admin/aprende`. Flujo: borrador → en revisión → publicado. Solo lo
+publicado es legible sin sesión, y solo sus columnas públicas: las notas de revisión y
+quién aprobó nunca salen del admin. Al publicar, la base de datos registra quién aprobó
+y cuándo; la dirección de un artículo ya publicado no se puede cambiar.
+
+- Firma por defecto: **Samarí Luz**. No usar "Samari": es el nombre del asistente de IA.
+- `/aprende` y cada artículo se regeneran cada 5 minutos (ISR): un cambio publicado
+  tarda como máximo eso en verse. Sin artículos publicados, `/aprende` lleva `noindex`.
+- Cada artículo emite `Article` (autora como `Person`, fechas de publicación y de
+  modificación del contenido) y `BreadcrumbList`; el índice, `CollectionPage`.
+- El sitemap incluye `/aprende` y los artículos con su fecha de modificación real.
+- El Markdown lo interpreta `src/lib/articles/markdown.tsx` como elementos React: no
+  admite HTML y los enlaces solo pueden ser rutas internas o `https://`.
+- El editor muestra comprobaciones orientativas (búsqueda en título, descripción y
+  primer párrafo; longitudes; subtítulos; enlaces internos).
+
 ## Verificación local
 
 Con los demás servidores Next detenidos:
