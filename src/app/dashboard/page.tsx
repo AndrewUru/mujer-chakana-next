@@ -5,7 +5,7 @@ import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion, useScroll, useSpring } from "framer-motion";
-import { ArrowDown, ArrowRight, BookOpen, CalendarDays, CheckCircle2, Flower2, Leaf, Moon, PenLine, Settings, Sparkles } from "lucide-react";
+import { ArrowDown, ArrowRight, BookOpen, CalendarDays, CheckCircle2, Flower2, Leaf, Moon, PenLine, Sparkles } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { isAuthRetryableFetchError } from "@supabase/supabase-js";
 import { supabase } from "@/lib/supabaseClient";
@@ -23,6 +23,7 @@ import { loadExperience } from "@/lib/experience-store";
 import { getVerifiedUser } from "@/lib/authFlow";
 import { GlassCard, PrimaryAction } from "@/components/ui/AppPrimitives";
 import BrandLogo from "@/components/ui/BrandLogo";
+import AuthButton from "@/components/AuthButton";
 import { EstadoCiclo, Recurso } from "@/types/index";
 
 import styles from "./dashboard.module.css";
@@ -374,7 +375,7 @@ export default function DashboardPage() {
  return <div ref={rootRef} className={styles.journey} data-motion={still?"paused":"active"} data-active-scene={activeScene} style={{"--scene-accent":scene.accent} as CSSProperties}>
    <div className={styles.stage} aria-hidden="true"><AnimatePresence initial={false}><motion.div key={scene.image+scene.tint} className={styles.stageScene} initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}} transition={enter(still?0:DURATION.slow)}><Image src={scene.image} alt="" fill sizes="100vw" priority={activeScene==="inicio"} style={{objectPosition:activeScene==="inicio"?"center 28%":"center"}}/><div className={styles.stageTint} style={{background:scene.tint}}/></motion.div></AnimatePresence><div className={styles.vignette}/><div className={styles.grain}/><div className={styles.sigil}/>{!reduceMotion && <DashboardJourneyScene scene={sceneIndex} color={scene.accent} paused={still || activeScene === "moonboard"} progress={scrollYProgress}/>}<div className={styles.motes}>{Array.from({length:8},(_,i)=><i key={i} style={{"--i":i} as CSSProperties}/>)}</div></div>
    <motion.div className={styles.progress} style={{scaleX:still?scrollYProgress:smoothProgress}}/>
-   <header className={styles.chrome}><BrandLogo href="/dashboard" className={styles.brand}/><div className={styles.chromeMeta}><Link href="/setup"><Settings size={17}/> Configurar mi experiencia</Link></div></header>
+   <header className={styles.chrome}><BrandLogo href="/dashboard" className={styles.brand}/><div className={styles.chromeMeta}><AuthButton accent={scene.accent}/></div></header>
    <nav className={styles.sceneNav} aria-label="Capítulos de tu experiencia" style={{"--nav-progress":sceneIndex/(navigation.length-1)} as CSSProperties}>{navigation.map(({id,label,Icon},index)=><button key={id} onClick={()=>goToScene(id)} aria-current={activeScene===id?"step":undefined} aria-label={label} style={{"--i":index} as CSSProperties}><span className={styles.navLabel}>{label}</span><span className={styles.navDot} data-emblem={SCENE_EMBLEMS[id]?"":undefined}>{SCENE_EMBLEMS[id]?<span className={styles.navEmblem} style={{"--emblem":`url(/simbolos/${SCENE_EMBLEMS[id]}-sm.webp)`} as CSSProperties}/>:<Icon size={17} strokeWidth={1.6} aria-hidden="true"/>}</span><small>0{index}</small></button>)}</nav>
    <div className={styles.sceneCounter} aria-hidden="true"><strong>0{sceneIndex}</strong><span>/ 05</span><i/>{navigation[sceneIndex].label}</div>
    <section id="journey-inicio" data-scene-id="inicio" className={styles.intro} tabIndex={-1} aria-labelledby="journey-title">
