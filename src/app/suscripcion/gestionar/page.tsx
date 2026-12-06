@@ -7,6 +7,7 @@ import Link from "next/link";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { supabase } from "@/lib/supabaseClient";
 import { getVerifiedUser } from "@/lib/authFlow";
+import { PAYPAL_ENABLED } from "@/lib/payments";
 import { Database } from "@/types/supabase";
 import base from "../suscripcion.module.css";
 import styles from "./gestionar.module.css";
@@ -154,7 +155,7 @@ export default function GestionarSuscripcionPage() {
           </section>
         )}
 
-        {state === "ready" && <p className={styles.help}>Consulta las <Link href="/condiciones">condiciones de la membresía</Link>. Los pagos se procesan con PayPal.</p>}
+        {state === "ready" && <p className={styles.help}>Consulta las <Link href="/condiciones">condiciones de la membresía</Link>. {PAYPAL_ENABLED ? "Los pagos se procesan con Bizum o PayPal." : "Los pagos se realizan por Bizum; muy pronto también con PayPal y tarjeta."}</p>}
       </div>
     </main>
   );
