@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { supabase } from "@/lib/supabaseClient";
 import {
   BookOpen,
+  GraduationCap,
   Home,
   Library,
   LogIn,
@@ -128,6 +129,12 @@ export default function Navbar() {
               icon={<BookOpen />}
               label="Guía"
               active={pathname.startsWith("/manual")}
+            />
+            <NavItem
+              href="/aprende"
+              icon={<GraduationCap />}
+              label="Aprende"
+              active={pathname.startsWith("/aprende")}
             />
           </>
         )}
