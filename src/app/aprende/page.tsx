@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import BrandLogo from "@/components/ui/BrandLogo";
-import { ARTICLES_REVALIDATE, getPublishedArticles } from "@/lib/articles/public";
+import { getPublishedArticles } from "@/lib/articles/public";
 import { breadcrumbJsonLd, jsonLd, organizationJsonLd, privateMetadata, publicMetadata, SITE_URL } from "@/lib/seo";
 import ArticleCard from "./article-card";
 import styles from "./aprende.module.css";
 
-export const revalidate = ARTICLES_REVALIDATE;
+// Literal: Next no admite aquí una constante importada. Igual que ARTICLES_REVALIDATE.
+export const revalidate = 300;
 
 const TITLE = "Aprende: ciclo menstrual, luna y autoconocimiento";
 const DESCRIPTION = "Artículos de Ginergética sobre las fases del ciclo menstrual, la luna, los rituales y el registro emocional, escritos y revisados por Samarí Luz.";

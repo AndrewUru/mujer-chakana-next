@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import { ArrowRight } from "lucide-react";
 import BrandLogo from "@/components/ui/BrandLogo";
 import { ArticleBody, articleHeadings } from "@/lib/articles/markdown";
-import { ARTICLES_REVALIDATE, getPublishedArticle, getPublishedArticles } from "@/lib/articles/public";
+import { getPublishedArticle, getPublishedArticles } from "@/lib/articles/public";
 import { formatArticleDate, readingMinutes } from "@/lib/articles/types";
 import { breadcrumbJsonLd, jsonLd, organizationJsonLd, publicMetadata, SITE_URL } from "@/lib/seo";
 import ArticleCard from "../article-card";
@@ -13,7 +13,8 @@ import styles from "../aprende.module.css";
 
 type Props = { params: Promise<{ slug: string }> };
 
-export const revalidate = ARTICLES_REVALIDATE;
+// Literal: Next no admite aquí una constante importada. Igual que ARTICLES_REVALIDATE.
+export const revalidate = 300;
 // Se generan al visitarse por primera vez y se regeneran cada 5 minutos.
 export function generateStaticParams() { return []; }
 
