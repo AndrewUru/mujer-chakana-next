@@ -22,6 +22,13 @@ const resources = [
 // The live schema may not have these optional columns yet.
 for (const key of ["imagen_url", "fase", "elemento", "arquetipo"]) delete resources[0][key];
 
+const articleSlug = "fases-del-ciclo-menstrual";
+const articles = [{
+  slug: articleSlug, titulo: "Artículo de prueba sobre el ciclo", descripcion: "Una descripción de prueba para el artículo publicado.",
+  categoria: "Ciclo menstrual", cuerpo: ["Primer párrafo del artículo.", "", "## Uno", "", "Texto con [enlace](/recursos).", "", "## Dos", "", "- a", "- b", "", "## Tres", "", "<script>alert(1)</script> [malo](javascript:alert(1))"].join(String.fromCharCode(10)),
+  portada_url: null, portada_alt: "", autora: "Samarí Luz", autora_url: null, publicado_at: "2026-12-01T10:00:00Z", actualizado_at: "2026-12-03T10:00:00Z",
+}];
+
 const api = http.createServer((req, res) => {
   res.setHeader("Access-Control-Allow-Origin", "*");
   res.setHeader("Access-Control-Allow-Headers", req.headers["access-control-request-headers"] || "authorization,apikey,content-type,x-client-info,range,accept-profile,prefer");
@@ -30,6 +37,11 @@ const api = http.createServer((req, res) => {
   const url = new URL(req.url, "http://localhost");
   if (url.pathname === "/auth/v1/user") { res.end(JSON.stringify({ id: "test-user", aud: "authenticated" })); return; }
   if (url.pathname === "/rest/v1/perfiles") { res.end(JSON.stringify([{ suscripcion_activa: true, avatar_url: null }])); return; }
+  if (url.pathname === "/rest/v1/articulos") {
+    const slug = url.searchParams.get("slug")?.replace(/^eq\./, "");
+    res.end(JSON.stringify(articles.filter(article => !slug || article.slug === slug)));
+    return;
+  }
   if (url.pathname !== "/rest/v1/recursos") { res.statusCode = 404; res.end("{}"); return; }
   const authenticated = req.headers.authorization && req.headers.authorization !== "Bearer test-anon-key";
   const id = url.searchParams.get("id")?.replace(/^eq\./, "");
@@ -130,6 +142,27 @@ try {
       assert.ok(!body.includes("premium-secret.wav"));
     });
   }
+  await check("learn index and article are public, structured and escaped", async () => {
+    const index = await html("/aprende");
+    assert.equal(index.status, 200);
+    assert.ok(index.body.includes(`<link rel="canonical" href="${origin}/aprende"`));
+    assert.ok(index.body.includes(articles[0].titulo));
+    assert.ok(index.body.includes('"CollectionPage"'));
+    const page = await html(`/aprende/${articleSlug}`);
+    assert.equal(page.status, 200);
+    assert.ok(page.body.includes(`<link rel="canonical" href="${origin}/aprende/${articleSlug}"`));
+    assert.ok(page.body.includes('<meta property="og:type" content="article"'));
+    const graph = JSON.parse(page.body.match(/<script type="application\/ld\+json">(.*?)<\/script>/)?.[1])["@graph"];
+    const article = graph.find(item => item["@type"] === "Article");
+    assert.equal(article.author.name, "Samarí Luz");
+    assert.equal(article.dateModified, articles[0].actualizado_at);
+    assert.ok(graph.some(item => item["@type"] === "BreadcrumbList"));
+    for (const link of ["/auth/register", "/suscripcion", "/recursos"]) assert.ok(page.body.includes(`href="${link}"`));
+    assert.ok(!page.body.includes("<script>alert(1)"));
+    assert.ok(!page.body.includes('href="javascript:'));
+    assert.equal((await html("/aprende/no-existe")).status, 404);
+    assert.ok((await html("/sitemap.xml")).body.includes(`${origin}/aprende/${articleSlug}`));
+  });
   await check("invalid IDs return HTTP 404", async () => {
     const response = await html("/recursos/no-disponible"); assert.equal(response.status, 404);
     assert.equal((await html("/maiku/noexiste")).status, 404);

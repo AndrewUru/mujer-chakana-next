@@ -32,7 +32,7 @@ function seoChecks(draft: Draft) {
     { ok: titleLength <= 62, text: `Título de ${titleLength} caracteres en Google (máx. ~60)` },
     { ok: descriptionLength >= 110 && descriptionLength <= 160, text: `Descripción de ${descriptionLength} caracteres (ideal 110–160)` },
     { ok: articleHeadings(draft.cuerpo).length >= 3, text: "Al menos 3 subtítulos (##)" },
-    { ok: words >= 600, text: `${words} palabras (recomendado 600 o más)` },
+    { ok: words >= 500, text: `${words} palabras (recomendado 500 o más)` },
     { ok: internalLinks >= 2, text: `${internalLinks} enlaces a otras páginas de Ginergética (mín. 2)` },
   ];
 }
