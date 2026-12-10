@@ -67,13 +67,21 @@ async function main() {
       await page.goto(process.env.MEMBERSHIP_TEST_URL || 'http://localhost:3108/admin', { waitUntil: 'domcontentloaded', timeout: 90000 });
       await page.getByRole('button', { name: 'Gestionar membresía' }).first().waitFor({ timeout: 90000 });
       const cookies = page.getByRole('button', { name: 'Solo esenciales' });
-      if (await cookies.count()) await cookies.click();
+      await cookies.click();
+      await cookies.waitFor({ state: 'hidden' });
       await page.screenshot({ path: `docs/screenshots/memberships-${label}.png`, fullPage: true });
       await page.getByRole('textbox', { name: 'Buscar por nombre o correo' }).fill('luna');
       await page.getByRole('button', { name: 'Gestionar membresía' }).click();
       const dialog = page.getByRole('dialog');
       await dialog.getByRole('combobox').first().waitFor();
+      await dialog.getByRole('button', { name: 'Cerrar gestor de membresía' }).focus();
+      for (let tab = 0; tab < 14; tab++) {
+        await page.keyboard.press('Tab');
+        assert.equal(await dialog.evaluate(node => node.contains(document.activeElement)), true);
+      }
       await dialog.getByRole('combobox').first().selectOption('mensual');
+      await dialog.evaluate(node => { node.scrollTop = 0; });
+      await page.screenshot({ path: `docs/screenshots/membership-form-${label}.png` });
       await dialog.getByLabel('Motivo de la modificación').fill('Regalo de bienvenida de prueba');
       await dialog.getByRole('button', { name: 'Revisar cambios' }).click();
       await dialog.getByRole('button', { name: 'Confirmar y guardar' }).waitFor();

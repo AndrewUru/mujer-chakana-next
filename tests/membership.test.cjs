@@ -34,6 +34,7 @@ test('switches preserve granted period in both directions; explicit date wins', 
     assert.equal(resolve(current, parse(change({ plan: to })), '2026-12-10').fecha_expiracion, '2027-06-30');
     assert.equal(resolve(current, parse(change({ plan: to, expiry: '2027-01-01' })), '2026-12-10').fecha_expiracion, '2027-01-01');
   }
+  assert.equal(resolve({ ...free, tipo_plan: 'mensual', fecha_expiracion: '2025-01-31' }, parse(change({ plan: 'anual', active: false })), '2026-12-10').fecha_expiracion, '2025-01-31');
 });
 test('extensions start at valid expiry, otherwise today; free and inactive are consistent', () => {
   assert.equal(resolve({ ...free, fecha_expiracion: '2027-01-31' }, parse(change({ months: 1 })), '2026-12-10').fecha_expiracion, '2027-02-28');
@@ -102,5 +103,28 @@ test('cron validates secret before accessing any data', async () => {
   const route = load('src/app/api/cron/suscripciones/route.ts', { '@/lib/supabaseAdmin': { serviceClient: () => { throw new Error('must not access'); } } });
   assert.equal((await route.GET(new Request('https://test.local'))).status, 401);
   delete process.env.CRON_SECRET;
+});
+test('admin endpoint recomputes changes and supplies the verified admin to the atomic RPC', async () => {
+  let written;
+  const route = load('src/app/api/admin/memberships/route.ts', {
+    '@/lib/supabaseAdmin': { AdminAuthError: class extends Error {}, requireAdmin: async () => ({ callerId: id, admin: { from: () => ({ select: () => ({ eq: () => ({ maybeSingle: async () => ({ data: null }) }) }) }), rpc: async (name, args) => { written = { name, args }; return { data: { ...free, ...args.p_next, membership_version: 1 } }; } } }) },
+    '@/lib/membershipServer': { readMembership: async () => free, inspectBilling: async () => ({ canEdit: true, status: null }) },
+  });
+  const response = await route.POST(new Request('https://test.local', { method: 'POST', body: JSON.stringify(change({ months: 3 })) }));
+  assert.equal(response.status, 200);
+  assert.equal(written.name, 'admin_change_membership'); assert.equal(written.args.p_admin, id);
+  assert.equal(written.args.p_next.fecha_expiracion, addCalendarMonths(domain.utcToday(), 3));
+  assert.equal((await response.json()).profile.membership_version, 1);
+});
+test('cancellation needs an explicit confirmation; unlinked access causes no commercial calls', async () => {
+  let calls = 0;
+  const route = load('src/app/api/suscripcion/cancelar/route.ts', {
+    '@/lib/supabaseAdmin': { AdminAuthError: class extends Error {}, requireUser: async () => ({ user: { id }, admin: {} }) },
+    '@/lib/membershipServer': { readMembership: async () => free },
+    '@/lib/paypal': { PayPalError: class extends Error {}, getSubscription: async () => { calls++; }, cancelSubscription: async () => { calls++; } },
+  });
+  assert.equal((await route.POST(new Request('https://test.local', { method: 'POST', body: '{}' }))).status, 400);
+  assert.equal((await route.POST(new Request('https://test.local', { method: 'POST', body: '{"confirm":true}' }))).status, 409);
+  assert.equal(calls, 0);
 });
 module.exports = { load, free, change };

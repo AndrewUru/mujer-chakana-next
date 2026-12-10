@@ -71,7 +71,14 @@ export default function MembershipEditor({ user, onClose, onSaved }: { user: { u
     } catch (e) { setError(e instanceof Error ? e.message : "No se pudo cargar el historial."); }
     finally { setHistoryLoading(false); }
   }
-  return <dialog ref={dialog} className="membership-dialog" aria-labelledby="membership-title" onCancel={e => { e.preventDefault(); if (!busy.current) onClose(); }}>
+  function keepFocus(event: React.KeyboardEvent<HTMLDialogElement>) {
+    if (event.key !== "Tab") return;
+    const controls = Array.from(event.currentTarget.querySelectorAll<HTMLElement>('button:not(:disabled), a[href], input:not(:disabled), select:not(:disabled), textarea:not(:disabled), [tabindex="0"]')).filter(node => node.getClientRects().length > 0);
+    const first = controls[0], last = controls.at(-1);
+    if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last?.focus(); }
+    else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus(); }
+  }
+  return <dialog ref={dialog} className="membership-dialog" aria-labelledby="membership-title" onKeyDown={keepFocus} onCancel={e => { e.preventDefault(); if (!busy.current) onClose(); }}>
     <header className="admin-panel-heading"><div><p className="admin-eyebrow">Comunidad / Acceso Premium</p><h2 id="membership-title">Gestionar membresía</h2><p>{user.display_name || user.email}</p></div><button autoFocus className="admin-button" disabled={saving} onClick={onClose} aria-label="Cerrar gestor de membresía">Cerrar</button></header>
     {error && <p className="admin-notice error" role="alert">{error}</p>}
     {!form || !detail ? !error && <p role="status">Consultando membresía y facturación…</p> : <>
@@ -85,7 +92,7 @@ export default function MembershipEditor({ user, onClose, onSaved }: { user: { u
               change(plan === "gratuito" ? { plan, active: false, expiry: null, unlimited: false, months: 0, confirmUnlimited: false } : { plan, active: true, expiry: form.plan === "gratuito" ? null : form.expiry, unlimited: form.plan === "gratuito" ? false : form.unlimited });
             }}><option value="gratuito">Gratuito</option><option value="mensual">Mensual · 2,99 €/mes</option><option value="anual">Anual · 29,99 €/año</option></select></label>
             <label>Estado<select value={form.active ? "active" : "inactive"} disabled={form.plan === "gratuito"} onChange={e => change({ active: e.target.value === "active", unlimited: false, confirmUnlimited: false })}><option value="active">Activa</option><option value="inactive">Inactiva</option></select></label>
-            <label>Vencimiento (día UTC incluido)<input type="date" min={form.active ? utcToday() : undefined} value={form.expiry ?? ""} disabled={form.plan === "gratuito" || form.unlimited} onChange={e => change({ expiry: e.target.value || null, months: 0 })} /><small>Vacío: conserva la fecha vigente o concede un mes/un año natural según el plan.</small></label>
+            <label>Vencimiento (día UTC incluido)<input type="date" min={form.active ? utcToday() : undefined} max="9998-12-31" value={form.expiry ?? ""} disabled={form.plan === "gratuito" || form.unlimited} onChange={e => change({ expiry: e.target.value || null, months: 0 })} /><small>Vacío: conserva la fecha existente; para un alta, concede un mes o un año natural según el plan.</small></label>
             <div><p>Ampliar o regalar un periodo</p><div className="membership-quick">{[1, 3, 6, 12].map(months => <button key={months} type="button" className="admin-button" aria-pressed={form.months === months} disabled={form.plan === "gratuito"} onClick={() => change({ months, expiry: null, unlimited: false, confirmUnlimited: false, active: true })}>+{months} {months === 1 ? "mes" : "meses"}</button>)}</div><small>Desde el vencimiento vigente; si ha vencido, desde hoy.</small></div>
             <label className="wide membership-check"><input type="checkbox" checked={form.unlimited} disabled={form.plan === "gratuito" || !form.active} onChange={e => change({ unlimited: e.target.checked, expiry: null, months: 0, confirmUnlimited: false })} />Conceder Premium sin vencimiento</label>
             {form.unlimited && <label className="wide membership-check"><input required type="checkbox" checked={form.confirmUnlimited} onChange={e => change({ confirmUnlimited: e.target.checked })} />Confirmo expresamente el acceso Premium sin fecha de fin.</label>}

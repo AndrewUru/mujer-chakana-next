@@ -30,6 +30,7 @@ async function accessToken(): Promise<string> {
   if (!secret) throw new PayPalError("Falta PAYPAL_CLIENT_SECRET en el servidor.", 503);
 
   const response = await fetch(`${API_BASE}/v1/oauth2/token`, {
+    signal: AbortSignal.timeout(10000),
     method: "POST",
     headers: {
       Authorization: `Basic ${Buffer.from(`${PAYPAL_CLIENT_ID}:${secret}`).toString("base64")}`,
@@ -45,6 +46,7 @@ async function accessToken(): Promise<string> {
 async function call(path: string, init: { method?: string; body?: string } = {}) {
   return fetch(`${API_BASE}${path}`, {
     ...init,
+    signal: AbortSignal.timeout(10000),
     headers: { Authorization: `Bearer ${await accessToken()}`, "Content-Type": "application/json" },
     cache: "no-store",
   });

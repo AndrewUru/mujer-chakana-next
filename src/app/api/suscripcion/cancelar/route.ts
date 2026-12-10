@@ -23,7 +23,8 @@ export async function POST(request: Request) {
     const verified = await getSubscription(subscription.id);
     if (!verified || !billingAllowsManual(verified.status)) return json({ error: "PayPal aún no confirma la cancelación. Vuelve a consultar tu membresía." }, 409);
     const latest = await readMembership(admin, user.id);
-    const profileAfter = await syncBilling(admin, { ...latest, fecha_expiracion: latest.membership_manual ? latest.fecha_expiracion : accessUntil }, verified);
+    const storedUntil = [latest.fecha_expiracion, accessUntil].filter((date): date is string => Boolean(date)).sort().at(-1) ?? null;
+    const profileAfter = await syncBilling(admin, { ...latest, fecha_expiracion: latest.membership_manual ? latest.fecha_expiracion : storedUntil }, verified);
     return json({ ok: true, cancelledInPayPal: true, accessUntil: profileAfter.fecha_expiracion, profile: profileAfter });
   } catch (error) {
     if (error instanceof AdminAuthError || error instanceof PayPalError) return json({ error: error.message }, error.status);

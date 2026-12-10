@@ -52,7 +52,7 @@ export function resolveMembership(current: Membership, change: MembershipChange,
   let expiry = change.expiry;
   if (change.unlimited) expiry = null;
   else if (change.months) expiry = addCalendarMonths(current.fecha_expiracion && current.fecha_expiracion >= day ? current.fecha_expiracion : day, change.months);
-  else if (!expiry) expiry = current.fecha_expiracion && current.fecha_expiracion >= day ? current.fecha_expiracion : addCalendarMonths(day, change.plan === "anual" ? 12 : 1);
+  else if (!expiry) expiry = current.tipo_plan !== "gratuito" && current.fecha_expiracion ? current.fecha_expiracion : addCalendarMonths(day, change.plan === "anual" ? 12 : 1);
   if (change.active && expiry && expiry < day) throw new Error("Una membresía activa necesita una fecha vigente.");
   return { tipo_plan: change.plan, suscripcion_activa: change.active, fecha_expiracion: expiry };
 }
