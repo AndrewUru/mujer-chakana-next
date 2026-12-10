@@ -18,6 +18,7 @@ import QuickNav from "@/components/QuickNav";
 import { useToast } from "@/components/Toast";
 import WeeklyArchetypes from "@/components/WeeklyArchetypes";
 import ExperienceSummary from "@/components/ExperienceSummary";
+import DailyMoment from "@/components/DailyMoment";
 import { defaultPreferences, experienceAt, localDate, SYMBOLIC_DAYS, type ExperiencePreferences } from "@/lib/experience";
 import { loadExperience } from "@/lib/experience-store";
 import { getVerifiedUser } from "@/lib/authFlow";
@@ -378,9 +379,18 @@ export default function DashboardPage() {
    <header className={styles.chrome}><BrandLogo href="/dashboard" className={styles.brand}/><div className={styles.chromeMeta}><AuthButton accent={scene.accent}/></div></header>
    <nav className={styles.sceneNav} aria-label="Capítulos de tu experiencia" style={{"--nav-progress":sceneIndex/(navigation.length-1)} as CSSProperties}>{navigation.map(({id,label,Icon},index)=><button key={id} onClick={()=>goToScene(id)} aria-current={activeScene===id?"step":undefined} aria-label={label} style={{"--i":index} as CSSProperties}><span className={styles.navLabel}>{label}</span><span className={styles.navDot} data-emblem={SCENE_EMBLEMS[id]?"":undefined}>{SCENE_EMBLEMS[id]?<span className={styles.navEmblem} style={{"--emblem":`url(/simbolos/${SCENE_EMBLEMS[id]}-sm.webp)`} as CSSProperties}/>:<Icon size={17} strokeWidth={1.6} aria-hidden="true"/>}</span><small>0{index}</small></button>)}</nav>
    <div className={styles.sceneCounter} aria-hidden="true"><strong>0{sceneIndex}</strong><span>/ 05</span><i/>{navigation[sceneIndex].label}</div>
-   <section id="journey-inicio" data-scene-id="inicio" className={styles.intro} tabIndex={-1} aria-labelledby="journey-title">
-     <motion.div className={styles.introCopy} initial={still?false:{opacity:0,y:35}} animate={{opacity:1,y:0}} transition={enter(DURATION.reveal)}><p className={styles.eyebrow}>{fechaActual} · TU UMBRAL</p><h1 id="journey-title">Vuelve a ti,<br/><em>{firstName}.</em></h1><p className={styles.introDescription}>{estadoCiclo?<>Hoy eres <strong>{estadoCiclo.arquetipo}</strong>.<br/>{descripcionCorta}</>:"Cada recorrido comienza por escucharte. Configura tu ciclo y abre tu espacio personal."}</p><ExperienceSummary preferences={preferences}/><div className={styles.introActions}>{userId?<button className={styles.primaryAction} onClick={openSheet}>{registeredToday?<CheckCircle2 size={16}/>:<PenLine size={16}/>} {registeredToday?"Volver a mi Diario":"Registrar cómo estoy"} <ArrowRight size={16}/></button>:<Link className={styles.primaryAction} href="/setup">Configurar mi experiencia <ArrowRight size={16}/></Link>}<JourneyLink className={styles.secondaryAction} href="/moonboard" label="Moonboard">Explorar mi Moonboard <ArrowRight size={16}/></JourneyLink></div></motion.div>
-     {estadoCiclo&&day&&<Link className={styles.cyclePortal} href={`/ciclo?dia=${day}`} aria-label={"Abre tu constelación · "+estadoCiclo.arquetipo}><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="97" className={styles.portalTrack}/><motion.circle cx="100" cy="100" r="97" className={styles.portalProgress} initial={still?false:{pathLength:0}} animate={{pathLength:day/SYMBOLIC_DAYS}} transition={{duration:still?0:2,delay:.3}}/></svg><small>ABRE TU CONSTELACIÓN</small><strong>{day}</strong><span>{preferences.modalidad === "lunar" ? "Presencia lunar de hoy" : "Día del recorrido · 28 Lunas"}</span><em>{estadoCiclo.arquetipo} <ArrowRight size={13}/></em></Link>}
+   <section id="journey-inicio" data-scene-id="inicio" className={`${styles.intro} ${styles.dailyIntro}`} tabIndex={-1} aria-labelledby="journey-title">
+     <motion.div className={styles.introCopy} initial={still?false:{opacity:0,y:35}} animate={{opacity:1,y:0}} transition={enter(DURATION.reveal)}>
+       <p className={styles.eyebrow}>{fechaActual} · TU UMBRAL</p>
+       <h1 id="journey-title">Vuelve a ti,<br/><em>{firstName}.</em></h1>
+       <p className={styles.introDescription}>{estadoCiclo?<>Hoy te acompaña <strong>{estadoCiclo.arquetipo}</strong>.<br/>{descripcionCorta}</>:"Un pequeño momento para escucharte, tal como estás hoy."}</p>
+       <p className={styles.symbolicNote}>La Luna y tu arquetipo son una invitación simbólica. Tú eliges lo que necesitas hoy.</p>
+     </motion.div>
+     {userId && <div className={styles.dailyMoment}><DailyMoment userId={userId} timeZone={preferences.zona_horaria} /></div>}
+     <div className={styles.dailyContext}>
+       <div className={styles.introActions}>{userId?<button className={styles.secondaryAction} onClick={openSheet}>{registeredToday?<CheckCircle2 size={16}/>:<PenLine size={16}/>} {registeredToday?"Volver a mi Diario":"Registrar cómo estoy"} <ArrowRight size={16}/></button>:<Link className={styles.primaryAction} href="/setup">Configurar mi experiencia <ArrowRight size={16}/></Link>}<JourneyLink className={styles.secondaryAction} href="/moonboard" label="Moonboard">Explorar mi Moonboard <ArrowRight size={16}/></JourneyLink></div>
+       <details className={styles.dailyDetails}><summary>Mi Luna y mi recorrido de hoy</summary><ExperienceSummary preferences={preferences}/>{estadoCiclo&&day&&<Link className={styles.secondaryAction} href={`/ciclo?dia=${day}`} aria-label={"Abre tu constelación · "+estadoCiclo.arquetipo}>Presencia {day} de {SYMBOLIC_DAYS} · {estadoCiclo.arquetipo} <ArrowRight size={13}/></Link>}</details>
+     </div>
      <div className={styles.introFooter}><span><Leaf size={14}/>{estadoCiclo?.elemento||"Tu propio ritmo"}{currentExperience.journey?" · Vuelta "+cicloActual:""}</span><button onClick={()=>goToScene("ciclo")}>Desliza y entra en tu recorrido <ArrowDown size={16}/></button><small>01 — 05 · A TU RITMO</small></div>
    </section>
    {dashboardPanels.map(({id,label},index)=><section key={id} id={"journey-"+id} data-scene-id={id} className={styles.chapter} tabIndex={-1} aria-labelledby={"chapter-title-"+id}>

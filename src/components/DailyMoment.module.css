@@ -1,0 +1,48 @@
+.moment { width: 100%; min-width: 0; padding: clamp(1.25rem, 3vw, 2.5rem); border: 1px solid #e8bec04a; border-radius: 1.5rem; background: #210f1feb; color: #fff8f3; box-shadow: 0 24px 70px #08020930; }
+.header { display: flex; justify-content: space-between; gap: .75rem; color: #eac9d3; font-size: .72rem; }
+.header span { display: inline-flex; gap: .45rem; align-items: center; }
+.moment h2 { font-family: var(--font-display), Georgia, serif; font-size: clamp(2.1rem, 3.2vw, 3.3rem); font-weight: 400; line-height: 1.04; letter-spacing: -.025em; margin: 1.3rem 0 1rem; text-wrap: balance; }
+.moment h2:focus { outline: none; }
+.lead, .reason { color: #e1cdd7; line-height: 1.7; font-size: .88rem; margin-bottom: 1.5rem; }
+.question { padding: 0; margin: 1.4rem 0; border: 0; min-width: 0; }
+.question legend { padding: 0; margin-bottom: .8rem; font-size: .95rem; font-weight: 600; }
+.question legend > span { color: #c99ea9; margin-right: .55rem; font-size: .7rem; font-weight: 400; }
+.options { display: flex; flex-wrap: wrap; gap: .5rem; }
+.option { position: relative; cursor: pointer; }
+.option input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.option > span { display: flex; align-items: center; min-height: 44px; padding: .6rem .9rem; border: 1px solid #d5b3c047; border-radius: .7rem; font-size: .8rem; color: #f0e2e8; transition: background .15s, border-color .15s; }
+.option:hover > span { background: #ffffff0d; border-color: #e3bdca; }
+.option input:checked + span { background: #f4c4d2; color: #311225; border-color: #f4c4d2; }
+.option input:focus-visible + span, .moment :is(button, textarea, summary):focus-visible { outline: 2px solid #f4c4d2; outline-offset: 4px; }
+.primary, .secondary { display: inline-flex; align-items: center; justify-content: center; gap: .55rem; min-height: 44px; padding: .75rem 1rem; border-radius: 99px; font-size: .8rem; font-weight: 650; cursor: pointer; }
+.primary { background: #f4c4d2; color: #311225; border: 1px solid #f4c4d2; }
+.primary:hover:enabled { background: #ffdae4; }
+.primary:disabled { background: #644553; color: #e1cdd7; border-color: #644553; cursor: default; }
+.secondary { color: #f2dce4; background: transparent; border: 1px solid #d5b3c047; }
+.secondary:hover { background: #ffffff0d; }
+.actions { display: flex; flex-wrap: wrap; gap: .65rem; margin-top: 1.5rem; }
+.textButton { display: block; min-height: 44px; color: #dbc0cb; background: none; border: 0; font-size: .78rem; text-decoration: underline; text-underline-offset: 4px; margin-top: .8rem; cursor: pointer; }
+.invitation { font-family: var(--font-display), Georgia, serif; font-size: 1.45rem; line-height: 1.45; color: #fff0e8; margin: 1.5rem 0; }
+.format, .note { color: #cbb3bf; font-size: .74rem; line-height: 1.65; margin: 1rem 0; }
+.timerRow { display: flex; justify-content: space-between; align-items: center; margin-top: 1.25rem; }
+.time { font-family: var(--font-display), Georgia, serif; font-size: 2.8rem; font-variant-numeric: tabular-nums; color: #f4c4d2; }
+.track { height: 2px; background: #ffffff20; margin: .6rem 0 1.5rem; }
+.track span { display: block; height: 100%; background: #f4c4d2; }
+.guidance { min-height: 7rem; }
+.guidance > span { color: #d3a9ba; text-transform: uppercase; letter-spacing: .12em; font-size: .65rem; }
+.guidance p { font-size: 1rem; line-height: 1.7; margin-top: .5rem; }
+.writing label { display: block; color: #f5d9e3; font-size: .92rem; line-height: 1.6; margin-bottom: .65rem; }
+.writing textarea { display: block; width: 100%; min-height: 100px; resize: vertical; border: 1px solid #d5b3c060; border-radius: .65rem; background: #130b14; color: #fff8f3; padding: .9rem; font-size: 1rem; line-height: 1.6; }
+.writing textarea::placeholder { color: #bda5b1; }
+.completed { display: inline-flex; align-items: center; gap: .5rem; margin-top: .8rem; font-size: .85rem; color: #e0d9b8; }
+.draft { border-block: 1px solid #d5b3c033; padding: .75rem 0; }
+.draft summary { cursor: pointer; min-height: 44px; align-content: center; font-size: .85rem; }
+.draft p { white-space: pre-wrap; overflow-wrap: anywhere; font-size: .9rem; line-height: 1.7; }
+.draft small { display: block; color: #cbb3bf; margin-top: .8rem; }
+@media (max-width: 480px) {
+  .moment { padding: 1.25rem; border-radius: 1rem; }
+  .header { font-size: .67rem; }
+  .option > span { padding-inline: .75rem; }
+  .actions { flex-direction: column; align-items: stretch; }
+}
+@media (prefers-reduced-motion: reduce) { .option > span { transition: none; } }
