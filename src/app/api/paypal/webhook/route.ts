@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { serviceClient } from "@/lib/supabaseAdmin";
 import { getSubscription, isSubscriptionId, verifyWebhook } from "@/lib/paypal";
 import { readMembership, syncBilling } from "@/lib/membershipServer";
-import { UUID } from "@/lib/membership";
+import { billingAllowsManual, UUID } from "@/lib/membership";
 
 export const dynamic = "force-dynamic";
 export async function POST(request: Request) {
@@ -21,6 +21,10 @@ export async function POST(request: Request) {
     const userId = linked?.user_id ?? subscription.custom_id;
     if (!userId || !UUID.test(userId)) return NextResponse.json({ ok: true, ignored: true });
     const profile = await readMembership(admin, userId);
+    // Historical terminal subscriptions may continue sending retries after a new contract.
+    if (profile.paypal_subscription_id && profile.paypal_subscription_id !== id && billingAllowsManual(subscription.status)) {
+      return NextResponse.json({ ok: true, ignored: true });
+    }
     await syncBilling(admin, profile, subscription);
     return NextResponse.json({ ok: true });
   } catch {

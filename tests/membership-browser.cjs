@@ -78,7 +78,7 @@ async function main() {
       await dialog.getByRole('button', { name: 'Revisar cambios' }).click();
       await dialog.getByRole('button', { name: 'Confirmar y guardar' }).waitFor();
       await page.screenshot({ path: `docs/screenshots/membership-editor-${label}.png` });
-      await dialog.getByRole('button', { name: 'Confirmar y guardar' }).click();
+      await dialog.locator('form').evaluate(form => { form.requestSubmit(); form.requestSubmit(); });
       await dialog.waitFor({ state: 'hidden' });
       assert.equal(writes, 1);
       await page.getByRole('button', { name: 'Gestionar membresía' }).click();
