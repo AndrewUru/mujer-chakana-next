@@ -127,4 +127,26 @@ test('cancellation needs an explicit confirmation; unlinked access causes no com
   assert.equal((await route.POST(new Request('https://test.local', { method: 'POST', body: '{"confirm":true}' }))).status, 409);
   assert.equal(calls, 0);
 });
-module.exports = { load, free, change };
+test('PWA bypasses sensitive responses and removes old copies without deleting assets', async () => {
+  let options;
+  load('next.config.ts', {
+    'next-pwa': opts => { options = opts; return config => config; },
+    'next-pwa/cache': [],
+    './src/lib/shop/config': { SHOP_ENABLED: false },
+  });
+  const rule = options.runtimeCaching[0];
+  assert.equal(rule.handler, 'NetworkOnly');
+  const sensitive = ['https://test.local/api/admin/users', 'https://test.local/api/admin/memberships?id=test', 'https://test.local/api/suscripcion/activar', 'https://test.invalid/rest/v1/perfiles?select=*'];
+  for (const url of sensitive) assert.equal(rule.urlPattern.test(url), true);
+  const assets = ['https://test.local/logo.svg', 'https://test.local/_next/chunk.js'];
+  for (const url of assets) assert.equal(rule.urlPattern.test(url), false);
+  let activate, completed;
+  const deleted = [];
+  require('node:vm').runInNewContext(fs.readFileSync('public/membership-cache-cleanup.js', 'utf8'), {
+    self: { addEventListener: (name, callback) => { assert.equal(name, 'activate'); activate = callback; } },
+    caches: { keys: async () => ['apis'], open: async () => ({ keys: async () => [...sensitive, ...assets].map(url => ({ url })), delete: async request => { deleted.push(request.url); } }) },
+  });
+  activate({ waitUntil: promise => { completed = promise; } });
+  await completed;
+  assert.deepEqual(deleted, sensitive);
+});

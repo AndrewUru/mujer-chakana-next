@@ -1,6 +1,7 @@
 // next.config.js (o .ts/.mjs según tu setup)
 import type { NextConfig } from "next";
 import withPWA from "next-pwa";
+import defaultRuntimeCaching from "next-pwa/cache";
 import { SHOP_ENABLED } from "./src/lib/shop/config";
 
 const supabaseImageHost = process.env.NEXT_PUBLIC_SUPABASE_URL
@@ -61,5 +62,11 @@ export default withPWA({
   dest: "public",
   register: true,
   skipWaiting: true,
+  // Cache API does not honor HTTP no-store on its own. Never persist membership or profile responses.
+  runtimeCaching: [
+    { urlPattern: /^https?:\/\/[^/]+\/(?:api\/(?:admin|suscripcion)(?:\/|\?|$)|rest\/v1\/perfiles(?:\/|\?|$))/, handler: "NetworkOnly", method: "GET" },
+    ...defaultRuntimeCaching,
+  ],
+  importScripts: ["/membership-cache-cleanup.js"],
   disable: process.env.NODE_ENV === "development", // 👈 ¡esto evita errores en modo dev!
 })(nextConfig);

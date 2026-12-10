@@ -74,6 +74,7 @@ Nuevos:
 - `supabase/migrations/202612100001_membership_management.sql`: columnas, auditoría, RLS, trigger y RPC.
 - `tests/membership.test.cjs`, `tests/membership-database.cjs`, `tests/membership-browser.cjs`, `tests/membership-build.cjs`.
 - Este documento y las capturas en `docs/screenshots/membership*.png`.
+- `public/membership-cache-cleanup.js`: elimina respuestas sensibles de cachés de versiones anteriores de la PWA.
 
 Modificados:
 
@@ -83,6 +84,7 @@ Modificados:
 - `src/app/api/paypal/webhook/route.ts`, `src/app/api/cron/suscripciones/route.ts`.
 - `src/app/suscripcion/page.tsx`, `src/app/suscripcion/gestionar/page.tsx`, `src/components/PayPalSubscriptionButton.tsx`.
 - `src/lib/subscriptionAccess.ts`, `src/lib/supabaseAdmin.ts`, `src/lib/paypal.ts`, `src/types/supabase.ts`.
+- `next.config.ts`, `src/types/next-pwa.d.ts`: excluyen las consultas administrativas, de suscripción y de perfiles de la caché PWA, conservando el resto de estrategias.
 - `package.json`: comandos de verificación. Sin nuevas dependencias de producción. Next añade las carpetas de tipos de los builds aislados a `tsconfig.json`.
 
 ## Verificación y límites
@@ -119,6 +121,8 @@ Criterios de aceptación cubiertos:
 Capturas con cuentas ficticias: [panel de escritorio](screenshots/memberships-desktop.png), [panel móvil](screenshots/memberships-mobile.png), [formulario de escritorio](screenshots/membership-form-desktop.png), [formulario móvil](screenshots/membership-form-mobile.png), [confirmación de escritorio](screenshots/membership-editor-desktop.png) y [confirmación móvil](screenshots/membership-editor-mobile.png).
 
 Durante la revisión visual se corrigió el centrado del diálogo; la prueba extendida de Tab detectó la salida hacia la barra del navegador, resuelta con un ciclo explícito de foco. La primera espera de Playwright se ajustó al arranque de Next, y se espera y descarta el aviso de cookies antes de interactuar.
+
+La revisión del service worker detectó que su configuración antigua guardaba respuestas de API pese al encabezado HTTP `no-store`. Se aplica `NetworkOnly` a las rutas sensibles y se retiran sus copias anteriores al activar el nuevo worker. Una prueba verifica tanto la regla como la limpieza selectiva, preservando los archivos estáticos. El despliegue debe incluir el nuevo worker y `membership-cache-cleanup.js`.
 
 Comandos reproducibles:
 
