@@ -1,15 +1,7 @@
-// Hasta cuándo dura el acceso de una suscripción. Solo servidor.
-//
-// Estados de perfiles que maneja la app:
-//   suscripcion_activa + paypal_subscription_id      → se renueva; fecha_expiracion = próximo cobro.
-//   suscripcion_activa + fecha_expiracion, sin id     → cancelada; acceso hasta fecha_expiracion.
-//   suscripcion_activa sin fecha ni id                → acceso concedido a mano (testers, admins).
-// La tarea diaria /api/cron/suscripciones cierra los accesos vencidos.
+// Fechas comerciales de PayPal. El acceso manual se protege en las funciones SQL de membresía.
 import "server-only";
 import type { PayPalSubscription } from "@/lib/paypal";
 import type { PlanType } from "@/lib/paypalPlans";
-
-export const INACTIVE = { suscripcion_activa: false, tipo_plan: "gratuito", fecha_expiracion: null, paypal_subscription_id: null };
 
 /** Fecha de hoy (YYYY-MM-DD) en UTC, el mismo formato que fecha_expiracion. */
 export function today(): string {

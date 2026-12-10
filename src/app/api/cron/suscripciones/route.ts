@@ -1,53 +1,42 @@
 import { NextResponse } from "next/server";
 import { serviceClient } from "@/lib/supabaseAdmin";
-import { getSubscription, nextBillingDate } from "@/lib/paypal";
-import { INACTIVE, today } from "@/lib/subscriptionAccess";
+import { getSubscription } from "@/lib/paypal";
+import { MEMBERSHIP_COLUMNS, syncBilling } from "@/lib/membershipServer";
+import { utcToday, type Membership } from "@/lib/membership";
 
 export const dynamic = "force-dynamic";
-
-// Vercel Cron (vercel.json) la llama a diario con `Authorization: Bearer $CRON_SECRET`.
-// Cierra los accesos cuyo periodo pagado ha terminado. Las cuentas sin
-// fecha_expiracion (acceso concedido a mano) no se tocan.
 export async function GET(request: Request) {
   const secret = process.env.CRON_SECRET;
   if (!secret) return NextResponse.json({ error: "Falta CRON_SECRET en el servidor." }, { status: 503 });
-  if (request.headers.get("authorization") !== `Bearer ${secret}`) {
-    return NextResponse.json({ error: "No autorizado." }, { status: 401 });
-  }
-
+  if (request.headers.get("authorization") !== `Bearer ${secret}`) return NextResponse.json({ error: "No autorizado." }, { status: 401 });
   try {
     const admin = serviceClient();
-    const { data: expired, error } = await admin
-      .from("perfiles")
-      .select("user_id, paypal_subscription_id")
-      .eq("suscripcion_activa", true)
-      .not("fecha_expiracion", "is", null)
-      .lt("fecha_expiracion", today());
-    if (error) throw error;
-
-    let closed = 0, renewed = 0, failed = 0;
-    for (const profile of expired ?? []) {
-      try {
-        // Con suscripción en PayPal, la fecha guardada puede ser de antes de la
-        // última renovación: si PayPal la mantiene activa, solo se actualiza.
-        const subscription = profile.paypal_subscription_id ? await getSubscription(profile.paypal_subscription_id) : null;
-        const nextDate = subscription?.status === "ACTIVE" ? nextBillingDate(subscription) : null;
-        const { error: updateError } = await admin
-          .from("perfiles")
-          .update(nextDate ? { fecha_expiracion: nextDate } : INACTIVE)
-          .eq("user_id", profile.user_id);
-        if (updateError) throw updateError;
-        if (nextDate) renewed++; else closed++;
-      } catch (cause) {
-        // Si PayPal no responde, se reintenta mañana sin cortar el acceso.
-        failed++;
-        console.error("Cron suscripciones:", profile.user_id, cause);
+    let cursor = "", checked = 0, closed = 0, renewed = 0, failed = 0;
+    for (;;) {
+      let query = admin.from("perfiles").select(MEMBERSHIP_COLUMNS).eq("suscripcion_activa", true).lt("fecha_expiracion", utcToday()).order("user_id").limit(200);
+      if (cursor) query = query.gt("user_id", cursor);
+      const { data, error } = await query;
+      if (error) throw error;
+      if (!data?.length) break;
+      for (const profile of data as Membership[]) {
+        checked++;
+        try {
+          if (profile.paypal_subscription_id && !profile.membership_manual) {
+            const subscription = await getSubscription(profile.paypal_subscription_id);
+            if (!subscription) throw new Error("PayPal no disponible");
+            const updated = await syncBilling(admin, profile, subscription);
+            if (updated.suscripcion_activa) renewed++; else closed++;
+          } else {
+            const { data: expired, error: expiryError } = await admin.rpc("expire_membership", { p_user: profile.user_id, p_version: profile.membership_version });
+            if (expiryError) throw expiryError;
+            if (expired) closed++;
+          }
+        } catch { failed++; }
       }
+      cursor = data[data.length - 1].user_id;
     }
-
-    return NextResponse.json({ ok: true, checked: expired?.length ?? 0, closed, renewed, failed });
-  } catch (error) {
-    console.error("Cron suscripciones:", error);
+    return NextResponse.json({ ok: true, checked, closed, renewed, failed });
+  } catch {
     return NextResponse.json({ error: "No se pudo revisar las suscripciones." }, { status: 500 });
   }
 }

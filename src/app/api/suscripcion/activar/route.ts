@@ -1,7 +1,9 @@
 import { NextResponse } from "next/server";
 import { AdminAuthError, requireUser } from "@/lib/supabaseAdmin";
-import { getSubscription, isPayPalConfigured, isSubscriptionId, nextBillingDate, PayPalError } from "@/lib/paypal";
+import { getSubscription, isPayPalConfigured, isSubscriptionId, PayPalError } from "@/lib/paypal";
 import { planTypeFromId } from "@/lib/paypalPlans";
+
+import { canStartCheckout, readMembership, syncBilling } from "@/lib/membershipServer";
 
 export const dynamic = "force-dynamic";
 
@@ -11,8 +13,15 @@ function json(body: unknown, status = 200) {
 
 // La página de suscripción lo consulta antes de mostrar los botones de pago:
 // sin verificación en servidor no se debe poder pagar.
-export async function GET() {
-  return json({ configured: isPayPalConfigured() && Boolean(process.env.SUPABASE_SERVICE_ROLE_KEY) });
+export async function GET(request: Request) {
+  try {
+    const { admin, user } = await requireUser(request);
+    const profile = await readMembership(admin, user.id);
+    return json({ configured: isPayPalConfigured(), eligible: await canStartCheckout(profile) });
+  } catch (error) {
+    if (error instanceof AdminAuthError) return json({ error: error.message }, error.status);
+    return json({ error: "No se pudo verificar tu membresía." }, 503);
+  }
 }
 
 // Activa la suscripción solo si PayPal confirma que existe, está en vigor,
@@ -30,22 +39,20 @@ export async function POST(request: Request) {
     const plan = planTypeFromId(subscription.plan_id);
     if (!plan) return json({ error: "La suscripción no corresponde a un plan de Ginergética." }, 400);
     if (subscription.custom_id !== user.id) return json({ error: "Esa suscripción pertenece a otra cuenta." }, 403);
-    if (!["ACTIVE", "APPROVED"].includes(subscription.status)) {
+    if (subscription.status !== "ACTIVE") {
       return json({ error: "PayPal todavía no ha confirmado el pago. Inténtalo de nuevo en unos minutos." }, 409);
     }
 
-    const { data, error } = await admin
-      .from("perfiles")
-      .update({
-        suscripcion_activa: true,
-        tipo_plan: plan,
-        paypal_subscription_id: subscription.id,
-        fecha_expiracion: nextBillingDate(subscription),
-      })
-      .eq("user_id", user.id)
-      .select("user_id");
-    if (error) throw error;
-    if (!data?.length) return json({ error: "No encontramos tu perfil." }, 404);
+    let profile = await readMembership(admin, user.id);
+    if (profile.paypal_subscription_id !== subscription.id) {
+      if (!(await canStartCheckout(profile))) return json({ error: "Ya existe un acceso o una suscripción vigente. Revisa tu membresía antes de contratar." }, 409);
+      if (profile.paypal_subscription_id) {
+        const previous = await getSubscription(profile.paypal_subscription_id);
+        if (!previous) return json({ error: "No se pudo verificar la suscripción anterior." }, 409);
+        profile = await syncBilling(admin, profile, previous);
+      }
+    }
+    await syncBilling(admin, profile, subscription, profile.paypal_subscription_id !== subscription.id);
 
     return json({ ok: true, plan });
   } catch (error) {

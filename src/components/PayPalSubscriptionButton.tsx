@@ -50,7 +50,11 @@ export default function PayPalSubscriptionButton({
         layout: "vertical",
         label: "subscribe",
       },
-      createSubscription(_data: Record<string, unknown>, actions: SubscriptionActions) {
+      async createSubscription(_data: Record<string, unknown>, actions: SubscriptionActions) {
+        const { data: { session } } = await supabase.auth.getSession();
+        const check = await fetch("/api/suscripcion/activar", { headers: { Authorization: `Bearer ${session?.access_token ?? ""}` } });
+        const eligibility = await check.json();
+        if (!check.ok || !eligibility.configured || !eligibility.eligible) throw new Error("Ya existe una membresía o no se pudo verificar la facturación. Revisa tu cuenta antes de contratar.");
         // custom_id liga la suscripción a esta cuenta: el servidor y el
         // webhook lo comprueban antes de activar nada.
         return actions.subscription.create({
@@ -59,7 +63,7 @@ export default function PayPalSubscriptionButton({
         });
       },
       async onApprove(data: { subscriptionID: string }) {
-        setNotice({ text: "Pago recibido. Activando tu suscripción…" });
+        setNotice({ text: "Verificando tu suscripción con PayPal…" });
         try {
           const { data: { session } } = await supabase.auth.getSession();
           const response = await fetch("/api/suscripcion/activar", {

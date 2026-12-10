@@ -7,6 +7,7 @@ import Link from "next/link";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { supabase } from "@/lib/supabaseClient";
 import { getVerifiedUser } from "@/lib/authFlow";
+import { billingAllowsManual } from "@/lib/membership";
 import { PAYPAL_ENABLED } from "@/lib/payments";
 import { Database } from "@/types/supabase";
 import base from "../suscripcion.module.css";
@@ -46,12 +47,10 @@ export default function GestionarSuscripcionPage() {
 
   useEffect(() => { void load(); }, [load]);
 
-  // Con id de PayPal la suscripción se renueva; con fecha y sin id está cancelada
-  // pero conserva el acceso hasta esa fecha; sin ninguno de los dos, la activó el equipo.
   const active = Boolean(perfil?.suscripcion_activa);
-  const renews = Boolean(active && perfil?.paypal_subscription_id);
-  const endsOn = active && !perfil?.paypal_subscription_id ? perfil?.fecha_expiracion ?? null : null;
-  const manual = active && !renews && !endsOn;
+  const renews = Boolean(perfil?.paypal_subscription_id && !billingAllowsManual(perfil.paypal_status));
+  const endsOn = active ? perfil?.fecha_expiracion ?? null : null;
+  const manual = Boolean(active && (perfil?.membership_manual || !perfil?.paypal_subscription_id));
   const plan = perfil?.tipo_plan ? PLANS[perfil.tipo_plan] : undefined;
 
   async function cancel() {
@@ -63,7 +62,8 @@ export default function GestionarSuscripcionPage() {
     setNotice(null);
     const response = await fetch("/api/suscripcion/cancelar", {
       method: "POST",
-      headers: { Authorization: `Bearer ${session.access_token}` },
+      headers: { Authorization: `Bearer ${session.access_token}`, "Content-Type": "application/json" },
+      body: JSON.stringify({ confirm: true }),
     }).catch(() => null);
     const body = await response?.json().catch(() => null);
     setCancelling(false);
@@ -73,17 +73,8 @@ export default function GestionarSuscripcionPage() {
       setNotice({ error: true, text: body?.error || "No se pudo cancelar la suscripción. Inténtalo de nuevo." });
       return;
     }
-    if (body?.accessUntil) {
-      setPerfil(prev => (prev ? { ...prev, paypal_subscription_id: null, fecha_expiracion: body.accessUntil } : prev));
-      setNotice({ text: `Renovación cancelada. PayPal no realizará más cobros y mantienes el acceso hasta el ${formatDate(body.accessUntil)}.` });
-    } else {
-      setPerfil(prev => (prev ? { ...prev, suscripcion_activa: false, tipo_plan: "gratuito", fecha_expiracion: null, paypal_subscription_id: null } : prev));
-      setNotice({
-        text: body?.cancelledInPayPal
-          ? "Tu suscripción se ha cancelado. PayPal no realizará más cobros."
-          : "Tu suscripción está inactiva. Si la contrataste en PayPal, comprueba allí que también esté cancelada.",
-      });
-    }
+    if (body.profile) setPerfil(prev => prev ? { ...prev, ...body.profile } : prev);
+    setNotice({ text: "PayPal ha confirmado el fin de la renovación. El acceso disponible se muestra en tu membresía." });
   }
 
   return (
@@ -109,16 +100,16 @@ export default function GestionarSuscripcionPage() {
           <section className={styles.card} aria-labelledby="plan-title">
             <p className={base.eyebrow}>{active ? "Tu plan" : "Sin membresía activa"}</p>
             <h2 id="plan-title">{active ? plan?.name ?? "Membresía activa." : "Acceso gratuito."}</h2>
-            {active && plan && <p className={styles.price}>{plan.price}</p>}
+            {active && plan && !manual && <p className={styles.price}>{plan.price}</p>}
 
             <p className={styles.status} data-state={!active ? "inactive" : endsOn ? "ending" : "active"}>
-              {!active ? "Inactiva" : endsOn ? "Cancelada" : "Activa"}
+              {!active ? "Inactiva" : "Activa"}
             </p>
 
             {active && (
               <dl className={styles.details}>
                 {plan && <div><dt>Plan</dt><dd>{plan.label}</dd></div>}
-                {renews && perfil.fecha_expiracion && <div><dt>Próxima renovación</dt><dd>{formatDate(perfil.fecha_expiracion)}</dd></div>}
+                {renews && !manual && perfil.fecha_expiracion && <div><dt>Próxima renovación</dt><dd>{formatDate(perfil.fecha_expiracion)}</dd></div>}
                 {endsOn && <div><dt>Acceso hasta</dt><dd>{formatDate(endsOn)}</dd></div>}
                 {renews && <div><dt>Pago</dt><dd>PayPal</dd></div>}
                 {manual && <div><dt>Origen</dt><dd>Activada por el equipo</dd></div>}
@@ -128,7 +119,7 @@ export default function GestionarSuscripcionPage() {
             {notice && <p className={styles.notice} data-error={notice.error ? "true" : undefined} role={notice.error ? "alert" : "status"}>{notice.text}</p>}
 
             {!active && <p className={styles.text}>Puedes ver el arquetipo de cada día gratis. Con la membresía se abren los audios, los rituales y todos los recursos.</p>}
-            {endsOn && <p className={styles.text}>No se realizarán más cobros. Cuando termine tu acceso podrás volver a suscribirte cuando quieras.</p>}
+            {endsOn && !renews && <p className={styles.text}>Tu acceso está disponible hasta la fecha indicada. Cuando termine tu acceso podrás volver a suscribirte cuando quieras.</p>}
 
             {confirming ? (
               <div className={styles.confirm} role="group" aria-label="Confirmar cancelación">
@@ -142,14 +133,10 @@ export default function GestionarSuscripcionPage() {
               </div>
             ) : (
               <div className={styles.actions}>
-                {!active || endsOn ? (
-                  !active && <Link href="/suscripcion" className={styles.primary}>Ver planes</Link>
-                ) : (
-                  <>
-                    {renews && <a href="https://www.paypal.com/myaccount/autopay/" target="_blank" rel="noopener noreferrer" className={styles.secondary}>Gestionar en PayPal <ArrowUpRight size={15} /></a>}
-                    <button className={styles.secondary} onClick={() => { setNotice(null); setConfirming(true); }}>{renews ? "Cancelar renovación" : "Cancelar suscripción"}</button>
-                  </>
-                )}
+                {renews ? <>
+                  <a href="https://www.paypal.com/myaccount/autopay/" target="_blank" rel="noopener noreferrer" className={styles.secondary}>Gestionar en PayPal <ArrowUpRight size={15} /></a>
+                  <button className={styles.secondary} onClick={() => { setNotice(null); setConfirming(true); }}>Cancelar renovación</button>
+                </> : !active ? <Link href="/suscripcion" className={styles.primary}>Ver planes</Link> : manual ? <p>Tu acceso lo gestiona el equipo. Contacta para solicitar cambios.</p> : null}
               </div>
             )}
           </section>

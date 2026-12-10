@@ -31,10 +31,12 @@
   "include": [
     "**/*.ts",
     "**/*.tsx",
+    ".next-maiku-build/types/**/*.ts",
     ".next-maiku-review/types/**/*.ts",
+    ".next-membership-test/types/**/*.ts",
     ".next/types/**/*.ts",
     "next-env.d.ts",
-    ".next-maiku-build/types/**/*.ts"
+    ".next-membership-build/types/**/*.ts"
   ],
   "exclude": [
     "node_modules"

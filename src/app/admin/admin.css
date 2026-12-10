@@ -101,3 +101,27 @@
 .admin-legacy-form input:not([type=checkbox]), .admin-legacy-form select, .admin-legacy-form textarea { width: 100%; min-height: 44px; padding: .65rem; border: 1px solid #c8b9c3; border-radius: .5rem; background: white; color: #30202e; }
 .admin-legacy-form fieldset { display: flex; flex-wrap: wrap; gap: .8rem; border: 1px solid #ddd; padding: 1rem; }
 .admin-legacy-form fieldset label { display: flex; align-items: center; gap: .4rem; }
+
+/* Membership management follows the existing community panel. */
+.membership-dialog { margin: auto; color: #3e3044; background: #fffaf7; border: 1px solid #e4d9df; border-radius: 20px; padding: 24px; width: min(760px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); overflow-y: auto; box-shadow: 0 24px 80px #30203933; }
+.membership-dialog h2 { font-size: 24px; font-weight: 700; }
+.membership-dialog::backdrop { background: #25172c99; }
+.membership-dialog .admin-panel-heading { padding: 0 0 18px; }
+.membership-dialog .admin-notice { margin: 16px 0; }
+.membership-fields { border: 0; padding: 0; margin: 20px 0; min-width: 0; }
+.membership-fields:disabled { opacity: .65; }
+.membership-dialog select, .membership-dialog textarea { width: 100%; padding: 10px 12px; border: 1px solid #d6c9d4; border-radius: 10px; background: white; font: inherit; color: inherit; }
+.membership-dialog small { line-height: 1.5; }
+.membership-quick { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+.membership-quick [aria-pressed="true"] { background: #eadde9; border-color: #78567f; }
+.membership-check { display: flex !important; flex-direction: row !important; align-items: center; gap: 12px; }
+.membership-check input { width: 18px !important; height: 18px; flex-shrink: 0; }
+.membership-summary { padding: 16px; border-radius: 12px; background: #f0e9f2; margin-top: 20px; }
+.membership-summary p { margin: 8px 0; }
+.membership-current { padding-bottom: 12px; border-bottom: 1px solid #e4d9df; }
+.membership-history { margin-top: 28px; }
+.membership-history article { padding: 14px 0; border-top: 1px solid #e4d9df; overflow-wrap: anywhere; }
+.membership-history p { margin: 6px 0; }
+.membership-cell { display: block; min-width: 185px; line-height: 1.6; margin-top: 6px; }
+.membership-dialog :focus-visible { outline: 3px solid #80608d; outline-offset: 3px; }
+@media (max-width: 600px) { .membership-dialog { padding: 18px; } .membership-dialog .admin-fields { grid-template-columns: 1fr; } .membership-dialog .admin-panel-heading { align-items: start; gap: 10px; } }

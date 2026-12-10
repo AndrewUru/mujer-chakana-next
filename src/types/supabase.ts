@@ -16,6 +16,11 @@ export interface Database {
           email: string;
           fecha_expiracion: string | null;
           paypal_subscription_id: string | null;
+          membership_version: number;
+          membership_manual: boolean;
+          membership_payment_method: string | null;
+          paypal_status: string | null;
+          paypal_checked_at: string | null;
         };
         Insert: {
           id?: string;

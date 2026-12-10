@@ -1,5 +1,6 @@
 // Solo para código de servidor (rutas /api). Usa la clave service_role, que
 // salta RLS: nunca importes este archivo desde un componente cliente.
+import "server-only";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 
 export class AdminAuthError extends Error {

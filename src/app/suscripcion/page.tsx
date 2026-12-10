@@ -17,18 +17,11 @@ export default function SuscripcionPage() {
   const [userId, setUserId] = useState<string | null>(null);
   const [email, setEmail] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
+  const [accountError, setAccountError] = useState(false);
   const [sdkReady, setSdkReady] = useState(false);
   const [sdkFailed, setSdkFailed] = useState(false);
   // null: comprobando. Sin verificación en servidor no se ofrecen los botones de pago.
   const [paymentsReady, setPaymentsReady] = useState<boolean | null>(null);
-
-  useEffect(() => {
-    if (!PAYPAL_ENABLED) return;
-    fetch("/api/suscripcion/activar")
-      .then(response => response.json())
-      .then(body => setPaymentsReady(body?.configured === true))
-      .catch(() => setPaymentsReady(false));
-  }, []);
 
   useEffect(() => {
     const fetchUser = async () => {
@@ -44,14 +37,21 @@ export default function SuscripcionPage() {
       setUserId(user.id);
       setEmail(user.email ?? null);
 
-      const { data: perfil } = await supabase
+      const { data: perfil, error: profileError } = await supabase
         .from("perfiles")
-        .select("tipo_plan, suscripcion_activa")
+        .select("tipo_plan, suscripcion_activa, paypal_subscription_id, paypal_status")
         .eq("user_id", user.id)
         .single();
 
+      if (profileError || !perfil) { setAccountError(true); setLoading(false); return; }
+      if (PAYPAL_ENABLED) {
+        const { data: { session } } = await supabase.auth.getSession();
+        const check = await fetch("/api/suscripcion/activar", { headers: { Authorization: `Bearer ${session?.access_token ?? ""}` } }).catch(() => null);
+        const body = await check?.json().catch(() => null);
+        setPaymentsReady(Boolean(check?.ok && body?.configured && body?.eligible));
+      }
       // Ya tiene acceso (también si canceló y aún le queda periodo): ver su estado.
-      if (perfil?.suscripcion_activa) {
+      if (perfil.suscripcion_activa || (perfil.paypal_subscription_id && !["CANCELLED", "EXPIRED"].includes(perfil.paypal_status ?? ""))) {
         router.replace("/suscripcion/gestionar");
         return;
       }
@@ -82,6 +82,7 @@ export default function SuscripcionPage() {
 
   const payment = (plan: "mensual" | "anual", amount: string) => {
     if (loading) return <p className={styles.loading} role="status">Comprobando tu cuenta…</p>;
+    if (accountError) return <p role="alert">No se pudo verificar tu membresía. Recarga antes de contratar.</p>;
     if (!userId) return <Link href="/auth/login" className={styles.join}>Entrar para suscribirme</Link>;
     const bizum = <BizumPayment amount={amount} plan={plan} email={email} />;
     if (!PAYPAL_ENABLED) return bizum;

@@ -1,11 +1,12 @@
 import { NextResponse } from "next/server";
 import { AdminAuthError, requireAdmin } from "@/lib/supabaseAdmin";
+import { MEMBERSHIP_COLUMNS } from "@/lib/membershipServer";
 
 export const dynamic = "force-dynamic";
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-const PROFILE_COLUMNS = "user_id, email, display_name, rol, tipo_plan, suscripcion_activa";
+const PROFILE_COLUMNS = `email,display_name,rol,${MEMBERSHIP_COLUMNS}`;
 
 function json(body: unknown, status = 200) {
   return NextResponse.json(body, { status, headers: { "Cache-Control": "no-store" } });
@@ -23,9 +24,13 @@ export async function GET(request: Request) {
   try {
     const { admin } = await requireAdmin(request);
 
-    const { data: profiles, error: profilesError } = await admin
-      .from("perfiles").select(PROFILE_COLUMNS).order("display_name");
-    if (profilesError) throw profilesError;
+    const profiles: Record<string, unknown>[] = [];
+    for (let from = 0; ; from += 1000) {
+      const { data, error } = await admin.from("perfiles").select(PROFILE_COLUMNS).order("user_id").range(from, from + 999);
+      if (error) throw error;
+      profiles.push(...(data ?? []));
+      if (!data || data.length < 1000) break;
+    }
 
     const accounts = new Map<string, { created_at: string; last_sign_in_at: string | null; email_confirmed: boolean }>();
     for (let page = 1; ; page++) {
