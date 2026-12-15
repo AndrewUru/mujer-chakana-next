@@ -91,3 +91,65 @@
   .portrait { max-width: 330px; justify-self: center; }
   .shortcuts, .explore { margin-top: 1.25rem; }
 }
+
+/* El humo se concentra tras la ilustración, dejando el cuestionario despejado. */
+.page { position: relative; isolation: isolate; }
+.atmosphere {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  opacity: .56;
+  transform: scaleX(-1);
+  mask-image: linear-gradient(90deg, transparent 39%, black 75%);
+}
+.aura {
+  position: absolute;
+  inset: -8% -10% 12%;
+  pointer-events: none;
+  background: radial-gradient(ellipse 50% 32% at 50% 32%, #ffdeb638, transparent);
+  border-radius: 50%;
+}
+.portrait::after {
+  content: "";
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  width: 9px;
+  aspect-ratio: 1;
+  background: #ffdfb2;
+  box-shadow: 0 0 12px 2px #ffc79f99;
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+@media (max-width: 760px) {
+  .atmosphere {
+    transform: none;
+    mask-image: linear-gradient(black, transparent 42%);
+    opacity: .5;
+  }
+  .portrait::after { width: 6px; top: -5px; }
+  .aura { inset: -4% -6% 20%; }
+  .chrome { gap: .25rem; }
+}
+@media (max-width: 350px) {
+  .chrome { gap: 0; }
+  .chrome .auth button { width: 36px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .welcome, .portrait, .today, .panel, .explore > div:not([hidden]) {
+    animation: reveal var(--dur-slow) var(--ease-out) backwards;
+  }
+  .welcome { animation-delay: .06s; }
+  .today { animation-delay: .14s; }
+  .aura { animation: glow 5s ease-in-out infinite alternate; }
+  .date img { animation: moonlight 5s ease-in-out infinite alternate; }
+  .page[data-ambient="paused"] :is(.aura, .date img) { animation-play-state: paused; }
+  .portrait::before, .toggle svg { transition: transform var(--dur-base) var(--ease-out), border-color var(--dur-base); }
+  .portrait:hover::before, .portrait:focus-visible::before { transform: scale(1.012); }
+}
+@keyframes reveal { from { opacity: 0; transform: translateY(10px); } }
+@keyframes glow { from { opacity: .45; } to { opacity: 1; } }
+@keyframes moonlight {
+  from { filter: drop-shadow(0 0 2px #efcfaf33); }
+  to { filter: drop-shadow(0 0 8px #f7d8bba6); }
+}

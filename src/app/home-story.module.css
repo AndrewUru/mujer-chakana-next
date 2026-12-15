@@ -275,3 +275,67 @@
     opacity: 0;
   }
 }
+
+/* El símbolo del umbral queda junto al paisaje, fuera de la columna de lectura. */
+.hero { overflow: clip; }
+.bar > a:first-child { margin-right: auto; }
+.bar { gap: .75rem; }
+.sky {
+  position: absolute;
+  inset: 0 0 0 38%;
+  z-index: -1;
+  pointer-events: none;
+  overflow: clip;
+}
+.sigil {
+  position: absolute;
+  top: 46%;
+  right: -14%;
+  width: min(66%, 42rem);
+  aspect-ratio: 1;
+  translate: 0 -50%;
+  border: 1px solid #ffdfa75e;
+  border-radius: 50%;
+  mask-image: linear-gradient(90deg, transparent 4%, black 47%);
+}
+.sigil::before, .sigil::after {
+  content: "";
+  position: absolute;
+  inset: 16%;
+  border: 1px solid #ffe4bb52;
+  transform: rotate(45deg);
+}
+.sigil::after { inset: 30%; border-radius: 50%; }
+.sigil span {
+  position: absolute;
+  left: 50%;
+  top: -3px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #fff3d4;
+  box-shadow: 0 0 12px 3px #ffd89a99;
+}
+@media (max-width: 760px) {
+  .sky { inset: 9% 0 47%; }
+  .sigil { width: 75%; right: -28%; top: 50%; }
+  .bar { gap: .4rem; }
+}
+@media (max-width: 360px) {
+  .bar { gap: .2rem; }
+  .login { gap: .35rem; padding-inline: .8rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero > img { animation: breathe 18s ease-in-out infinite alternate; transform-origin: 64% 22%; }
+  .sigil { animation: turn 105s linear infinite; }
+  .home[data-ambient="paused"] :is(.hero > img, .sigil) { animation-play-state: paused; }
+  .copy > * { animation: appear var(--dur-reveal) var(--ease-out) backwards; }
+  .copy p { animation-delay: .1s; }
+  .actions { animation-delay: .2s; }
+  .start svg, .login svg { transition: transform var(--dur-base) var(--ease-out); }
+  .start:hover svg, .login:hover svg { transform: translateX(4px); }
+}
+@keyframes breathe { to { transform: scale(1.045); } }
+@keyframes turn { to { transform: rotate(360deg); } }
+@keyframes appear { from { opacity: 0; transform: translateY(14px); } }
+@media (prefers-reduced-motion: reduce) { .sigil { opacity: .55; } }

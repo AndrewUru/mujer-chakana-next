@@ -7,6 +7,7 @@ import { useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, LoaderCircle, Sparkles, X } from "lucide-react";
 import { supabase } from "@/lib/supabaseClient";
+import { AmbientControl, Fireflies, useAmbientMotion } from "@/components/AmbientMotion";
 import BrandLogo from "@/components/ui/BrandLogo";
 import { enter } from "@/lib/motion";
 import styles from "./home-story.module.css";
@@ -165,6 +166,7 @@ function OracleMoment() {
 
 export default function Home() {
   const router = useRouter();
+  const ambient = useAmbientMotion();
   const dialog = useRef<HTMLDialogElement>(null);
   const [preview, setPreview] = useState(false);
 
@@ -188,11 +190,16 @@ export default function Home() {
   }, [router]);
 
   return (
-    <main className={styles.home}>
+    <main className={styles.home} data-ambient={ambient.paused || preview ? "paused" : "active"}>
       <section className={styles.hero} aria-labelledby="home-title">
         <Image src="/mujer-elementos.webp" fill sizes="(max-width: 760px) 130vh, 100vw" priority quality={88} alt="" />
+        <div className={styles.sky} aria-hidden="true">
+          <div className={styles.sigil}><span /></div>
+          <Fireflies />
+        </div>
         <header className={styles.bar}>
           <BrandLogo href="/" aria-label="Ginergética, inicio" />
+          <AmbientControl motion={ambient} />
           <Link className={styles.login} href="/auth/login">Entrar <ArrowRight size={17} aria-hidden="true" /></Link>
         </header>
         <div className={styles.copy}>

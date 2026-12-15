@@ -4,7 +4,8 @@ import Image from "next/image";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useReducedMotion } from "framer-motion";
+import { AmbientControl, Fireflies, useAmbientMotion } from "@/components/AmbientMotion";
+import { useScroll } from "framer-motion";
 import { ArrowRight, BookOpen, CalendarDays, CheckCircle2, ChevronDown, Flower2, Moon, PenLine, Sparkles } from "lucide-react";
 import { getLunarImageForDate } from "@/lib/lunarImages";
 import { isAuthRetryableFetchError } from "@supabase/supabase-js";
@@ -28,6 +29,7 @@ import styles from "./dashboard.module.css";
 // PostgREST: .single() sin filas. Es un estado válido, no un error de carga.
 const NO_ROWS = "PGRST116";
 const pending = () => <p role="status">Cargando…</p>;
+const JourneyScene = dynamic(() => import("@/components/DashboardJourneyScene"), { ssr: false });
 const Moonboard = dynamic(() => import("@/components/Moonboard"), { loading: pending });
 const CicloResumen = dynamic(() => import("@/components/CicloResumen"), { loading: pending });
 const WeeklyArchetypes = dynamic(() => import("@/components/WeeklyArchetypes"), { loading: pending });
@@ -47,8 +49,9 @@ const normalizeElement=(value?:string|null)=>(value||"").normalize("NFD").replac
 
 export default function DashboardPage() {
  const router=useRouter();
- const reduceMotion=useReducedMotion();
- const still=Boolean(reduceMotion);
+ const ambient = useAmbientMotion();
+ const still = !ambient.enabled;
+ const { scrollYProgress } = useScroll();
  const {ToastContainer}=useToast();
  const [expanded, setExpanded] = useState(false);
  const [active, setActive] = useState<DashboardPanel | null>(null);
@@ -285,10 +288,15 @@ export default function DashboardPage() {
   const portrait = estadoCiclo?.imagen_url || (day && estadoCiclo ? `/arquetipos/${day}.png` : "/mujer-elementos.webp");
   const accent = accents[normalizeElement(estadoCiclo?.elemento)] || "#f7b5c8";
 
-  return <main className={styles.page} id="journey-inicio">
+  const quiet = still || sheet.open || expanded;
+  return <main className={styles.page} id="journey-inicio" data-ambient={quiet ? "paused" : "active"}>
+    <div className={styles.atmosphere} aria-hidden="true">
+      {!ambient.systemReduced && <JourneyScene scene={0} color={accent} paused={quiet} progress={scrollYProgress} />}
+    </div>
     <header className={styles.chrome}>
       <BrandLogo href="/dashboard" />
       <QuickNav currentDay={day ?? undefined} userName={userName || ""} />
+      <AmbientControl motion={ambient} />
       <AuthButton className={styles.auth} />
     </header>
     <div className={styles.center}>
@@ -300,6 +308,7 @@ export default function DashboardPage() {
         href={estadoCiclo && day ? `/ciclo?dia=${day}` : day ? "/ciclo" : "/setup"}
         aria-label={estadoCiclo && day ? "Abre tu constelación · " + estadoCiclo.arquetipo : undefined}>
         <Image src={portrait} priority fill sizes="(max-width: 760px) 140px, 400px" alt="" />
+        <span className={styles.aura} aria-hidden="true"><Fireflies /></span>
         <span className={styles.caption}>
           {day && <small>Día {day} de {SYMBOLIC_DAYS}</small>}
           <span>{estadoCiclo?.arquetipo || (day ? "Mi ciclo" : "Configurar mi ciclo")} <ArrowRight size={19} aria-hidden="true" /></span>
