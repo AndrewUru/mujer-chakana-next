@@ -290,6 +290,12 @@ export default function DashboardPage() {
 
   const quiet = still || sheet.open || expanded;
   return <main className={styles.page} id="journey-inicio" data-ambient={quiet ? "paused" : "active"}>
+    <div className={styles.lunarSky} aria-hidden="true">
+      <div className={styles.moon}>
+        <Image src={moon.src} alt="" fill sizes="(max-width: 760px) 100vw, (max-width: 1440px) 60vw, 840px" priority />
+        <span className={styles.orbit} />
+      </div>
+    </div>
     <div className={styles.atmosphere} aria-hidden="true">
       {!ambient.systemReduced && <JourneyScene scene={0} color={accent} paused={quiet} progress={scrollYProgress} />}
     </div>
@@ -302,11 +308,8 @@ export default function DashboardPage() {
     <div className={styles.center}>
       <div className={styles.welcome}>
         <p className={styles.date}>
-          <span className={styles.moon} aria-hidden="true">
-            <Image src={moon.src} alt="" width={88} height={88} priority />
-            <span className={styles.orbit} />
-          </span>
-          <span className={styles.calendar}><strong>{moon.name}</strong>{date}</span>
+          <strong>{moon.name}</strong>
+          {date}
         </p>
         <h1>Vuelve a ti, <em>{firstName}.</em></h1>
       </div>
