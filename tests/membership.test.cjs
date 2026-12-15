@@ -10,7 +10,7 @@ function load(file, mocks = {}) {
   const mod = new Module(filename, module);
   mod.paths = module.paths;
   mod.require = name => name in mocks ? mocks[name] : name === 'server-only' ? {} : name.startsWith('@/') ? load(`src/${name.slice(2)}.ts`, mocks) : require(name);
-  mod._compile(ts.transpileModule(fs.readFileSync(filename, 'utf8'), { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020 } }).outputText, filename);
+  mod._compile(ts.transpileModule(fs.readFileSync(filename, 'utf8'), { compilerOptions: { module: ts.ModuleKind.CommonJS, esModuleInterop: true, target: ts.ScriptTarget.ES2020 } }).outputText, filename);
   return mod.exports;
 }
 const domain = load('src/lib/membership.ts');
