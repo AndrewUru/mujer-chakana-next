@@ -37,7 +37,7 @@ const token = [Buffer.from(JSON.stringify({alg:'HS256',typ:'JWT'})).toString('ba
       page.setDefaultTimeout(30000);
       console.log(`Checking ${width}px`);
       await page.goto('http://localhost:3100/moonboard',{timeout:120000});
-      const enter=page.getByRole('button',{name:'Entrar en esta luna'});
+      const enter=page.getByRole('button',{name:'Leer mi luna'});
       await enter.waitFor({timeout:120000});
       assert.equal(await page.getByRole('button',{name:'Seleccionar día 12, hoy'}).getAttribute('aria-pressed'),'true');
       const stages=page.getByRole('group',{name:'Explorar las cuatro etapas'}).getByRole('button');
@@ -45,6 +45,13 @@ const token = [Buffer.from(JSON.stringify({alg:'HS256',typ:'JWT'})).toString('ba
       assert.equal(await page.getByRole('button',{name:'Todavía por vivir'}).isDisabled(),true);
       await stages.nth(1).click();
       await page.getByRole('button',{name:'Seleccionar día 8',exact:true}).click();
+      await page.keyboard.press('ArrowLeft');
+      assert.equal(await page.getByRole('button',{name:'Seleccionar día 7',exact:true}).getAttribute('aria-pressed'),'true');
+      await page.keyboard.press('ArrowRight');
+      assert.equal(await page.getByRole('button',{name:'Seleccionar día 8',exact:true}).getAttribute('aria-pressed'),'true');
+      await page.getByRole('button',{name:'Día siguiente'}).click();
+      assert.equal(await page.getByRole('button',{name:'Seleccionar día 9',exact:true}).getAttribute('aria-pressed'),'true');
+      await page.getByRole('button',{name:'Día anterior'}).click();
       await enter.click();
       await page.locator('dialog[aria-labelledby="lunar-modal-title"]').waitFor();
       await page.keyboard.press('Escape');

@@ -55,14 +55,13 @@ export default function Moonboard({ startDate, today, immersive = false, standal
 
   return (
     <>
-      <section className={`${styles.board} ${immersive ? styles.immersive : ""}`} aria-labelledby={standalone ? undefined : "moonboard-title"} aria-label={standalone ? "Tu mapa lunar" : undefined}>
+      <section className={`${styles.board} ${immersive ? styles.immersive : ""} ${standalone ? styles.standalone : ""}`} aria-labelledby={standalone ? undefined : "moonboard-title"} aria-label={standalone ? "Tu mapa lunar" : undefined}>
         {!standalone && <header className={styles.header}>
           <div className={styles.copy}>
             <span><Moon size={15} aria-hidden="true" /> Tu mapa lunar</span>
-            <h2 id="moonboard-title">Cada día tiene una guía.<br /><em>Escucha a tu luna de hoy.</em></h2>
-            <p>Descubre donde estas y qué energías te acompañan</p>
+            <h2 id="moonboard-title">Moonboard</h2>
           </div>
-          {!standalone && <JourneyLink href="/moonboard" label="Moonboard" className={styles.fullscreen}>Explorar mi mapa lunar <ArrowUpRight size={17} aria-hidden="true" /></JourneyLink>}
+          {!standalone && <JourneyLink href="/moonboard" label="Moonboard" className={styles.fullscreen}>Ver a pantalla completa <ArrowUpRight size={17} aria-hidden="true" /></JourneyLink>}
 
         </header>}
 
@@ -72,7 +71,7 @@ export default function Moonboard({ startDate, today, immersive = false, standal
           </div>
         ) : (
           <>
-          <MoonboardObservatory key={cycle.currentStartIso} currentDay={cycle.currentDay} currentStart={cycle.currentStart} onOpen={openDay} motionPaused={motionPaused || selectedDay !== null} />
+          <MoonboardObservatory standalone={standalone} key={cycle.currentStartIso} currentDay={cycle.currentDay} currentStart={cycle.currentStart} onOpen={openDay} motionPaused={motionPaused || selectedDay !== null} />
           <details className={styles.fullMap}><summary>Explorar el mapa completo de 28 días</summary>
           <div className={styles.map}>
             <div className={styles.mapMeta}>

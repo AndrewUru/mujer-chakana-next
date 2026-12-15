@@ -27,6 +27,18 @@
   backdrop-filter: blur(16px);
 }
 
+.immersive:not(.standalone) { padding-inline: clamp(12px, 2.5vw, 32px); }
+.immersive .header, .immersive .fullMap > summary { padding-inline: 0; }
+.board.standalone {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  backdrop-filter: none;
+  overflow: visible;
+}
+.standalone .fullMap { border-block: 1px solid var(--board-line); }
+.standalone .fullMap > summary { padding-inline: 0; font-size: .9rem; }
+.standalone .map { padding-inline: 4px; }
 .header { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 2rem; padding: clamp(1.25rem, 3vw, 2.5rem); border-bottom: 1px solid var(--board-line); }
 .copy > span { display: inline-flex; align-items: center; gap: .5rem; color: var(--board-accent); font-size: .62rem; font-weight: 750; letter-spacing: .17em; text-transform: uppercase; }
 .copy h2 { margin: .85rem 0 .75rem; color: var(--board-ink); font-family: var(--font-display), Georgia, serif; font-size: clamp(2rem, 3.5vw, 3.1rem); font-weight: 600; line-height: 1.03; letter-spacing: -.025em; }
