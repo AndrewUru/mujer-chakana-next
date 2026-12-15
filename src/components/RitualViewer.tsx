@@ -3,8 +3,9 @@
 import { useState, type KeyboardEvent } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowLeft, ArrowUpRight, Flower2, Headphones, Leaf, Play, ScrollText, Sparkles } from "lucide-react";
+import { ArrowUpRight, Flower2, Headphones, Leaf, Play, ScrollText, Sparkles } from "lucide-react";
 import ResourceContent from "@/app/recursos/[id]/resource-content";
+import { HomeLink, AccountLink } from "./AccountLink";
 import BrandLogo from "@/components/ui/BrandLogo";
 import styles from "./RitualViewer.module.css";
 
@@ -19,8 +20,8 @@ type FormatId = (typeof FORMATS)[number]["id"];
 
 function Topbar() {
   return <header className={styles.topbar}>
-    <Link href="/dashboard" className={styles.back}><ArrowLeft size={16} aria-hidden="true" /><span>Mi Centro</span></Link>
-    <BrandLogo href="/dashboard" aria-label="Ginergética · Hoy" />
+    <HomeLink className={styles.back} />
+    <BrandLogo href="/" aria-label="Ginergética" />
     <span className={styles.topNote}>TU RITUAL DE HOY</span>
   </header>;
 }
@@ -55,7 +56,7 @@ export default function RitualViewer({ pdfUrl, audioUrl, videoUrl }: { pdfUrl?: 
         <p className={styles.eyebrow}>HAGAMOS UNA PAUSA</p>
         <h1 id="ritual-title">Hoy no hay un ritual preparado.</h1>
         <p>Es un buen momento para escucharte sin guion. Puedes dejar una huella en tu diario o explorar la biblioteca.</p>
-        <div className={styles.actions}><Link href="/dashboard" className={styles.primary}>Volver a Mi Centro</Link><Link href="/recursos" className={styles.secondary}>Explorar la biblioteca <ArrowUpRight size={16} aria-hidden="true" /></Link></div>
+        <div className={styles.actions}><HomeLink className={styles.primary} /><Link href="/recursos" className={styles.secondary}>Explorar la biblioteca <ArrowUpRight size={16} aria-hidden="true" /></Link></div>
       </section>
     </div>
   </main>;
@@ -92,10 +93,10 @@ export default function RitualViewer({ pdfUrl, audioUrl, videoUrl }: { pdfUrl?: 
             <ResourceContent key={active.id} type={active.id} url={urls[active.id] ?? ""} title={`Ritual del día · ${active.label}`} />
             <div className={styles.experienceFooter}><span>Ritual del día</span><span>{active.label}</span></div>
           </section>
-          <details className={styles.reflection}><summary><span><Sparkles size={17} strokeWidth={1.3} aria-hidden="true" /> Después de tu práctica</span><span className={styles.expand} aria-hidden="true">+</span></summary><div><p>Tómate un instante antes de continuar. ¿Cómo te sientes? ¿Qué te gustaría llevar contigo de este momento?</p><Link href="/registros" className={styles.textLink}>Ir a mi diario <ArrowUpRight size={15} aria-hidden="true" /></Link></div></details>
+          <details className={styles.reflection}><summary><span><Sparkles size={17} strokeWidth={1.3} aria-hidden="true" /> Después de tu práctica</span><span className={styles.expand} aria-hidden="true">+</span></summary><div><p>Tómate un instante antes de continuar. ¿Cómo te sientes? ¿Qué te gustaría llevar contigo de este momento?</p><AccountLink href="/registros" className={styles.textLink}>Ir a mi diario <ArrowUpRight size={15} aria-hidden="true" /></AccountLink></div></details>
         </div>
       </div>
-      <footer className={styles.footer}><div><Flower2 size={22} strokeWidth={1} aria-hidden="true" /><p>Cada pausa también es parte del camino.</p></div><Link href="/dashboard">Volver a Mi Centro <ArrowUpRight size={17} aria-hidden="true" /></Link></footer>
+      <footer className={styles.footer}><div><Flower2 size={22} strokeWidth={1} aria-hidden="true" /><p>Cada pausa también es parte del camino.</p></div><HomeLink /></footer>
     </div>
   </main>;
 }

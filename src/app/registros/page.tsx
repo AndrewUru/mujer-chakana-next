@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { useRouter } from "next/navigation";
+import { useVerifiedUser } from "@/components/SessionGate";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, BookOpen } from "lucide-react";
@@ -11,7 +11,6 @@ import styles from "./registros.module.css";
 import DiaryDownload from "@/components/DiaryDownload";
 import RitmoPorFase from "@/components/RitmoPorFase";
 import RegistrosDiario, { type DiaArquetipo, type RegistroDiario } from "@/components/RegistrosDiario";
-import { isAuthRetryableFetchError } from "@supabase/supabase-js";
 import { supabase } from "@/lib/supabaseClient";
 
 // La fecha se guarda como AAAA-MM-DD (UTC): agruparla en UTC evita que el día 1
@@ -54,7 +53,7 @@ export default function RegistroPage() {
   const [loading, setLoading] = useState(true);
   const [errorMessage, setErrorMessage] = useState("");
   const [mesSeleccionado, setMesSeleccionado] = useState<string>("todos");
-  const router = useRouter();
+  const user = useVerifiedUser();
   const [registroAEliminar, setRegistroAEliminar] = useState<string | null>(
     null
   );
@@ -72,18 +71,6 @@ export default function RegistroPage() {
     async function fetchRegistros() {
       setLoading(true);
       setErrorMessage("");
-      const {
-        data: { user },
-        error: authError,
-      } = await supabase.auth.getUser();
-
-      // Un fallo de red no es una sesión cerrada: se ofrece reintentar.
-      if (authError && isAuthRetryableFetchError(authError)) throw authError;
-      if (!user) {
-        router.push("/");
-        return;
-      }
-
       const [{ data, error }, { data: perfil, error: perfilError }, { data: dias, error: diasError }] = await Promise.all([
         supabase
           .from("registros")
@@ -116,7 +103,7 @@ export default function RegistroPage() {
       if (active) { setErrorMessage("No pudimos cargar tus registros. Comprueba la conexión: tus registros siguen guardados."); setLoading(false); }
     });
     return () => { active = false; };
-  }, [router, attempt]);
+  }, [user, attempt]);
 
   // Agrupa meses disponibles
   const mesesDisponibles = Array.from(new Set(registros.map((r) => mesDe(r.fecha))));

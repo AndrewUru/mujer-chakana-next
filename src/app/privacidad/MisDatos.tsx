@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
+import { AccountLink } from "@/components/AccountLink";
 import { supabase } from "@/lib/supabaseClient";
 import policy from "../politica-cookies/politica.module.css";
 import styles from "./privacidad.module.css";
@@ -64,8 +64,8 @@ export default function MisDatos() {
         entrada desde Mi Diario.
       </p>
       <div className={styles.links}>
-        <Link href="/setup">Editar mi experiencia ↗</Link>
-        <Link href="/registros">Gestionar mis registros ↗</Link>
+        <AccountLink href="/setup">Editar mi experiencia ↗</AccountLink>
+        <AccountLink href="/registros">Gestionar mis registros ↗</AccountLink>
       </div>
     </div>
   );

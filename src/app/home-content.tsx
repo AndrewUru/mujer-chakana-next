@@ -3,10 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, LoaderCircle, Sparkles, X } from "lucide-react";
-import { supabase } from "@/lib/supabaseClient";
 import { AmbientControl, Fireflies, useAmbientMotion } from "@/components/AmbientMotion";
 import BrandLogo from "@/components/ui/BrandLogo";
 import { enter } from "@/lib/motion";
@@ -165,29 +163,9 @@ function OracleMoment() {
 }
 
 export default function Home() {
-  const router = useRouter();
   const ambient = useAmbientMotion();
   const dialog = useRef<HTMLDialogElement>(null);
   const [preview, setPreview] = useState(false);
-
-  useEffect(() => {
-    let mounted = true;
-
-    supabase.auth.getSession().then(({ data: { session } }) => {
-      if (mounted && session) router.replace("/dashboard");
-    });
-
-    const {
-      data: { subscription },
-    } = supabase.auth.onAuthStateChange((_event, session) => {
-      if (session) router.replace("/dashboard");
-    });
-
-    return () => {
-      mounted = false;
-      subscription.unsubscribe();
-    };
-  }, [router]);
 
   return (
     <main className={styles.home} data-ambient={ambient.paused || preview ? "paused" : "active"}>

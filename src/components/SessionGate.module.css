@@ -1,0 +1,20 @@
+.wait {
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 18px;
+  padding: 28px;
+  background: radial-gradient(ellipse at center, #402135, #190e19 68%);
+  color: #ffe9dc;
+  text-align: center;
+}
+.wait svg { color: #ffcd9d; }
+.wait button {
+  min-height: 46px;
+  padding: 10px 24px;
+  color: #331323;
+  background: #ffd5c1;
+  border-radius: 32px;
+}
+.wait a { color: #f6c1d0; text-decoration: underline; text-underline-offset: 4px; }

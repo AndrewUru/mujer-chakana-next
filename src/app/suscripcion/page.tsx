@@ -1,8 +1,11 @@
 "use client";
 
 import Image from "next/image";
+import { loginHref } from "@/lib/accessRoutes";
+import { useAccount } from "@/components/SessionGate";
+import { HomeLink } from "@/components/AccountLink";
 import Link from "next/link";
-import { Headphones, BookOpen, Sparkles, ArrowLeft, CreditCard } from "lucide-react";
+import { Headphones, BookOpen, Sparkles, CreditCard } from "lucide-react";
 import styles from "./suscripcion.module.css";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -14,8 +17,9 @@ import { PAYPAL_ENABLED } from "@/lib/payments";
 
 export default function SuscripcionPage() {
   const router = useRouter();
-  const [userId, setUserId] = useState<string | null>(null);
-  const [email, setEmail] = useState<string | null>(null);
+  const { status, user } = useAccount();
+  const userId = user?.id;
+  const email = user?.email ?? null;
   const [loading, setLoading] = useState(true);
   const [accountError, setAccountError] = useState(false);
   const [sdkReady, setSdkReady] = useState(false);
@@ -24,18 +28,16 @@ export default function SuscripcionPage() {
   const [paymentsReady, setPaymentsReady] = useState<boolean | null>(null);
 
   useEffect(() => {
+    if (status === "checking") return;
+    let active = true;
     const fetchUser = async () => {
-      const {
-        data: { user },
-      } = await supabase.auth.getUser();
-
+      setLoading(true);
+      setAccountError(false);
+      setPaymentsReady(null);
       if (!user) {
         setLoading(false);
         return;
       }
-
-      setUserId(user.id);
-      setEmail(user.email ?? null);
 
       const { data: perfil, error: profileError } = await supabase
         .from("perfiles")
@@ -43,11 +45,13 @@ export default function SuscripcionPage() {
         .eq("user_id", user.id)
         .single();
 
+      if (!active) return;
       if (profileError || !perfil) { setAccountError(true); setLoading(false); return; }
       if (PAYPAL_ENABLED) {
         const { data: { session } } = await supabase.auth.getSession();
         const check = await fetch("/api/suscripcion/activar", { headers: { Authorization: `Bearer ${session?.access_token ?? ""}` } }).catch(() => null);
         const body = await check?.json().catch(() => null);
+        if (!active) return;
         setPaymentsReady(Boolean(check?.ok && body?.configured && body?.eligible));
       }
       // Ya tiene acceso (también si canceló y aún le queda periodo): ver su estado.
@@ -59,8 +63,11 @@ export default function SuscripcionPage() {
       setLoading(false);
     };
 
-    fetchUser();
-  }, [router]);
+    void fetchUser().catch(() => {
+      if (active) { setAccountError(true); setLoading(false); }
+    });
+    return () => { active = false; };
+  }, [router, status, user]);
 
   useEffect(() => {
     if (!PAYPAL_ENABLED || !userId || loading || !paymentsReady) return;
@@ -83,7 +90,7 @@ export default function SuscripcionPage() {
   const payment = (plan: "mensual" | "anual", amount: string) => {
     if (loading) return <p className={styles.loading} role="status">Comprobando tu cuenta…</p>;
     if (accountError) return <p role="alert">No se pudo verificar tu membresía. Recarga antes de contratar.</p>;
-    if (!userId) return <Link href="/auth/login" className={styles.join}>Entrar para suscribirme</Link>;
+    if (!userId) return <Link href={loginHref("/suscripcion")} className={styles.join}>Entrar para suscribirme</Link>;
     const bizum = <BizumPayment amount={amount} plan={plan} email={email} />;
     if (!PAYPAL_ENABLED) return bizum;
     return (
@@ -98,7 +105,7 @@ export default function SuscripcionPage() {
     <main className={styles.page}>
       <Image src="/cielo-ui.webp" alt="" fill priority sizes="100vw" className={styles.backdrop} /><div className={styles.veil} aria-hidden="true" />
       <div className={styles.content}>
-        <Link href="/dashboard" className={styles.back}><ArrowLeft size={15} /> Volver a mi espacio</Link>
+        <HomeLink className={styles.back} />
         <header className={styles.hero}><p className={styles.eyebrow}>Ginergética / Membresía</p><h1>Dale espacio<br /><em>a tu profundidad.</em></h1><p>Rituales, audios y recursos para acompañar cada vuelta. Elige cómo quieres continuar tu recorrido.</p></header>
         <div className={styles.benefits}><span><BookOpen size={20} /> Rituales en PDF</span><span><Headphones size={20} /> Audios diarios exclusivos</span><span><Sparkles size={20} /> Recursos desbloqueados</span></div>
           <div className={styles.plans}>

@@ -1,5 +1,6 @@
 import "./globals.css";
 import { CartProvider } from "@/components/shop/CartProvider";
+import SessionGate from "@/components/SessionGate";
 import Navbar from "@/components/Navbar";
 import CookieConsent from "@/components/CookieConsent";
 import PresenceTracker from "@/components/PresenceTracker";
@@ -63,14 +64,14 @@ export default function RootLayout({
         </a>
 
         {/* Contenido principal */}
-        <CartProvider><PageTransition>
+        <CartProvider><PageTransition><SessionGate>
           <div className="relative z-20 flex flex-col min-h-screen">
             <div id="main-content" className="app-main flex-1" tabIndex={-1}>
               {children}
             </div>
             <Navbar />
           </div>
-        </PageTransition></CartProvider>
+        </SessionGate></PageTransition></CartProvider>
 
         {/* Componentes de terceros */}
         <CookieConsent />

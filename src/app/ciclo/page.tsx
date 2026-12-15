@@ -42,6 +42,7 @@ export default function CicloPage() {
       const { preferences } = await loadExperience(supabase, session.user.id, perfil?.fecha_inicio ?? null);
       const current = experienceAt(preferences);
       // Sin suscripción solo se abre el arquetipo del día; sin día calculable no hay nada gratuito que mostrar.
+      if (!active) return;
       if (!subscriber && !current.activeDay) return router.replace("/suscripcion");
 
       const { data, error } = await supabase.from("mujer_chakana")

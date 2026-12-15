@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import { returnPath } from "@/lib/accessRoutes";
 import { useRouter } from "next/navigation";
 import { supabase } from "@/lib/supabaseClient";
 import { authErrorMessage, isEmailNotConfirmed } from "@/lib/authErrors";
@@ -17,6 +18,16 @@ const passwordMinLength = 6;
 interface TouchedState {
   email: boolean;
   password: boolean;
+}
+
+function loginDestination() {
+  return returnPath(new URLSearchParams(window.location.search).get("next"));
+}
+
+function afterLogin(path: "/bienvenida" | "/setup") {
+  // La configuración de un perfil nuevo tiene prioridad sobre el enlace de entrada.
+  if (path === "/setup") return path;
+  return loginDestination() ?? path;
 }
 
 export default function LoginForm() {
@@ -48,17 +59,20 @@ export default function LoginForm() {
             ? "No se completó el acceso con Google. Puedes intentarlo de nuevo o entrar con tu correo."
             : "No pudimos completar el acceso. Inténtalo de nuevo o entra con tu correo."
       );
-      window.history.replaceState(null, "", window.location.pathname);
+      window.history.replaceState(null, "", window.location.pathname + window.location.search);
       return;
     }
 
     // Al volver de Google por redirección (o con una sesión abierta) se decide el destino.
+    let active = true;
     profileDestination(supabase)
       .then((destination) => {
-        if (destination.ok) router.replace(destination.path);
+        if (!active) return;
+        if (destination.ok) router.replace(afterLogin(destination.path));
         else if (destination.reason !== "sin-sesion") setFeedback(destinationProblem(destination.reason));
       })
       .catch(() => setFeedback("No pudimos comprobar tu sesión. Comprueba tu conexión e inténtalo de nuevo."));
+    return () => { active = false; };
   }, [router]);
 
   /** Lleva a la bienvenida o a configurar el perfil. Devuelve false si no pudo. */
@@ -68,7 +82,7 @@ export default function LoginForm() {
       setFeedback(destinationProblem(destination.reason));
       return false;
     }
-    router.push(destination.path);
+    router.replace(afterLogin(destination.path));
     return true;
   };
 
@@ -81,7 +95,7 @@ export default function LoginForm() {
 
     try {
       const destination = await signInWithGoogleToken(supabase, token, nonce);
-      if (destination.ok) { router.push(destination.path); return; }
+      if (destination.ok) { router.replace(afterLogin(destination.path)); return; }
       setFeedback(destination.reason === "google"
         ? "No pudimos completar el acceso con Google. Inténtalo de nuevo o entra con tu correo."
         : destinationProblem(destination.reason));
@@ -98,7 +112,7 @@ export default function LoginForm() {
     setFeedback("");
     setCanResend(false);
     // Si sale bien, se mantiene el estado de carga hasta salir hacia Google.
-    const started = await startGoogleRedirect(supabase).catch(() => false);
+    const started = await startGoogleRedirect(supabase, window.location.origin, loginDestination()).catch(() => false);
     if (!started) {
       setFeedback("No pudimos abrir el acceso con Google. Inténtalo de nuevo o entra con tu correo.");
       setGoogleLoading(false);

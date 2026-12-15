@@ -2,9 +2,9 @@
 
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from "react";
 import Image from "next/image";
+import { useVerifiedUser } from "@/components/SessionGate";
 import { useRouter } from "next/navigation";
 import { ArrowRight, RefreshCcw } from "lucide-react";
-import { isAuthRetryableFetchError } from "@supabase/supabase-js";
 import { supabase } from "@/lib/supabaseClient";
 import {
   defaultPreferences, deviceTimeZone, getJourneyStart, LIFE_PATHS, REALMS, localDate, previewCycleStart, previewJourneyStart,
@@ -68,16 +68,12 @@ export default function SetupPerfil() {
   const [step, setStep] = useState<StepIndex>(0);
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const router = useRouter();
+  const user = useVerifiedUser();
 
   const load = useCallback(async () => {
     setLoadState("loading");
     setLoadProblem("");
     try {
-      const { data: { user }, error } = await supabase.auth.getUser();
-      // Un fallo de red no es una sesión cerrada: no se expulsa a la persona.
-      if (error && isAuthRetryableFetchError(error)) throw error;
-      if (!user) { router.replace("/auth/login"); return; }
-
       const { data: perfil, error: profileError } = await supabase.from("perfiles").select("*").eq("user_id", user.id).maybeSingle();
       if (profileError) throw profileError;
       if (!perfil) {
@@ -104,7 +100,7 @@ export default function SetupPerfil() {
       setLoadProblem("No pudimos cargar tu perfil. Tus datos guardados no han cambiado.");
       setLoadState("error");
     }
-  }, [router]);
+  }, [user]);
 
   useEffect(() => { void load(); }, [load]);
 

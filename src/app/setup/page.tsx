@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useRouter } from "next/navigation";
-import { isAuthRetryableFetchError } from "@supabase/supabase-js";
+import { useVerifiedUser } from "@/components/SessionGate";
+import { closeSession } from "@/lib/authFlow";
 import { supabase } from "@/lib/supabaseClient";
 import SetupPerfil from "@/components/SetupPerfil";
 import { defaultAvatar } from "@/lib/avatars";
@@ -23,7 +23,7 @@ const SHORTCUTS = [
 ];
 
 export default function SetupPage() {
-  const router = useRouter();
+  const user = useVerifiedUser();
 
   const [perfil, setPerfil] = useState<{
     tipo_plan: string | null;
@@ -39,18 +39,6 @@ export default function SetupPage() {
 
   useEffect(() => {
     async function fetchUserAndPerfil() {
-      const {
-        data: { user },
-        error: authError,
-      } = await supabase.auth.getUser();
-
-      // Un fallo de red no es una sesión cerrada: el formulario ofrece reintentar.
-      if (authError && isAuthRetryableFetchError(authError)) throw authError;
-      if (!user) {
-        router.push("/");
-        return;
-      }
-
       const { data, error } = await supabase
         .from("perfiles")
         .select(
@@ -65,13 +53,19 @@ export default function SetupPage() {
     }
 
     fetchUserAndPerfil().catch(() => { setSummaryError(true); setLoading(false); });
-  }, [router]);
+  }, [user]);
 
   const [signingOut, setSigningOut] = useState(false);
+  const [logoutFailed, setLogoutFailed] = useState(false);
   async function handleLogout() {
     setSigningOut(true);
-    await supabase.auth.signOut();
-    router.replace("/auth/login");
+    setLogoutFailed(false);
+    try {
+      await closeSession(supabase);
+    } catch {
+      setSigningOut(false);
+      setLogoutFailed(true);
+    }
   }
 
   return (
@@ -109,6 +103,7 @@ export default function SetupPage() {
           {!loading && (
             <div className={styles.session}>
               <div><span>Tu sesión</span><p>Tus registros te esperan cuando vuelvas.</p></div>
+              {logoutFailed && <p role="alert">No se pudo cerrar la sesión. Inténtalo de nuevo.</p>}
               <button type="button" onClick={handleLogout} disabled={signingOut}>
                 <LogOut size={16} aria-hidden="true" />
                 {signingOut ? "Cerrando…" : "Cerrar sesión"}

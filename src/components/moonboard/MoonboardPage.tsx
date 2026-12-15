@@ -1,11 +1,10 @@
 "use client";
 import { useEffect, useState } from "react";
-import { useRouter } from "next/navigation";
+import { useVerifiedUser } from "@/components/SessionGate";
 import Image from "next/image";
 import { ArrowLeft, ArrowUpRight, PenLine } from "lucide-react";
 import Moonboard from "@/components/Moonboard";
 import JourneyLink from "@/components/JourneyLink";
-import { isAuthRetryableFetchError } from "@supabase/supabase-js";
 import { supabase } from "@/lib/supabaseClient";
 import { loadExperience } from "@/lib/experience-store";
 import { experienceAt } from "@/lib/experience";
@@ -16,16 +15,12 @@ export default function MoonboardPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [attempt, setAttempt] = useState(0);
-  const router = useRouter();
+  const user = useVerifiedUser();
   useEffect(() => {
     let active = true;
     async function load() {
       setLoading(true); setError("");
       try {
-        const { data: { user }, error: authError } = await supabase.auth.getUser();
-        // Un fallo de red se muestra con reintento; solo sin sesión se vuelve al acceso.
-        if (authError && isAuthRetryableFetchError(authError)) throw authError;
-        if (!user) { router.replace("/auth/login"); return; }
         const { data, error: profileError } = await supabase.from("perfiles").select("fecha_inicio").eq("user_id", user.id).maybeSingle();
         if (profileError) throw profileError;
         const { preferences } = await loadExperience(supabase, user.id, data?.fecha_inicio ?? null);
@@ -37,7 +32,7 @@ export default function MoonboardPage() {
       finally { if (active) setLoading(false); }
     }
     void load(); return () => { active = false; };
-  }, [router, attempt]);
+  }, [user, attempt]);
   return (
     <main className={styles.page}>
       <div className={styles.container}>

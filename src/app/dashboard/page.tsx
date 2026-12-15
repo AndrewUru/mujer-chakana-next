@@ -3,12 +3,11 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import dynamic from "next/dynamic";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useVerifiedUser } from "@/components/SessionGate";
 import { AmbientControl, Fireflies, useAmbientMotion } from "@/components/AmbientMotion";
 import { useScroll } from "framer-motion";
 import { ArrowRight, CalendarDays, CheckCircle2, ChevronDown, Moon, PenLine, Sparkles } from "lucide-react";
 import { getLunarImageForDate } from "@/lib/lunarImages";
-import { isAuthRetryableFetchError } from "@supabase/supabase-js";
 import { supabase } from "@/lib/supabaseClient";
 import { useToast } from "@/components/Toast";
 
@@ -17,7 +16,6 @@ import ExperienceSummary from "@/components/ExperienceSummary";
 import DailyMoment from "@/components/DailyMoment";
 import { defaultPreferences, experienceAt, localDate, SYMBOLIC_DAYS, type ExperiencePreferences } from "@/lib/experience";
 import { loadExperience } from "@/lib/experience-store";
-import { getVerifiedUser } from "@/lib/authFlow";
 import { GlassCard, PrimaryAction } from "@/components/ui/AppPrimitives";
 import BrandLogo from "@/components/ui/BrandLogo";
 import AuthButton from "@/components/AuthButton";
@@ -48,7 +46,7 @@ const normalizeElement=(value?:string|null)=>(value||"").normalize("NFD").replac
 
 
 export default function DashboardPage() {
- const router=useRouter();
+ const user = useVerifiedUser();
  const ambient = useAmbientMotion();
  const still = !ambient.enabled;
  const { scrollYProgress } = useScroll();
@@ -65,7 +63,7 @@ export default function DashboardPage() {
  const [recursosData,setRecursosData]=useState<Recurso[] | null>(null);
  const [journeyStart,setJourneyStart]=useState<string|null>(null);
  const [recursosError,setRecursosError]=useState(false);
- const [userId,setUserId]=useState<string|null>(null);
+ const userId = user.id;
  const [perfil,setPerfil]=useState<Perfil|null>(null);
  const [loading,setLoading]=useState(true);
  const [loadingMessage,setLoadingMessage]=useState("Abriendo tu espacio personal…");
@@ -106,19 +104,6 @@ export default function DashboardPage() {
     try {
     setLoadingMessage("Conectando con tu perfil...");
 
-    // Renueva un token caducado y, si no se puede, cierra la sesión local: así no
-    // hay bucle entre /dashboard y la portada.
-    const { user, error: authError } = await getVerifiedUser(supabase);
-
-    // Un fallo de red no es una sesión cerrada.
-    if (authError && isAuthRetryableFetchError(authError)) throw authError;
-
-    if (!user) {
-      router.push("/");
-      return;
-    }
-
-    setUserId(user.id);
 
     const perfilPromise = supabase
       .from("perfiles")
@@ -163,7 +148,7 @@ export default function DashboardPage() {
     setEstadoCiclo(arquetipoDia || null);
     setLoading(false);
     } catch { setLoadError(true); setLoading(false); }
-  }, [router]);
+  }, [user]);
 
   useEffect(() => {
     loadData();

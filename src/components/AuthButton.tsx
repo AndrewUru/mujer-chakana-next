@@ -5,8 +5,9 @@ import { createPortal } from "react-dom";
 import { useRouter } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { LogIn, LogOut, Moon } from "lucide-react";
-import type { Session } from "@supabase/supabase-js";
+import { useAccount } from "./SessionGate";
 import { supabase } from "@/lib/supabaseClient";
+import { closeSession } from "@/lib/authFlow";
 import styles from "./AuthButton.module.css";
 
 type Status = "loading" | "in" | "out";
@@ -23,7 +24,8 @@ const EASE = [0.76, 0, 0.24, 1] as const;
 export default function AuthButton({ accent = "#f3a8bd", className }: { accent?: string; className?: string }) {
   const router = useRouter();
   const reduceMotion = useReducedMotion();
-  const [status, setStatus] = useState<Status>("loading");
+  const account = useAccount();
+  const status: Status = account.user ? "in" : account.status === "checking" ? "loading" : "out";
   const [transition, setTransition] = useState<Transition | null>(null);
   const [failed, setFailed] = useState(false);
   // El portal solo existe en el navegador: así el HTML del servidor y el primer render coinciden.
@@ -31,13 +33,6 @@ export default function AuthButton({ accent = "#f3a8bd", className }: { accent?:
   const button = useRef<HTMLButtonElement>(null);
 
   useEffect(() => { setMounted(true); }, []);
-
-  useEffect(() => {
-    const apply = (session: Session | null) => setStatus(session ? "in" : "out");
-    void supabase.auth.getSession().then(({ data }) => apply(data.session));
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => apply(session));
-    return () => subscription.unsubscribe();
-  }, []);
 
   async function cross() {
     if (transition || status === "loading") return;
@@ -55,10 +50,9 @@ export default function AuthButton({ accent = "#f3a8bd", className }: { accent?:
     }
 
     try {
-      const [{ error }] = await Promise.all([supabase.auth.signOut(), minimum]);
-      // Sin conexión con el servidor, al menos se cierra en este dispositivo.
-      if (error) await supabase.auth.signOut({ scope: "local" });
-      router.replace("/");
+      // El evento SIGNED_OUT retira la vista privada y decide el único destino.
+      await minimum;
+      await closeSession(supabase);
     } catch {
       setTransition(null);
       setFailed(true);

@@ -3,6 +3,7 @@
 import Image from "next/image";
 import dynamic from "next/dynamic";
 import Link from "next/link";
+import { useVerifiedUser } from "@/components/SessionGate";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
@@ -74,6 +75,7 @@ function normalizeElement(value: string | null) {
 
 export default function BienvenidaPage() {
   const router = useRouter();
+  const user = useVerifiedUser();
   const reduceMotion = useReducedMotion();
   const [context, setContext] = useState(INITIAL_CONTEXT);
   const [loading, setLoading] = useState(true);
@@ -128,15 +130,6 @@ export default function BienvenidaPage() {
     let active = true;
 
     async function loadWelcomeContext() {
-      const {
-        data: { user },
-      } = await supabase.auth.getUser();
-
-      if (!user) {
-        router.replace("/");
-        return;
-      }
-
       const { data: profile, error: profileError } = await supabase
         .from("perfiles")
         .select("display_name, fecha_inicio")
@@ -177,7 +170,7 @@ export default function BienvenidaPage() {
     return () => {
       active = false;
     };
-  }, [router]);
+  }, [router, user]);
 
   useEffect(() => {
     if (loading || !autoAdvance || departing) return;

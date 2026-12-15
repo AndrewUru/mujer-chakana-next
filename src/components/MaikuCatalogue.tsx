@@ -26,7 +26,7 @@ export default function MaikuCatalogue({ space, realm, path, guides = false }: {
   }, [space, realm, path, guides, attempt]);
   if (state === "loading") return <p role="status">Consultando la agenda y los acompañamientos…</p>;
   if (state === "error") return <p role="alert">No pudimos cargar el catálogo. <button onClick={() => setAttempt(n => n + 1)}>Reintentar</button></p>;
-  if (!items.length) return <p className={styles.empty}>Todavía no hay {guides ? "Guías publicadas" : "convocatorias publicadas"} para este espacio. Puedes continuar con la biblioteca.</p>;
+  if (!items.length) return <p className={styles.empty}>Todavía no hay {guides ? "Guías publicadas" : "convocatorias publicadas"} para este espacio. <Link href="/aprende">Explorar las lecturas abiertas ↗</Link></p>;
   const visible = guides ? items.filter(item => Object.entries(filters).every(([key, value]) => !value || item[key as keyof typeof filters] === value)) : items;
   return <>{guides && <div className={styles.filters}>{([['pais','País'],['idioma','Idioma'],['modalidad','Modalidad']] as const).map(([key,label]) => <label key={key}>{label}<select value={filters[key]} onChange={event => setFilters({ ...filters, [key]: event.target.value })}><option value="">Todos</option>{Array.from(new Set(items.map(item => item[key]).filter(Boolean))).sort().map(value => <option key={value}>{value}</option>)}</select></label>)}</div>}
   {!visible.length && <p role="status">No hay Guías con esta combinación. Prueba otros filtros.</p>}

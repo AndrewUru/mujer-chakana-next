@@ -1,3 +1,4 @@
+import { AccountLink } from "@/components/AccountLink";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import BrandLogo from "@/components/ui/BrandLogo";
@@ -195,7 +196,7 @@ export default function CondicionesServicio() {
           <Section index={5}>
             <p>
               <strong>Puedes cancelar cuando quieras</strong> desde{" "}
-              <Link href="/suscripcion/gestionar">Gestionar mi suscripción</Link> o
+              <AccountLink href="/suscripcion/gestionar">Gestionar mi suscripción</AccountLink> o
               desde tu cuenta de PayPal. Al cancelar, PayPal deja de realizar cobros y
               conservas el acceso a los contenidos de la membresía hasta el final del
               periodo que ya has pagado. Después, tu cuenta, tu diario y el acceso

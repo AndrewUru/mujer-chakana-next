@@ -1,7 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useRouter } from "next/navigation";
+import { AccountLink } from "@/components/AccountLink";
+import { useAccount } from "@/components/SessionGate";
+import { loginHref } from "@/lib/accessRoutes";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowLeft, ArrowUpRight, BookOpen, Flower2, Headphones, Leaf, LockKeyhole, Moon, Play, RefreshCcw, Sparkles } from "lucide-react";
@@ -34,7 +36,7 @@ const formats = {
 };
 
 export default function ResourceDetail({ id, initialResource }: { id: string; initialResource: PublicResource | null }) {
-  const router = useRouter();
+  const { user: account } = useAccount();
   const [resource, setResource] = useState<Recurso | null>(initialResource);
   const [loading, setLoading] = useState(!initialResource);
   const [checkingAccess, setCheckingAccess] = useState(true);
@@ -65,7 +67,7 @@ export default function ResourceDetail({ id, initialResource }: { id: string; in
         const { data, error: resourceError } = await query.abortSignal(controller.signal).maybeSingle();
         if (resourceError) throw resourceError;
         if (!data) {
-          if (!cancelled) router.replace("/recursos/no-disponible");
+          if (!cancelled) setError("missing");
           return;
         }
         const result = data as Recurso;
@@ -90,7 +92,7 @@ export default function ResourceDetail({ id, initialResource }: { id: string; in
     }
     void load();
     return () => { cancelled = true; controller.abort(); };
-  }, [id, attempt, initialResource, router]);
+  }, [id, attempt, initialResource, account]);
 
   const type = resource?.tipo?.trim().toLowerCase();
   const format = type === "audio" || type === "pdf" || type === "video" ? formats[type] : { label: "Recurso", icon: Sparkles, invitation: "Un espacio para volver a ti.", preparation: "Acércate a este recurso con curiosidad y dedica a tu práctica el tiempo que necesites." };
@@ -104,7 +106,7 @@ export default function ResourceDetail({ id, initialResource }: { id: string; in
     <div className={styles.shell}>
       <header className={styles.topbar}>
         <Link href="/recursos" className={styles.back}><ArrowLeft size={16} aria-hidden="true" /><span>Biblioteca</span></Link>
-        <BrandLogo href="/dashboard" aria-label="Ginergética · Mi espacio" />
+        <BrandLogo href={account ? "/dashboard" : "/"} />
         <span className={styles.topNote}>TU ESPACIO DE PRÁCTICA</span>
       </header>
       {preview && <p role="status">Previsualización editorial. Esta ficha puede no estar publicada.</p>}
@@ -117,7 +119,9 @@ export default function ResourceDetail({ id, initialResource }: { id: string; in
         <p className={styles.eyebrow}>HAGAMOS UNA PAUSA</p>
         <h1 id="error-title">{error === "missing" ? "Este recurso no está disponible." : "No pudimos preparar tu recurso."}</h1>
         <p role="alert">{error === "missing" ? "Puede que ya no forme parte de la biblioteca. Hay otros caminos por explorar." : "No hemos podido cargar el contenido o comprobar tu acceso. Revisa tu conexión y vuelve a intentarlo."}</p>
-        <div className={styles.errorActions}>{error !== "missing" && <button className={styles.primary} onClick={() => setAttempt(value => value + 1)}><RefreshCcw size={16} aria-hidden="true" /> Reintentar</button>}<Link href="/recursos" className={styles.secondary}>Explorar la biblioteca <ArrowUpRight size={16} aria-hidden="true" /></Link></div>
+        <div className={styles.errorActions}>
+          {error === "missing" && !account && <Link className={styles.primary} href={loginHref("/recursos/" + id)}>Entrar para comprobar mi acceso</Link>}
+          {error !== "missing" && <button className={styles.primary} onClick={() => setAttempt(value => value + 1)}><RefreshCcw size={16} aria-hidden="true" /> Reintentar</button>}<Link href="/recursos" className={styles.secondary}>Explorar la biblioteca <ArrowUpRight size={16} aria-hidden="true" /></Link></div>
       </section> : <>
         <nav aria-label="Ruta del recurso" className={styles.breadcrumb}><Link href="/recursos">La biblioteca</Link><span aria-hidden="true">/</span><span aria-current="page">{format.label}</span></nav>
         <div className={styles.layout}>
@@ -145,11 +149,11 @@ export default function ResourceDetail({ id, initialResource }: { id: string; in
             <section className={styles.experience} aria-labelledby="experience-title">
               <div className={styles.experienceHeading}><p className={styles.eyebrow}>TU MOMENTO</p><Icon size={20} strokeWidth={1.3} aria-hidden="true" /></div>
               <h2 id="experience-title">{format.invitation}</h2>
-              {checkingAccess ? <p role="status">Preparando tu acceso al contenido…</p> : resource.archivo_disponible === false ? <p role="status">El archivo de este recurso está pendiente de actualización. Puedes seguir explorando la biblioteca.</p> : available ? <ResourceContent key={resource.id} type={type ?? ""} url={resource.url ?? ""} title={resource.titulo} poster={coverFailed ? undefined : resource.imagen_url} /> : <div className={styles.locked}><LockKeyhole size={24} strokeWidth={1.3} aria-hidden="true" /><p>{knownAccess ? "Este recurso forma parte de la colección para suscriptoras. Entra en tu cuenta o descubre los planes para disfrutarlo." : "Estamos preparando el acceso a este recurso. Mientras tanto, puedes seguir explorando la biblioteca."}</p>{knownAccess && <div className={styles.lockedActions}><Link href="/suscripcion" className={styles.primary}>Descubrir los planes <ArrowUpRight size={16} aria-hidden="true" /></Link><Link href="/auth/login" className={styles.textLink}>Ya tengo una cuenta</Link></div>}</div>}
+              {checkingAccess ? <p role="status">Preparando tu acceso al contenido…</p> : resource.archivo_disponible === false ? <p role="status">El archivo de este recurso está pendiente de actualización. Puedes seguir explorando la biblioteca.</p> : available ? <ResourceContent key={resource.id} type={type ?? ""} url={resource.url ?? ""} title={resource.titulo} poster={coverFailed ? undefined : resource.imagen_url} /> : <div className={styles.locked}><LockKeyhole size={24} strokeWidth={1.3} aria-hidden="true" /><p>{knownAccess ? "Este recurso forma parte de la colección para suscriptoras. Entra en tu cuenta o descubre los planes para disfrutarlo." : "Estamos preparando el acceso a este recurso. Mientras tanto, puedes seguir explorando la biblioteca."}</p>{knownAccess && <div className={styles.lockedActions}><Link href="/suscripcion" className={styles.primary}>Descubrir los planes <ArrowUpRight size={16} aria-hidden="true" /></Link><Link href={loginHref("/recursos/" + id)} className={styles.textLink}>Ya tengo una cuenta</Link></div>}</div>}
               <div className={styles.experienceFooter}><span>{plan}</span><span>{format.label}</span></div>
             </section>
 
-            <details className={styles.reflection}><summary><span><Sparkles size={17} strokeWidth={1.3} aria-hidden="true" /> Después de tu práctica</span><span className={styles.expand} aria-hidden="true">+</span></summary><div><p>Tómate un instante antes de continuar. ¿Cómo te sientes? ¿Qué te gustaría llevar contigo de este momento?</p><Link href="/registros" className={styles.textLink}>Ir a mi diario <ArrowUpRight size={15} aria-hidden="true" /></Link></div></details>
+            <details className={styles.reflection}><summary><span><Sparkles size={17} strokeWidth={1.3} aria-hidden="true" /> Después de tu práctica</span><span className={styles.expand} aria-hidden="true">+</span></summary><div><p>Tómate un instante antes de continuar. ¿Cómo te sientes? ¿Qué te gustaría llevar contigo de este momento?</p><AccountLink href="/registros" className={styles.textLink}>Ir a mi diario <ArrowUpRight size={15} aria-hidden="true" /></AccountLink></div></details>
           </article>
         </div>
         <footer className={styles.footer}><div><Flower2 size={22} strokeWidth={1} aria-hidden="true" /><p>Cada pausa también es parte del camino.</p></div><Link href="/recursos">Seguir explorando <ArrowUpRight size={17} aria-hidden="true" /></Link></footer>

@@ -15,7 +15,7 @@ import {
   UserRound,
 } from "lucide-react";
 import Image from "next/image";
-import type { Session } from "@supabase/supabase-js";
+import { useAccount } from "./SessionGate";
 import { usePageTransition } from "./PageTransition";
 
 import { SHOP_ENABLED } from "@/lib/shop/config";
@@ -23,49 +23,20 @@ import { useCart } from "./shop/CartProvider";
 import styles from "./Navbar.module.css";
 
 export default function Navbar() {
-  const [authStatus, setAuthStatus] = useState<
-    "loading" | "authenticated" | "anonymous"
-  >("loading");
+  const { status, user } = useAccount();
   const [avatar, setAvatar] = useState<string | null>(null);
   const pathname = usePathname();
   const cart = useCart();
 
   useEffect(() => {
-    let mounted = true;
-
-    const applySession = async (session: Session | null) => {
-      if (!mounted) return;
-      const user = session?.user;
-      setAuthStatus(user ? "authenticated" : "anonymous");
-
-      if (!user) {
-        setAvatar(null);
-        return;
-      }
-
-      const { data } = await supabase
-        .from("perfiles")
-        .select("avatar_url")
-        .eq("user_id", user.id)
-        .maybeSingle();
-
-      if (mounted) setAvatar(data?.avatar_url ?? null);
-    };
-
-    void supabase.auth.getSession().then(({ data: { session } }) =>
-      applySession(session)
-    );
-    const {
-      data: { subscription },
-    } = supabase.auth.onAuthStateChange((_event, session) => {
-      void applySession(session);
-    });
-
-    return () => {
-      mounted = false;
-      subscription.unsubscribe();
-    };
-  }, []);
+    let active = true;
+    setAvatar(null);
+    if (user) {
+      void supabase.from("perfiles").select("avatar_url").eq("user_id", user.id).maybeSingle()
+        .then(({ data }) => { if (active) setAvatar(data?.avatar_url ?? null); });
+    }
+    return () => { active = false; };
+  }, [user]);
 
   const hideNavigation =
     pathname === "/" ||
@@ -76,9 +47,9 @@ export default function Navbar() {
     pathname.startsWith("/privacidad") ||
     pathname.startsWith("/condiciones");
 
-  if (hideNavigation || authStatus === "loading") return null;
+  if (hideNavigation || status === "checking") return null;
 
-  const loggedIn = authStatus === "authenticated";
+  const loggedIn = Boolean(user);
   const onShop = pathname.startsWith("/tienda") || pathname === "/carrito";
 
   return (

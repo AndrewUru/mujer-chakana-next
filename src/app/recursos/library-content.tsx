@@ -1,13 +1,16 @@
-﻿"use client";
+"use client";
 
 import { useEffect, useRef, useState, type ComponentProps } from "react";
+import { AccountLink, HomeLink } from "@/components/AccountLink";
 import Link from "next/link";
 import Image from "next/image";
 import dynamic from "next/dynamic";
 import { motion, useReducedMotion, useScroll } from "framer-motion";
 import { DURATION, enter } from "@/lib/motion";
-import { ArrowDown, ArrowLeft, ArrowUpRight, BookOpen, RefreshCcw } from "lucide-react";
+import { ArrowDown, ArrowUpRight, BookOpen, RefreshCcw } from "lucide-react";
 import { supabase } from "@/lib/supabaseClient";
+import { loginHref } from "@/lib/accessRoutes";
+import { useAccount } from "@/components/SessionGate";
 import RecursosList from "@/components/RecursosList";
 import BrandLogo from "@/components/ui/BrandLogo";
 import styles from "./recursos.module.css";
@@ -15,10 +18,11 @@ import styles from "./recursos.module.css";
 const JourneyScene = dynamic(() => import("@/components/DashboardJourneyScene"), { ssr: false });
 type Recurso = ComponentProps<typeof RecursosList>["recursos"][number];
 
-export default function RecursosPage({ initialResources, hasArticles = false }: { initialResources: Recurso[]; hasArticles?: boolean }) {
+export default function RecursosPage({ initialResources, articles }: { initialResources: Recurso[]; articles: { slug: string; titulo: string }[] }) {
+  const { status, user } = useAccount();
   const [recursos, setRecursos] = useState<Recurso[]>(initialResources);
   const [isSubscriber, setIsSubscriber] = useState(false);
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(!initialResources.length);
   const [error, setError] = useState(false);
   const [attempt, setAttempt] = useState(0);
   const libraryRef = useRef<HTMLElement>(null);
@@ -26,17 +30,16 @@ export default function RecursosPage({ initialResources, hasArticles = false }: 
   const { scrollYProgress } = useScroll();
 
   useEffect(() => {
+    if (status === "checking") return;
     let cancelled = false;
     async function load() {
-      setLoading(attempt > 0);
+      setLoading(!initialResources.length || attempt > 0);
       setError(false);
       try {
         const [resources, subscriber] = await Promise.all([
           supabase.from("recursos").select("*").eq("activo", true).order("creado_en", { ascending: false }),
           (async () => {
-            const { data: { user }, error: authError } = await supabase.auth.getUser();
             if (!user) return false;
-            if (authError) throw authError;
             const { data, error: profileError } = await supabase.from("perfiles").select("suscripcion_activa").eq("user_id", user.id).maybeSingle();
             if (profileError) throw profileError;
             return Boolean(data?.suscripcion_activa);
@@ -52,7 +55,7 @@ export default function RecursosPage({ initialResources, hasArticles = false }: 
     }
     void load();
     return () => { cancelled = true; };
-  }, [attempt]);
+  }, [attempt, status, user, initialResources]);
 
   const explore = () => {
     libraryRef.current?.focus({ preventScroll: true });
@@ -67,7 +70,7 @@ export default function RecursosPage({ initialResources, hasArticles = false }: 
     </div>
     <motion.div className={styles.progress} style={{ scaleX: scrollYProgress }} />
     <header className={styles.topbar}>
-      <Link href="/dashboard" className={styles.back}><ArrowLeft size={15} aria-hidden="true" /> Mi espacio</Link>
+      <HomeLink className={styles.back} />
       <BrandLogo />
     </header>
     <div className={styles.content}>
@@ -84,18 +87,28 @@ export default function RecursosPage({ initialResources, hasArticles = false }: 
         <div className={styles.collectionHeading}><div><p className={styles.eyebrow}>A TU RITMO</p><h2 id="collection-title">Encuentra tu próxima pausa.</h2></div><Link href="/manual">Cómo usar tus recursos <ArrowUpRight size={16} aria-hidden="true" /></Link></div>
         {error && <div className={styles.error} role="alert"><BookOpen size={24} strokeWidth={1} aria-hidden="true" /><div><h3>No pudimos actualizar la biblioteca</h3><p>{recursos.length ? "Puedes seguir explorando los recursos cargados. Reintenta para comprobar tu acceso." : "Comprueba tu conexión y vuelve a intentarlo."}</p></div><button type="button" onClick={() => setAttempt(value => value + 1)}><RefreshCcw size={16} aria-hidden="true" /> Reintentar</button></div>}
         {loading && <p className={styles.loadingLabel} role="status">Actualizando tu biblioteca…</p>}
-        {(recursos.length > 0 || !error) && <RecursosList recursos={recursos} isSubscriber={isSubscriber} />}
+        {recursos.length > 0 || (user && !loading && !error) ? (
+          <RecursosList recursos={recursos} isSubscriber={isSubscriber} />
+        ) : !loading && (
+          <div className={styles.firstReading}>
+            <h3>{articles.length ? "Lecturas abiertas" : "Explora la guía de Ginergética"}</h3>
+            {articles.length ? articles.map(article => (
+              <Link key={article.slug} href={`/aprende/${article.slug}`}>{article.titulo} <ArrowUpRight size={16} aria-hidden="true" /></Link>
+            )) : <Link href="/manual">Cómo empezar <ArrowUpRight size={16} aria-hidden="true" /></Link>}
+            {status === "guest" && <p><Link href={loginHref("/recursos")}>Inicia sesión</Link> para consultar los recursos de tu cuenta.</p>}
+          </div>
+        )}
       </section>
       <aside className={styles.related} aria-labelledby="related-title">
         <div><p className={styles.eyebrow}>SIGUE EXPLORANDO</p><h2 id="related-title">Otros caminos para volver a ti.</h2></div>
         <nav className={styles.relatedLinks} aria-label="Explorar el patrimonio">
           <Link href="/maiku">Cuatro Reinos y formación <ArrowUpRight size={17} aria-hidden="true" /></Link>
           <Link href="/red-rubi">Red Rubí <ArrowUpRight size={17} aria-hidden="true" /></Link>
-          <Link href="/mi-camino">Mi Camino <ArrowUpRight size={17} aria-hidden="true" /></Link>
-          {hasArticles && <Link href="/aprende">Artículos y autoconocimiento <ArrowUpRight size={17} aria-hidden="true" /></Link>}
+          <AccountLink href="/mi-camino">Mi Camino <ArrowUpRight size={17} aria-hidden="true" /></AccountLink>
+          {articles.length > 0 && <Link href="/aprende">Artículos y autoconocimiento <ArrowUpRight size={17} aria-hidden="true" /></Link>}
         </nav>
       </aside>
-      <footer className={styles.footer}><span>No hace falta hacerlo todo. Empieza por lo que resuena contigo.</span><Link href="/dashboard">Volver a mi recorrido <ArrowUpRight size={15} aria-hidden="true" /></Link></footer>
+      <footer className={styles.footer}><span>No hace falta hacerlo todo. Empieza por lo que resuena contigo.</span><HomeLink /></footer>
     </div>
   </main>;
 }

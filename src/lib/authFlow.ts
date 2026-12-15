@@ -1,10 +1,11 @@
+import { loginHref } from "./accessRoutes";
 import { isAuthRetryableFetchError, type AuthError, type SupabaseClient, type User } from "@supabase/supabase-js";
 
 /**
  * Usuaria verificada por el servidor. Si el token guardado ya no vale (caducó sin
  * renovarse, p. ej. con el reloj del dispositivo atrasado), renueva la sesión una
- * vez; si tampoco se puede, cierra la sesión en este navegador. Sin ese cierre, la
- * portada (que solo mira la sesión guardada) devolvería a /dashboard en bucle.
+ * vez; si tampoco se puede, cierra la sesión en este navegador. Así se evita reutilizar una
+ * sesión inválida al cambiar de página.
  * Un fallo de red se devuelve tal cual: no es una sesión cerrada.
  */
 export async function getVerifiedUser(client: SupabaseClient): Promise<{ user: User | null; error: AuthError | null }> {
@@ -18,6 +19,7 @@ export async function getVerifiedUser(client: SupabaseClient): Promise<{ user: U
   if (!refreshError) {
     const second = await client.auth.getUser();
     if (second.data.user) return { user: second.data.user, error: null };
+    if (second.error && isAuthRetryableFetchError(second.error)) return { user: null, error: second.error };
   } else if (isAuthRetryableFetchError(refreshError)) {
     return { user: null, error: refreshError };
   }
@@ -65,10 +67,20 @@ export async function signInWithGoogleToken(client: SupabaseClient, token: strin
  * Alternativa por redirección cuando Google Identity Services no carga. Vuelve a
  * /auth/login, que comprueba el perfil y envía a setup o bienvenida.
  */
-export async function startGoogleRedirect(client: SupabaseClient, origin = window.location.origin) {
+export async function startGoogleRedirect(client: SupabaseClient, origin = window.location.origin, next?: string | null) {
   const { error } = await client.auth.signInWithOAuth({
     provider: "google",
-    options: { redirectTo: `${origin}/auth/login`, queryParams: { prompt: "select_account" } },
+    options: { redirectTo: origin + loginHref(next ?? ""), queryParams: { prompt: "select_account" } },
   });
   return !error;
+}
+
+
+/** El cambio de ruta lo gestiona SessionGate al recibir SIGNED_OUT. */
+export async function closeSession(client: SupabaseClient) {
+  const { error } = await client.auth.signOut();
+  if (error) {
+    const local = await client.auth.signOut({ scope: "local" });
+    if (local.error) throw local.error;
+  }
 }

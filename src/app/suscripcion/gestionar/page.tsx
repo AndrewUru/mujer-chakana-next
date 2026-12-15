@@ -1,12 +1,12 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import { useVerifiedUser } from "@/components/SessionGate";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { supabase } from "@/lib/supabaseClient";
-import { getVerifiedUser } from "@/lib/authFlow";
 import { billingAllowsManual } from "@/lib/membership";
 import { PAYPAL_ENABLED } from "@/lib/payments";
 import { Database } from "@/types/supabase";
@@ -25,6 +25,7 @@ const formatDate = (isoDate: string) =>
 
 export default function GestionarSuscripcionPage() {
   const router = useRouter();
+  const user = useVerifiedUser();
   const [perfil, setPerfil] = useState<Perfil | null>(null);
   const [state, setState] = useState<"loading" | "ready" | "error">("loading");
   const [confirming, setConfirming] = useState(false);
@@ -33,17 +34,11 @@ export default function GestionarSuscripcionPage() {
 
   const load = useCallback(async () => {
     setState("loading");
-    const { user, error: authError } = await getVerifiedUser(supabase);
-    if (!user) {
-      if (authError) { setState("error"); return; }
-      router.replace("/auth/login");
-      return;
-    }
     const { data, error } = await supabase.from("perfiles").select("*").eq("user_id", user.id).maybeSingle<Perfil>();
     if (error || !data) { setState("error"); return; }
     setPerfil(data);
     setState("ready");
-  }, [router]);
+  }, [user]);
 
   useEffect(() => { void load(); }, [load]);
 

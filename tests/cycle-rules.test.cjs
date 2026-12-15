@@ -198,3 +198,34 @@ test('registro con Google envía a setup o bienvenida según el perfil', async (
   assert.equal(await auth.startGoogleRedirect(redirect, 'https://example.invalid'), true);
   assert.deepEqual(redirect.calls.oauth[0], { provider: 'google', options: { redirectTo: 'https://example.invalid/auth/login', queryParams: { prompt: 'select_account' } } });
 });
+
+// El acceso solo puede devolver a destinos de la app, sin arrastrar tokens.
+test('destinos de entrada, enlaces públicos y rutas privadas', () => {
+  const { requiresAccount, returnPath, loginHref } = load("src/lib/accessRoutes.ts");
+  for (const path of ["/", "/aprende", "/manual", "/recursos", "/suscripcion", "/auth/login", "/auth/recuperar", "/admin-extra"]) {
+    assert.equal(requiresAccount(path), false, path);
+  }
+  for (const path of ["/dashboard", "/moonboard", "/ciclo", "/registros", "/bienvenida", "/mi-camino", "/setup", "/suscripcion/gestionar", "/admin/tienda"]) {
+    assert.equal(requiresAccount(path), true, path);
+  }
+  assert.equal(loginHref("/dashboard#journey-registro"), "/auth/login?next=%2Fdashboard%23journey-registro");
+  assert.equal(returnPath("/ciclo?dia=28&token=omitido"), "/ciclo?dia=28");
+  assert.equal(returnPath("/ciclo?dia=29"), "/ciclo");
+  assert.equal(returnPath("/moonboard#access_token=omitido"), "/moonboard");
+  for (const value of [null, "/", "//example.invalid", "https://example.invalid", "/auth/login", "/dashboard/../auth/login", "/\\example.invalid"]) {
+    assert.equal(returnPath(value), null, value);
+  }
+});
+
+test("si falla la red después de renovar, se conserva la sesión para reintentar", async () => {
+  let checks = 0;
+  let closed = false;
+  const network = { __isAuthError: true, name: "AuthRetryableFetchError" };
+  const result = await auth.getVerifiedUser({ auth: {
+    getUser: async () => ({ data: { user: null }, error: ++checks === 1 ? { name: "AuthApiError" } : network }),
+    refreshSession: async () => ({ error: null }),
+    signOut: async () => { closed = true; },
+  } });
+  assert.equal(result.error, network);
+  assert.equal(closed, false);
+});

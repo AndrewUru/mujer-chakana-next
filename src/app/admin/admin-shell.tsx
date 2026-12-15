@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { ArrowUpRight, BookOpen, Flower2, MessagesSquare, Moon, Newspaper, SquareKanban, Users, Store } from "lucide-react";
 import BrandLogo from "@/components/ui/BrandLogo";
+import { useVerifiedUser } from "@/components/SessionGate";
 import { supabase } from "@/lib/supabaseClient";
 import "./admin.css";
 
@@ -23,6 +24,7 @@ const sections = [
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
+  const user = useVerifiedUser();
   // Todas las secciones exigen rol admin antes de mostrar nada: las páginas
   // hijas no tienen que repetir la comprobación.
   const [access, setAccess] = useState<"checking" | "granted" | "error">("checking");
@@ -32,20 +34,16 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
     let cancelled = false;
     async function check() {
       try {
-        const { data: { session } } = await supabase.auth.getSession();
-        if (!session) { router.replace("/auth/login"); return; }
-        const { data: profile, error } = await supabase.from("perfiles").select("rol").eq("user_id", session.user.id).maybeSingle();
+        const { data: profile, error } = await supabase.from("perfiles").select("rol").eq("user_id", user.id).maybeSingle();
+        if (cancelled) return;
         if (error) throw error;
         if (profile?.rol !== "admin") { router.replace("/dashboard"); return; }
         if (!cancelled) setAccess("granted");
       } catch { if (!cancelled) setAccess("error"); }
     }
     void check();
-    const { data: { subscription } } = supabase.auth.onAuthStateChange(event => {
-      if (event === "SIGNED_OUT") router.replace("/auth/login");
-    });
-    return () => { cancelled = true; subscription.unsubscribe(); };
-  }, [router, attempt]);
+    return () => { cancelled = true; };
+  }, [router, attempt, user]);
 
   if (access !== "granted") return (
     <div className="admin-workspace">
