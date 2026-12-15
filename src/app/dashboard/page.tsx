@@ -97,7 +97,7 @@ export default function DashboardPage() {
    if (!expanded) return;
    const target = active ? panelRef.current : exploreRef.current;
    if (active) target?.focus({ preventScroll: true });
-   target?.scrollIntoView({ behavior: still ? "instant" : "smooth", block: active ? "start" : "nearest" });
+   target?.scrollIntoView({ behavior: still ? "instant" : "smooth", block: "start" });
  }, [active, expanded, still]);
 
   const loadData = useCallback(async () => {
@@ -301,36 +301,34 @@ export default function DashboardPage() {
     </header>
     <div className={styles.center}>
       <div className={styles.welcome}>
-        <p className={styles.date}><Image src={moon.src} alt={moon.name} width={30} height={30} />{date}</p>
+        <p className={styles.date}>
+          <span className={styles.moon} aria-hidden="true">
+            <Image src={moon.src} alt="" width={88} height={88} priority />
+            <span className={styles.orbit} />
+          </span>
+          <span className={styles.calendar}><strong>{moon.name}</strong>{date}</span>
+        </p>
         <h1>Vuelve a ti, <em>{firstName}.</em></h1>
       </div>
-      <Link className={styles.portrait}
-        href={estadoCiclo && day ? `/ciclo?dia=${day}` : day ? "/ciclo" : "/setup"}
-        aria-label={estadoCiclo && day ? "Abre tu constelación · " + estadoCiclo.arquetipo : undefined}>
-        <Image src={portrait} priority fill sizes="(max-width: 760px) 140px, 400px" alt="" />
-        <span className={styles.aura} aria-hidden="true"><Fireflies /></span>
-        <span className={styles.caption}>
-          {day && <small>Día {day} de {SYMBOLIC_DAYS}</small>}
-          <span>{estadoCiclo?.arquetipo || (day ? "Mi ciclo" : "Configurar mi ciclo")} <ArrowRight size={19} aria-hidden="true" /></span>
-        </span>
-      </Link>
-      <div className={styles.today}>
-        {userId && <DailyMoment userId={userId} timeZone={preferences.zona_horaria} />}
-        <div className={styles.shortcuts}>
-          <button type="button" onClick={openSheet} id="journey-registro">
-            {registeredToday ? <CheckCircle2 size={18} aria-hidden="true" /> : <PenLine size={18} aria-hidden="true" />}
-            {registeredToday ? "Volver a mi Diario" : "Registrar cómo estoy"}
-          </button>
-          <Link href="/moonboard"><CalendarDays size={18} aria-hidden="true" />Moonboard</Link>
-        </div>
+      <div className={styles.feature}>
+        <Link className={styles.portrait}
+          href={estadoCiclo && day ? `/ciclo?dia=${day}` : day ? "/ciclo" : "/setup"}
+          aria-label={estadoCiclo && day ? "Abre tu constelación · " + estadoCiclo.arquetipo : undefined}>
+          <Image src={portrait} priority fill sizes="(max-width: 760px) 140px, 400px" alt="" />
+          <span className={styles.aura} aria-hidden="true"><Fireflies /></span>
+          <span className={styles.caption}>
+            {day && <small>Día {day} de {SYMBOLIC_DAYS}</small>}
+            <span>{estadoCiclo?.arquetipo || (day ? "Mi ciclo" : "Configurar mi ciclo")} <ArrowRight size={19} aria-hidden="true" /></span>
+          </span>
+        </Link>
+        <button className={styles.toggle} type="button" aria-expanded={expanded} aria-controls="recorrido"
+          onClick={() => { setExpanded(!expanded); setActive(null); }}>
+          <Image src="/simbolos/umbral-sm.webp" alt="" width={30} height={30} unoptimized />
+          {expanded ? "Cerrar recorrido" : "Explorar mi espacio"}
+          <ChevronDown size={20} aria-hidden="true" />
+        </button>
       </div>
-    </div>
-    <div className={styles.explore} ref={exploreRef}>
-      <button className={styles.toggle} type="button" aria-expanded={expanded} aria-controls="recorrido"
-        onClick={() => { setExpanded(!expanded); setActive(null); }}>
-        {expanded ? "Cerrar recorrido" : "Explorar mi espacio"} <ChevronDown size={17} aria-hidden="true" />
-      </button>
-      <div hidden={!expanded} id="recorrido">
+      <div className={styles.explore} ref={exploreRef} hidden={!expanded} id="recorrido">
         {expanded && <>
           <p className="mt-5 text-center text-sm text-ink/80">La Luna y tu arquetipo son referencias simbólicas. Tú eliges lo que necesitas hoy.</p>
           <ExperienceSummary preferences={preferences} />
@@ -351,6 +349,16 @@ export default function DashboardPage() {
             {renderContent(active)}
           </section>}
         </>}
+      </div>
+      <div className={styles.today}>
+        {userId && <DailyMoment userId={userId} timeZone={preferences.zona_horaria} />}
+        <div className={styles.shortcuts}>
+          <button type="button" onClick={openSheet} id="journey-registro">
+            {registeredToday ? <CheckCircle2 size={18} aria-hidden="true" /> : <PenLine size={18} aria-hidden="true" />}
+            {registeredToday ? "Volver a mi Diario" : "Registrar cómo estoy"}
+          </button>
+          <Link href="/moonboard"><CalendarDays size={18} aria-hidden="true" />Moonboard</Link>
+        </div>
       </div>
     </div>
    {sheet.mounted&&userId&&<RegistroSheet key={sheet.key} open={sheet.open} accent={accent} onClose={closeSheet} onSaved={()=>{setRegisteredToday(true);setSheet(current=>({...current,saved:true}));}} userId={userId} nombre={userName||"Exploradora"} dia_ciclo={day} ciclo_actual={cicloActual} arquetipo={estadoCiclo?.arquetipo ?? "Tu propio ritmo"} arquetipoDia={day && estadoCiclo ? estadoCiclo.arquetipo : null} preferences={preferences}/>}

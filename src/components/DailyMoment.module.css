@@ -61,3 +61,10 @@
 @media (max-width: 370px) {
   .back + .primary { font-size: .85rem; padding-inline: .75rem; }
 }
+@media (max-width: 760px) and (max-height: 760px) {
+  .moment h2 { margin: .35rem 0 .75rem; font-size: 2rem; }
+  .options { gap: .4rem; }
+  .option > span { min-height: 44px; }
+  .question { margin-bottom: .85rem; }
+  .stepActions .primary { padding-block: .65rem; }
+}
