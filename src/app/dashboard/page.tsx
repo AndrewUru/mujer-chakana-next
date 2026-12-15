@@ -6,7 +6,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { AmbientControl, Fireflies, useAmbientMotion } from "@/components/AmbientMotion";
 import { useScroll } from "framer-motion";
-import { ArrowRight, BookOpen, CalendarDays, CheckCircle2, ChevronDown, Flower2, Moon, PenLine, Sparkles } from "lucide-react";
+import { ArrowRight, CalendarDays, CheckCircle2, ChevronDown, Moon, PenLine, Sparkles } from "lucide-react";
 import { getLunarImageForDate } from "@/lib/lunarImages";
 import { isAuthRetryableFetchError } from "@supabase/supabase-js";
 import { supabase } from "@/lib/supabaseClient";
@@ -37,10 +37,10 @@ const RecursosList = dynamic(() => import("@/components/RecursosList"), { loadin
 const RegistroSheet = dynamic(() => import("@/components/RegistroSheet"), { loading: pending });
 interface Perfil { display_name: string; avatar_url: string | null; fecha_inicio: string | null; suscripcion_activa?: boolean; }
 const panels = [
-  { id: "ciclo", label: "Mi ciclo", Icon: Moon },
-  { id: "moonboard", label: "Moonboard", Icon: CalendarDays },
-  { id: "arquetipos", label: "Arquetipos", Icon: Flower2 },
-  { id: "recursos", label: "Recursos", Icon: BookOpen },
+  { id: "ciclo", label: "Mi ciclo", symbol: "ciclo" },
+  { id: "moonboard", label: "Moonboard", symbol: "moonboard" },
+  { id: "arquetipos", label: "Arquetipos", symbol: "arquetipos" },
+  { id: "recursos", label: "Recursos", symbol: "biblioteca" },
 ] as const;
 type DashboardPanel = typeof panels[number]["id"];
 const accents: Record<string, string> = { agua: "#88e6ef", fuego: "#ffc37a", tierra: "#e6c07a", aire: "#ffe0b0", cielo: "#ffe0b0" };
@@ -334,13 +334,17 @@ export default function DashboardPage() {
         {expanded && <>
           <p className="mt-5 text-center text-sm text-ink/80">La Luna y tu arquetipo son referencias simbólicas. Tú eliges lo que necesitas hoy.</p>
           <ExperienceSummary preferences={preferences} />
-          <div className={styles.tools}>
-            {panels.map(({ id, label, Icon }) =>
+          <div className={styles.tools} role="group" aria-label="Explorar tu recorrido">
+            {panels.map(({ id, label, symbol }) =>
               <button key={id} type="button" aria-expanded={active === id}
                 onClick={() => setActive(active === id ? null : id)}>
-                <Icon size={18} aria-hidden="true" />{label}
+                <Image src={`/simbolos/${symbol}-sm.webp`} alt="" width={88} height={88} unoptimized />
+                {label}
               </button>)}
-            <Link href="/manual">Abrir guía <ArrowRight size={16} aria-hidden="true" /></Link>
+            <Link href="/manual">
+              <Image src="/simbolos/umbral-sm.webp" alt="" width={88} height={88} unoptimized />
+              Abrir guía
+            </Link>
           </div>
           {active && <section key={active} ref={panelRef} className={styles.panel} id={"journey-" + active}
             tabIndex={-1} aria-label={panels.find(panel => panel.id === active)?.label}>

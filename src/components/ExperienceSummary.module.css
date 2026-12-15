@@ -1,12 +1,47 @@
-.summary { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:1.4rem; padding:1.4rem 0; margin:1rem 0; border-block:1px solid #ffffff25; color:#fff0e4; }
-.summary div { display:flex; flex-direction:column; gap:.4rem; }
-.summary span { font-size:.7rem; text-transform:uppercase; letter-spacing:.12em; color:#d6bba7; }
-.summary strong { font-size:1.1rem; font-weight:500; }
-.summary a { font-size:.85rem; padding:.4rem 0; color:#edcfa4; text-decoration:underline; text-underline-offset:4px; }
-.summary p { font-size:.85rem; line-height:1.6; margin:0; }
-.note { grid-column:1/-1; color:#cfbfc7; }
-@media(max-width:600px) { .summary { grid-template-columns:1fr 1fr; gap:1rem; } }
-.summary p.alert { padding:.5rem .65rem; border-left:2px solid #ffc37a; background:#ffc37a14; color:#ffe7c2; font-size:.78rem; }
-/* Enlaces con una zona táctil suficiente en móvil. */
-.summary a { display:inline-flex; align-items:center; min-height:44px; }
-@media(max-width:420px) { .summary { grid-template-columns:1fr; } }
+.summary {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem 1.4rem;
+  padding: 1.35rem 0;
+  margin: 1rem 0;
+  border-block: 1px solid #ffffff25;
+  color: #fff0e4;
+  text-align: center;
+}
+.summary > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1 1 12rem;
+  max-width: 24rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  gap: .4rem;
+}
+.summary span { font-size: .82rem; color: #d6bba7; }
+.summary strong { font-size: 1.1rem; font-weight: 500; }
+.summary a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: auto;
+  font-size: .85rem;
+  padding: .4rem 0;
+  color: #edcfa4;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.summary p { font-size: .85rem; line-height: 1.6; margin: 0; }
+.note { flex-basis: 100%; color: #cfbfc7; }
+.summary p.alert { padding: .5rem .65rem; border-left: 2px solid #ffc37a; background: #ffc37a14; color: #ffe7c2; font-size: .78rem; }
+@media (max-width: 600px) {
+  .summary { gap: .65rem .8rem; padding: 1rem 0; }
+  .summary > div { flex-basis: calc(50% - .4rem); gap: .25rem; }
+  .summary span { min-height: 2.8em; line-height: 1.4; align-content: center; text-wrap: balance; }
+  .summary strong { font-size: 1rem; }
+  .summary p { line-height: 1.45; }
+}
+@media (max-width: 300px) {
+  .summary > div { flex-basis: 100%; }
+}
