@@ -1,9 +1,7 @@
 .root {
   --chat-ink: #3c1d2b;
   --chat-muted: #795e69;
-  position: fixed;
-  right: 1rem;
-  bottom: calc(var(--nav-height, 5.75rem) + 1rem + env(safe-area-inset-bottom));
+  margin-left: auto;
   z-index: 50;
   color: var(--chat-ink);
 }
@@ -29,20 +27,17 @@
   justify-content: center;
   gap: .5rem;
   min-height: 44px;
-  padding: .65rem 1rem;
-  border: 1px solid #efd7df;
-  border-radius: 99px;
-  background: #f8edf1;
-  color: var(--chat-ink);
-  font-size: .875rem;
+  padding-inline: .5rem;
+  color: var(--color-ink);
+  font-size: .9rem;
 }
 
-.trigger:hover { background: #efdae3; }
+.trigger:hover { color: var(--color-blush); }
 
 .panel {
-  position: absolute;
-  right: 0;
-  bottom: calc(100% + .75rem);
+  position: fixed;
+  top: 4.5rem;
+  right: max(1rem, (100% - 74rem) / 2);
   display: flex;
   flex-direction: column;
   width: min(360px, calc(100vw - 2rem));

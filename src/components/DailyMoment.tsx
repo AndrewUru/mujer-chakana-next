@@ -1,12 +1,14 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ArrowRight, Check, Clock3, Feather, Pause, Play, RotateCcw } from "lucide-react";
+import { ArrowRight, Check, ArrowLeft, Clock3, CloudMoon, Flower2, Sun, Waves, Wind, Pause, Play, RotateCcw } from "lucide-react";
 import { localDate } from "@/lib/experience";
 import { MOODS, NEEDS, isMomentId, momentReason, recommendMoments, type Mood, type Need } from "@/lib/daily-moment";
 import styles from "./DailyMoment.module.css";
 
-type Stage = "questions" | "proposal" | "practice" | "done";
+const moodIcons = { low: CloudMoon, restless: Wind, sensitive: Flower2, calm: Waves, energized: Sun };
+
+type Stage = "questions" | "needs" | "proposal" | "practice" | "done";
 const storageKey = (userId: string) => `ginergetica:daily-moment:v1:${userId}`;
 
 /** Date boundary resets the experience even if the dashboard stays open overnight. */
@@ -50,7 +52,9 @@ function MomentFlow({ userId, date }: { userId: string; date: string }) {
   }, [userId, date]);
 
   useEffect(() => {
-    if (focusNextStage.current) { heading.current?.focus({ preventScroll: true }); focusNextStage.current = false; }
+    if (focusNextStage.current) { heading.current?.focus({ preventScroll: true });
+      heading.current?.scrollIntoView({ block: "nearest", behavior: "instant" });
+      focusNextStage.current = false; }
   }, [stage]);
 
   // Count active time, not time spent in another tab or with the screen locked.
@@ -86,32 +90,44 @@ function MomentFlow({ userId, date }: { userId: string; date: string }) {
     navigate("done");
   }
   const step = moment ? Math.min(2, Math.floor((moment.seconds - remaining) / (moment.seconds / 3))) : 0;
-  const title = stage === "questions" ? "Mi momento de hoy" : stage === "done" ? "Te has dedicado un momento." : moment?.title || "Mi momento de hoy";
+  const choosing = stage === "questions" || stage === "needs";
+  const title = stage === "questions" ? "¿Cómo estás hoy?"
+    : stage === "needs" ? "¿Qué necesitas hoy?"
+    : stage === "done" ? "Te has dedicado un momento." : moment?.title;
 
   return <section className={styles.moment} aria-labelledby="daily-moment-title" data-testid="daily-moment">
     <header className={styles.header}>
-      <span><Feather size={15} aria-hidden="true" /> Un tiempo para ti</span>
-      <span><Clock3 size={14} aria-hidden="true" /> {moment && stage !== "questions" && stage !== "done" ? `${moment.seconds / 60} min` : "1–3 min"}</span>
+      <span>Mi momento de hoy</span>
+      {choosing && <span><Clock3 size={15} aria-hidden="true" /> 1–3 min</span>}
     </header>
     <h2 id="daily-moment-title" ref={heading} tabIndex={-1}>{title}</h2>
 
-    {stage === "questions" && <form onSubmit={event => { event.preventDefault(); if (mood && need) { setAlternative(0); navigate("proposal"); } }}>
-      <p className={styles.lead}>Empieza por escucharte. Encontraremos un pequeño gesto para este momento.</p>
-      <fieldset className={styles.question}>
-        <legend><span>01</span> ¿Cómo estás?</legend>
-        <div className={styles.options}>{MOODS.map(item => <label key={item.id} className={styles.option}>
-          <input type="radio" name="moment-mood" value={item.id} checked={mood === item.id} onChange={() => setMood(item.id)} required />
-          <span>{item.label}</span>
-        </label>)}</div>
+    {choosing && <form onSubmit={event => {
+      event.preventDefault();
+      if (stage === "questions" && mood) navigate("needs");
+      else if (mood && need) { setAlternative(0); navigate("proposal"); }
+    }}>
+      <fieldset key={stage} className={styles.question} aria-labelledby="daily-moment-title">
+        <div className={styles.options}>
+          {stage === "questions" ? MOODS.map(item => {
+            const Icon = moodIcons[item.id];
+            return <label key={item.id} className={styles.option}>
+              <input type="radio" name="moment-mood" value={item.id} checked={mood === item.id} onChange={() => setMood(item.id)} required />
+              <span><Icon size={20} strokeWidth={1.5} aria-hidden="true" />{item.label}</span>
+            </label>;
+          }) : NEEDS.map(item => <label key={item.id} className={styles.option}>
+            <input type="radio" name="moment-need" value={item.id} checked={need === item.id} onChange={() => setNeed(item.id)} required />
+            <span>{item.label}</span>
+          </label>)}
+        </div>
       </fieldset>
-      <fieldset className={styles.question}>
-        <legend><span>02</span> ¿Qué necesitas hoy?</legend>
-        <div className={styles.options}>{NEEDS.map(item => <label key={item.id} className={styles.option}>
-          <input type="radio" name="moment-need" value={item.id} checked={need === item.id} onChange={() => setNeed(item.id)} required />
-          <span>{item.label}</span>
-        </label>)}</div>
-      </fieldset>
-      <button type="submit" className={styles.primary} disabled={!mood || !need}>Encontrar mi momento <ArrowRight size={16} aria-hidden="true" /></button>
+      <div className={styles.stepActions}>
+        {stage === "needs" && <button type="button" className={styles.back} onClick={() => navigate("questions")}><ArrowLeft size={16} aria-hidden="true" />Volver</button>}
+        <button type="submit" className={styles.primary} disabled={stage === "questions" ? !mood : !need}>
+          {stage === "questions" ? "Continuar" : "Encontrar mi momento"} <ArrowRight size={16} aria-hidden="true" />
+        </button>
+        <span className={styles.progress}>Paso {stage === "questions" ? 1 : 2} de 2</span>
+      </div>
       {completedToday && <p className={styles.note}>Hoy ya te dedicaste un momento. Puedes elegir otro si te apetece.</p>}
     </form>}
 
